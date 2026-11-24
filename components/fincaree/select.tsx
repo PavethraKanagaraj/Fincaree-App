@@ -1,11 +1,11 @@
 'use client'
-// Figma: E3iIKwdE2far5TdrPYla2z
+// Figma: E5zafpV6OaItL3sqbbHjSP
 // Select: node 9971:33409 | _Select menu item: node 9971:33106
 // Page: Dropdowns
 
 import * as React from 'react'
 import { Select } from '@base-ui/react/select'
-import { ChevronDown, Check } from 'lucide-react'
+import { ChevronDown, Check, CircleHelp, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 // ── Types ─────────────────────────────────────────────────────────────────────
@@ -33,6 +33,22 @@ export interface SelectFieldProps
   leadingType?: 'dot' | 'icon' | 'avatar'
   /** Content for the leading slot (ReactNode for icon/avatar; omit for dot) */
   leadingContent?: React.ReactNode
+  /** Figma Type = Tags: selected values show as chips inside the field (multiple only) */
+  tags?: boolean
+  /** Labels for the chips, keyed by value */
+  tagLabels?: Record<string, string>
+  /** Figma Search: a trailing ⌘K shortcut hint */
+  shortcut?: string
+  /** Help text shown as a ? icon after the label */
+  info?: string
+  /** Preview only: draws the Focused look (focus ring) without focus */
+  forceFocus?: boolean
+  /** Preview only: draws the Open look (brand border) without opening the menu */
+  forceOpen?: boolean
+  /** Tags: leading slot inside each chip (e.g. a small avatar) */
+  tagLeading?: (value: string) => React.ReactNode
+  /** Tags: called when a chip's × is pressed */
+  onTagRemove?: (value: string) => void
   className?: string
   children?: React.ReactNode
 }
@@ -46,6 +62,14 @@ export function SelectField({
   placeholder,
   leadingType,
   leadingContent,
+  tags,
+  tagLabels,
+  shortcut,
+  info,
+  forceFocus,
+  forceOpen,
+  tagLeading,
+  onTagRemove,
   disabled,
   className,
   children,
@@ -71,6 +95,11 @@ export function SelectField({
             {required && (
               <span className="fc-input-required" aria-hidden="true">*</span>
             )}
+            {info && (
+              <span className="fc-select-info" role="img" aria-label={info} title={info}>
+                <CircleHelp strokeWidth={1.5} aria-hidden="true" />
+              </span>
+            )}
           </div>
         )}
 
@@ -82,6 +111,8 @@ export function SelectField({
           )}
           aria-describedby={hint || error ? hintId : undefined}
           aria-invalid={isError || undefined}
+          data-focus-preview={forceFocus || undefined}
+          data-popup-open={forceOpen || undefined}
           // Root doesn't forward ARIA props to the button, so a label-less
           // select (the app's filters) reached screen readers unnamed. Spread
           // only when set: an explicit undefined would override the
@@ -104,7 +135,41 @@ export function SelectField({
             </span>
           )}
 
-          <Select.Value className="fc-select-value" placeholder={placeholder} />
+          {tags ? (
+            <Select.Value className="fc-select-value fc-select-tags" placeholder={placeholder}>
+              {(value: unknown) => {
+                const list = Array.isArray(value) ? (value as string[]) : []
+                return list.length === 0 ? (
+                  <span className="fc-select-placeholder">{placeholder}</span>
+                ) : (
+                  list.map((v) => (
+                    <span key={v} className="fc-select-chip">
+                      {tagLeading?.(v)}
+                      <span>{tagLabels?.[v] ?? v}</span>
+                      {onTagRemove && (
+                        <span
+                          role="button"
+                          tabIndex={-1}
+                          aria-label={`Remove ${tagLabels?.[v] ?? v}`}
+                          className="fc-select-chip-remove"
+                          onPointerDown={(e) => e.stopPropagation()}
+                          onClick={(e) => {
+                            e.stopPropagation()
+                            onTagRemove(v)
+                          }}
+                        >
+                          <X strokeWidth={1.5} aria-hidden="true" />
+                        </span>
+                      )}
+                    </span>
+                  ))
+                )
+              }}
+            </Select.Value>
+          ) : (
+            <Select.Value className="fc-select-value" placeholder={placeholder} />
+          )}
+          {shortcut && <span className="fc-select-shortcut" aria-hidden="true">{shortcut}</span>}
 
           <span className="fc-select-chevron" aria-hidden="true">
             <ChevronDown strokeWidth={1.5} />
@@ -144,6 +209,8 @@ export interface SelectItemProps
   leadingType?: 'dot' | 'icon' | 'avatar'
   /** Content for the leading slot */
   leadingContent?: React.ReactNode
+  /** Figma Type = Multi Select: show a checkbox instead of a check mark */
+  checkbox?: boolean
 }
 
 export const SelectItem = React.forwardRef<HTMLDivElement, SelectItemProps>(
@@ -154,6 +221,7 @@ export const SelectItem = React.forwardRef<HTMLDivElement, SelectItemProps>(
       secondaryText,
       leadingType,
       leadingContent,
+      checkbox,
       className,
       children,
       ...props
@@ -193,10 +261,18 @@ export const SelectItem = React.forwardRef<HTMLDivElement, SelectItemProps>(
         {secondaryText && <span className="fc-select-item-secondary">{secondaryText}</span>}
       </Select.ItemText>
 
-      {/* Selected check */}
-      <Select.ItemIndicator className="fc-select-item-indicator">
-        <Check strokeWidth={2} />
-      </Select.ItemIndicator>
+      {/* Selected check, or a checkbox for multiple selection */}
+      {checkbox ? (
+        <span className="fc-select-item-box" aria-hidden="true">
+          <Select.ItemIndicator className="fc-select-item-box-check">
+            <Check strokeWidth={3} />
+          </Select.ItemIndicator>
+        </span>
+      ) : (
+        <Select.ItemIndicator className="fc-select-item-indicator">
+          <Check strokeWidth={2} />
+        </Select.ItemIndicator>
+      )}
     </Select.Item>
   )
 )

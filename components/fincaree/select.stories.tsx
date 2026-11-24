@@ -1,6 +1,8 @@
+import * as React from "react";
 import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { User } from "lucide-react";
+import { Check, Search, User } from "lucide-react";
+import { ComboboxSearch, ComboboxTags } from "./combobox";
 import {
   SelectField,
   SelectGroup,
@@ -373,4 +375,293 @@ export const MatrixMd: Story = {
   name: "Matrix · md",
   parameters: { layout: "padded" },
   render: () => <Matrix size="md" />,
+};
+
+/* ── Multi Select (Figma Type = Multi Select): checkbox items, several values ── */
+export const MultiSelect: Story = {
+  args: {
+    label: "Investment categories",
+    placeholder: "Add category",
+    hint: "Select one or more categories.",
+  },
+  render: (args) => (
+    <div style={{ width: 320 }}>
+      <SelectField
+        {...args}
+        multiple
+        defaultValue={["equity", "bonds"]}
+        items={{
+          equity: "Equity",
+          bonds: "Bonds",
+          funds: "Mutual funds",
+          deposits: "Fixed deposits",
+        }}
+      >
+        <SelectItem value="equity">Equity</SelectItem>
+        <SelectItem value="bonds">Bonds</SelectItem>
+        <SelectItem value="funds">Mutual funds</SelectItem>
+        <SelectItem value="deposits">Fixed deposits</SelectItem>
+      </SelectField>
+    </div>
+  ),
+};
+
+/* ── Figma layout (Dropdowns/select, 9971:33409): 7 types × 5 states, sm ──
+   Field 320px (Tags 400px), 60px between columns, as in Figma. Focused and Open
+   fields use the forced preview props (forceFocus / forceOpen); the open menus
+   are static copies so the grid stays readable. */
+
+const GRID_PEOPLE = [
+  { value: "phoenix", label: "Phoenix Baker", handle: "@phoenix" },
+  { value: "olivia", label: "Olivia Rhye", handle: "@olivia" },
+  { value: "lana", label: "Lana Steiner", handle: "@lana" },
+  { value: "demi", label: "Demi Wilkinson", handle: "@demi" },
+  { value: "candice", label: "Candice Wu", handle: "@candice" },
+  { value: "natali", label: "Natali Craig", handle: "@natali" },
+];
+const GRID_EXTRA = [
+  { value: "drew", label: "Drew Cano", handle: "@drew" },
+  { value: "orlando", label: "Orlando Diggs", handle: "@orlando" },
+];
+const GRID_ALL = [...GRID_PEOPLE, ...GRID_EXTRA];
+const GRID_ITEMS = Object.fromEntries(GRID_ALL.map((p) => [p.value, `${p.label} ${p.handle}`]));
+const GRID_LABELS = Object.fromEntries(GRID_ALL.map((p) => [p.value, p.label]));
+const GRID_CHIP_NAMES: Record<string, string> = { olivia: "Olivia", phoenix: "Phoenix" };
+
+const AvatarDot = () => (
+  <svg viewBox="0 0 16 16" aria-hidden="true" width="16" height="16">
+    <circle cx="8" cy="8" r="8" fill="var(--color-brand-100)" />
+    <circle cx="8" cy="6.2" r="2.8" fill="var(--color-brand-500)" />
+    <path d="M2.6 14.2a5.6 5.6 0 0 1 10.8 0A8 8 0 0 1 2.6 14.2Z" fill="var(--color-brand-500)" />
+  </svg>
+);
+
+const FIG_TYPES = ["Single Select", "Icon leading", "Avatar leading", "Search", "Tags", "Multi Select", "Grouped"] as const;
+type FigType = (typeof FIG_TYPES)[number];
+const FIG_STATES = ["Default", "Selected", "Focused", "Open", "Disabled"] as const;
+type FigState = (typeof FIG_STATES)[number];
+
+const noop = () => {};
+
+const GRID_OPTIONS = GRID_ALL.map((p) => ({
+  value: p.value,
+  label: p.label,
+  secondary: p.handle,
+  chipLabel: GRID_CHIP_NAMES[p.value] ?? p.label.split(" ")[0],
+  chipLeading: (
+    <span className="fc-select-chip-avatar"><AvatarDot /></span>
+  ),
+}));
+
+function FigField({ type, state, size }: { type: FigType; state: FigState; size: "sm" | "md" }) {
+  const multi = type === "Tags" || type === "Multi Select";
+  const isTags = type === "Tags";
+  const isSearch = type === "Search";
+  const hasValue = state === "Selected" || state === "Focused" || state === "Open";
+  const [tagValues, setTagValues] = React.useState<string[]>(["olivia", "phoenix"]);
+  const [searchValue, setSearchValue] = React.useState<string | null>("olivia");
+
+  const shell = {
+    size,
+    label: "Team member",
+    required: true,
+    info: "Help",
+    hint: "This is a hint text to help user.",
+    disabled: state === "Disabled",
+    forceFocus: state === "Focused",
+  };
+  const isOpen = state === "Open";
+
+  // Search and Tags: real comboboxes (typing filters the list)
+  if (isSearch) {
+    return (
+      <ComboboxSearch
+        {...shell}
+        options={GRID_OPTIONS.slice(0, GRID_PEOPLE.length)}
+        value={hasValue ? searchValue : null}
+        onValueChange={setSearchValue}
+        shortcut="⌘K"
+        open={isOpen ? true : undefined}
+        onOpenChange={isOpen ? noop : undefined}
+      />
+    );
+  }
+  if (isTags) {
+    return (
+      <ComboboxTags
+        {...shell}
+        options={GRID_OPTIONS.slice(0, GRID_PEOPLE.length)}
+        value={hasValue ? tagValues : []}
+        onValueChange={setTagValues}
+        shortcut="⌘K"
+        open={isOpen ? true : undefined}
+        onOpenChange={isOpen ? noop : undefined}
+      />
+    );
+  }
+
+  // Select types (live menus; Open is controlled open for the grid)
+  const leadingType: "icon" | "avatar" | undefined =
+    type === "Icon leading" ? "icon" : type === "Avatar leading" ? "avatar" : undefined;
+  const leadingContent =
+    type === "Icon leading" ? <User size={16} strokeWidth={1.5} />
+    : type === "Avatar leading" ? <AvatarDot />
+    : undefined;
+  const options = GRID_PEOPLE.map((p) => (
+    <SelectItem
+      key={p.value}
+      value={p.value}
+      size={size}
+      secondaryText={p.handle}
+      checkbox={multi}
+      leadingType={type === "Avatar leading" ? "avatar" : undefined}
+      leadingContent={type === "Avatar leading" ? <AvatarDot /> : undefined}
+    >
+      {p.label}
+    </SelectItem>
+  ));
+  const common = {
+    ...shell,
+    placeholder: "Select team member",
+    items: GRID_ITEMS,
+    leadingType,
+    leadingContent,
+    open: isOpen ? true : undefined,
+    onOpenChange: isOpen ? noop : undefined,
+  };
+
+  if (type === "Grouped") {
+    const all = GRID_ALL.map((p) => (
+      <SelectItem key={p.value} value={p.value} size={size} secondaryText={p.handle}>
+        {p.label}
+      </SelectItem>
+    ));
+    return (
+      <SelectField {...common} defaultValue={hasValue ? "olivia" : undefined}>
+        <SelectGroup>
+          <SelectGroupLabel>Design Team</SelectGroupLabel>
+          {all.slice(0, 3)}
+        </SelectGroup>
+        <SelectSeparator />
+        <SelectGroup>
+          <SelectGroupLabel>Engineering Team</SelectGroupLabel>
+          {all.slice(3)}
+        </SelectGroup>
+      </SelectField>
+    );
+  }
+  if (multi) {
+    return (
+      <SelectField {...common} multiple defaultValue={hasValue ? ["olivia"] : undefined}>
+        {options}
+      </SelectField>
+    );
+  }
+  return (
+    <SelectField {...common} defaultValue={hasValue ? "olivia" : undefined}>
+      {options}
+    </SelectField>
+  );
+}
+
+export const FigmaLayout: Story = {
+  name: "Figma layout (types × states)",
+  parameters: { layout: "fullscreen" },
+  render: () => (
+    <div style={{ padding: 24, display: "flex", flexDirection: "column", gap: 40 }}>
+      {(["sm", "md"] as const).map((size) => (
+        <div key={size}>
+          <div style={{ display: "grid", gridTemplateColumns: "96px 320px 320px 320px 320px 400px 320px 320px", columnGap: 60, rowGap: 24, alignItems: "start" }}>
+            <div />
+            {FIG_TYPES.map((t) => (
+              <div key={t} style={{ fontSize: 12, fontWeight: 600, color: "var(--text-tertiary)" }}>{t}</div>
+            ))}
+            {FIG_STATES.map((st) => (
+              <React.Fragment key={st}>
+                <div style={{ fontSize: 12, color: "var(--text-tertiary)", paddingTop: 22 }}>{st}</div>
+                {FIG_TYPES.map((t) => (
+                  <div key={`${st}-${t}`}>
+                    <FigField type={t} state={st} size={size} />
+                    {/* Open menus are portalled, so reserve their height in the grid */}
+                    {st === "Open" && <div aria-hidden="true" style={{ height: 380 }} />}
+                  </div>
+                ))}
+              </React.Fragment>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  ),
+};
+
+/* ── Menu item set (Dropdowns/Select menu item, 9971:33106) ──
+   Type (Default | Icon leading | Avatar leading | Checkbox) × Selected × State,
+   at Size sm (42px) and md (46px). Rendered with the item's own classes and
+   data attributes, so the states match the Figma variants exactly. */
+
+const ITEM_TYPES = ["Default", "Icon leading", "Avatar leading", "Checkbox"] as const;
+type ItemType = (typeof ITEM_TYPES)[number];
+const ITEM_STATES = ["Default", "Hover", "Disabled"] as const;
+type ItemState = (typeof ITEM_STATES)[number];
+
+function MenuItemCell({ type, selected, state, size }: { type: ItemType; selected: boolean; state: ItemState; size: "sm" | "md" }) {
+  const attrs = {
+    "data-selected": selected || undefined,
+    "data-highlighted": state === "Hover" || undefined,
+    "data-disabled": state === "Disabled" || undefined,
+  };
+  return (
+    <div className={`fc-select-item${size === "md" ? " fc-select-item-md" : ""}`} data-size={size} {...attrs} style={{ width: 320 }}>
+      {type === "Icon leading" && (
+        <span className="fc-select-item-leading" aria-hidden="true"><User strokeWidth={1.5} /></span>
+      )}
+      {type === "Avatar leading" && (
+        <span className="fc-select-item-avatar" aria-hidden="true"><AvatarDot /></span>
+      )}
+      <span className="fc-select-item-texts">
+        <span className="fc-select-item-primary">Olivia Rhye</span>
+        <span className="fc-select-item-secondary">@olivia</span>
+      </span>
+      {type === "Checkbox" ? (
+        <span className="fc-select-item-box" aria-hidden="true">
+          {selected && <span className="fc-select-item-box-check"><Check strokeWidth={3} /></span>}
+        </span>
+      ) : selected ? (
+        <span className="fc-select-item-indicator" aria-hidden="true"><Check strokeWidth={2} /></span>
+      ) : null}
+    </div>
+  );
+}
+
+export const MenuItemStates: Story = {
+  name: "Menu item states (types × states)",
+  parameters: { layout: "padded" },
+  render: () => (
+    <div style={{ display: "flex", flexDirection: "column", gap: 40, fontFamily: "var(--font-family)" }}>
+      {(["sm", "md"] as const).map((size) => (
+        <div key={size}>
+          <div style={{ fontSize: 12, fontWeight: 600, color: "var(--text-tertiary)", marginBottom: 12 }}>Size {size}</div>
+          <div style={{ display: "grid", gridTemplateColumns: "120px repeat(4, 320px)", gap: "12px 24px", alignItems: "center" }}>
+            <div />
+            {ITEM_TYPES.map((t) => (
+              <div key={t} style={{ fontSize: 11, fontWeight: 600, color: "var(--text-tertiary)" }}>{t}</div>
+            ))}
+            {[false, true].flatMap((selected) =>
+              ITEM_STATES.map((state) => (
+                <React.Fragment key={`${selected}-${state}`}>
+                  <div style={{ fontSize: 12, color: "var(--text-tertiary)" }}>
+                    {state}{selected ? " · selected" : ""}
+                  </div>
+                  {ITEM_TYPES.map((t) => (
+                    <MenuItemCell key={t} type={t} selected={selected} state={state} size={size} />
+                  ))}
+                </React.Fragment>
+              ))
+            )}
+          </div>
+        </div>
+      ))}
+    </div>
+  ),
 };
