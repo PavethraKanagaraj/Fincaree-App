@@ -35,7 +35,7 @@ const COLUMNS: DataTableColumn<Row>[] = [
 ];
 
 const meta: Meta<typeof DataTable<Row>> = {
-  title: "Fincaree/Data Table",
+  title: "Components/Data Table",
   component: DataTable,
   parameters: { layout: "padded" },
 };

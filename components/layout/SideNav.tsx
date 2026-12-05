@@ -11,15 +11,17 @@ import {
   Library,
   FlaskConical,
   Presentation,
-  BarChart3,
+  Newspaper,
+  TrendingUp,
   Settings,
   Menu,
+  Zap,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Tooltip, TooltipTrigger, TooltipContent } from "@/components/fincaree/tooltip";
-import { CONTENT_ITEMS } from "@/components/client-suggestions/content-data";
-import { needsCheckCount, seedContentItems } from "@/components/client-suggestions/delivery-data";
+import { needsCheckCount } from "@/components/client-suggestions/delivery-data";
+import { useContentItems } from "@/components/client-suggestions/content-store";
 
 const RAIL_WIDTH = 64;
 const EXPANDED_WIDTH = 240;
@@ -46,21 +48,18 @@ interface NavItem {
 /* Icon language matches the rest of the app on purpose: simulations use
    the same FlaskConical and workshops the same Presentation as the
    Content Studio cards, so an icon means one thing everywhere. */
-/* Content waiting on the advisor (Draft + Needs fixes) — the same number as the
-   "Needs check" tab. Read from the seed data, so it doesn't move live as the
-   advisor works on the page. */
-const NEEDS_CHECK = needsCheckCount(seedContentItems(CONTENT_ITEMS));
-
 export const navItems: NavItem[] = [
   { label: "Dashboard",     href: "/home",               icon: <LayoutDashboard size={18} strokeWidth={1.75} /> },
   { label: "Leads",         href: "/leads",              icon: <UserPlus size={18} strokeWidth={1.75} /> },
   { label: "Clients",       href: "/clients",            icon: <Users size={18} strokeWidth={1.75} />, alsoActiveOn: ["/client-profile"] },
+  { label: "Action Centre", href: "/action-centre",      icon: <Zap size={18} strokeWidth={1.75} /> },
   { label: "Meetings",      href: "/meetings",           icon: <Calendar size={18} strokeWidth={1.75} /> },
   { label: "Reports",       href: "/reports",            icon: <FileText size={18} strokeWidth={1.75} /> },
-  { label: "Content Management", href: "/content-management", icon: <Library size={18} strokeWidth={1.75} />, badge: NEEDS_CHECK > 0 ? String(NEEDS_CHECK) : undefined },
+  { label: "Content Management", href: "/content-management", icon: <Library size={18} strokeWidth={1.75} /> },
+  { label: "Growth",        href: "/growth",             icon: <TrendingUp size={18} strokeWidth={1.75} /> },
   { label: "Simulations",   href: "/simulations",        icon: <FlaskConical size={18} strokeWidth={1.75} /> },
   { label: "Workshops",     href: "/workshops",          icon: <Presentation size={18} strokeWidth={1.75} /> },
-  { label: "Opportunities", href: "/opportunities",      icon: <BarChart3 size={18} strokeWidth={1.75} /> },
+  { label: "News & Community", href: "/news",            icon: <Newspaper size={18} strokeWidth={1.75} /> },
 ];
 
 function RailItem({
@@ -114,6 +113,8 @@ function RailItem({
 
 export function SideNav() {
   const pathname = usePathname();
+  /* Content waiting on the advisor (Draft + Needs fixes) — the same number as the "Needs check" tab. */
+  const needsCheck = needsCheckCount(useContentItems()[0]);
   const [pinned, setPinned] = useState(false);
   const [hovered, setHovered] = useState(false);
   const expanded = pinned || hovered;
@@ -203,7 +204,7 @@ export function SideNav() {
                   label={item.label}
                   icon={item.icon}
                   active={isActive(item.href, item.alsoActiveOn)}
-                  badge={item.badge}
+                  badge={item.href === "/content-management" && needsCheck > 0 ? String(needsCheck) : item.badge}
                   expanded={expanded}
                   onNavigate={collapse}
                 />

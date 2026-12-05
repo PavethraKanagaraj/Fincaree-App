@@ -6,7 +6,7 @@ import { Switch, type SwitchSize, type SwitchVariant } from "./switch";
 const onCheckedChange = fn().mockName("onCheckedChange");
 
 const meta = {
-  title: "Fincaree/Switch",
+  title: "Components/Switch",
   component: Switch,
   parameters: {
     docs: {

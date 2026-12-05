@@ -24,6 +24,8 @@ export interface ComboboxOption {
   chipLabel?: string
   /** Tags: leading slot inside the chip (e.g. a small avatar) */
   chipLeading?: React.ReactNode
+  /** Figma menu item State=Disabled */
+  disabled?: boolean
 }
 
 interface ComboboxShellProps {
@@ -46,6 +48,8 @@ interface ComboboxCommonProps extends ComboboxShellProps {
   shortcut?: string
   /** Leading icon in the field (e.g. the search icon) */
   leading?: React.ReactNode
+  /** Figma menu item Type=Checkbox: a checkbox on each row instead of a check mark */
+  checkbox?: boolean
   /** Controlled open (preview) and change handler */
   open?: boolean
   onOpenChange?: (open: boolean) => void
@@ -64,11 +68,13 @@ function ComboboxShell({
   forceFocus,
   className,
   inputRef,
+  frameRef,
   shortcut,
   leading,
   children,
 }: ComboboxShellProps & {
   inputRef: React.RefObject<HTMLInputElement | null>
+  frameRef: React.RefObject<HTMLDivElement | null>
   shortcut?: string
   leading?: React.ReactNode
   children: React.ReactNode
@@ -95,6 +101,7 @@ function ComboboxShell({
         </div>
       )}
       <div
+        ref={frameRef}
         className={cn('fc-select-trigger fc-combo', size === 'sm' ? 'fc-select-sm' : 'fc-select-md')}
         data-focus-preview={forceFocus || undefined}
         data-disabled={disabled || undefined}
@@ -151,22 +158,25 @@ function ComboboxMenu({
   options,
   size,
   checkbox,
+  anchor,
 }: {
   options: ComboboxOption[]
   size: SelectSize
   checkbox: boolean
+  /** The field frame, so the menu matches its width and left edge */
+  anchor: React.RefObject<HTMLDivElement | null>
 }) {
   return (
     <Combobox.Portal>
-      <Combobox.Positioner sideOffset={4} align="start" className="z-[60]">
-        <Combobox.Popup className="fc-select-popup" data-size={size}>
+      <Combobox.Positioner anchor={anchor} sideOffset={4} align="start" className="z-[60]">
+        <Combobox.Popup className="fc-select-popup fc-combo-popup" data-size={size}>
           <Combobox.Empty className="fc-combo-empty">No results</Combobox.Empty>
           <Combobox.List>
             {(value: string) => {
               const o = options.find((x) => x.value === value)
               if (!o) return null
               return (
-              <Combobox.Item key={o.value} value={o.value} className={cn('fc-select-item', size === 'md' && 'fc-select-item-md')}>
+              <Combobox.Item key={o.value} value={o.value} disabled={o.disabled} className={cn('fc-select-item', size === 'md' && 'fc-select-item-md')}>
                 {o.leading}
                 <span className="fc-select-item-texts">
                   <span className="fc-select-item-primary">{o.label}</span>
@@ -209,11 +219,13 @@ export function ComboboxSearch({
   value,
   defaultValue,
   onValueChange,
+  checkbox,
   open,
   onOpenChange,
   ...shell
 }: ComboboxSearchProps) {
   const inputRef = React.useRef<HTMLInputElement>(null)
+  const frameRef = React.useRef<HTMLDivElement>(null)
   useShortcutFocus(inputRef, Boolean(shortcut))
   const text = React.useMemo(
     () => Object.fromEntries(options.map((o) => [o.value, [o.label, o.secondary].filter(Boolean).join(' ')])),
@@ -231,7 +243,7 @@ export function ComboboxSearch({
       onOpenChange={onOpenChange}
       disabled={shell.disabled}
     >
-      <ComboboxShell {...shell} inputRef={inputRef} shortcut={shortcut} leading={leading}>
+      <ComboboxShell {...shell} inputRef={inputRef} frameRef={frameRef} shortcut={shortcut} leading={leading}>
         <Combobox.Input
           ref={inputRef}
           className="fc-combo-input"
@@ -242,7 +254,7 @@ export function ComboboxSearch({
           <ChevronDown strokeWidth={1.5} aria-hidden="true" />
         </Combobox.Trigger>
       </ComboboxShell>
-      <ComboboxMenu options={options} size={shell.size ?? 'sm'} checkbox={false} />
+      <ComboboxMenu options={options} size={shell.size ?? 'sm'} checkbox={Boolean(checkbox)} anchor={frameRef} />
     </Combobox.Root>
   )
 }
@@ -263,11 +275,13 @@ export function ComboboxTags({
   value,
   defaultValue,
   onValueChange,
+  checkbox,
   open,
   onOpenChange,
   ...shell
 }: ComboboxTagsProps) {
   const inputRef = React.useRef<HTMLInputElement>(null)
+  const frameRef = React.useRef<HTMLDivElement>(null)
   useShortcutFocus(inputRef, Boolean(shortcut))
   const byValue = React.useMemo(() => Object.fromEntries(options.map((o) => [o.value, o])), [options])
   const text = React.useMemo(
@@ -287,7 +301,7 @@ export function ComboboxTags({
       onOpenChange={onOpenChange}
       disabled={shell.disabled}
     >
-      <ComboboxShell {...shell} inputRef={inputRef} shortcut={shortcut} leading={leading}>
+      <ComboboxShell {...shell} inputRef={inputRef} frameRef={frameRef} shortcut={shortcut} leading={leading}>
         <Combobox.Chips className="fc-combo-chips">
           <Combobox.Value>
             {(selected: string[]) => (
@@ -323,7 +337,7 @@ export function ComboboxTags({
           <ChevronDown strokeWidth={1.5} aria-hidden="true" />
         </Combobox.Trigger>
       </ComboboxShell>
-      <ComboboxMenu options={options} size={shell.size ?? 'sm'} checkbox={false} />
+      <ComboboxMenu options={options} size={shell.size ?? 'sm'} checkbox={Boolean(checkbox)} anchor={frameRef} />
     </Combobox.Root>
   )
 }

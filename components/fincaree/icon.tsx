@@ -1,4 +1,4 @@
-// Figma: E3iIKwdE2far5TdrPYla2z  node: 10480:39
+// Figma: E5zafpV6OaItL3sqbbHjSP  node: 10480:39
 // Page: Icon System (Collection: 8.Icons)
 // Library: lucide-react
 //

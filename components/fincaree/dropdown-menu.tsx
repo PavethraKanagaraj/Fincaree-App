@@ -1,5 +1,5 @@
 'use client'
-// Figma: E3iIKwdE2far5TdrPYla2z
+// Figma: E5zafpV6OaItL3sqbbHjSP
 // Dropdown: node 9971:33038 | _Dropdown list item: node 9971:32973 | _Dropdown list header: node 9971:33033
 // Page: Dropdowns
 
@@ -218,6 +218,30 @@ export const DropdownMenuCheckboxItem = React.forwardRef<
   </Menu.CheckboxItem>
 ))
 DropdownMenuCheckboxItem.displayName = 'DropdownMenuCheckboxItem'
+
+// ── RadioGroup + RadioItem (pick one) ─────────────────────────────────────────
+
+export const DropdownMenuRadioGroup = Menu.RadioGroup
+
+export const DropdownMenuRadioItem = React.forwardRef<
+  HTMLDivElement,
+  React.ComponentProps<typeof Menu.RadioItem>
+>(({ className, children, closeOnClick = true, ...props }, ref) => (
+  <Menu.RadioItem
+    ref={ref}
+    closeOnClick={closeOnClick}
+    className={cn('fc-dropdown-item', className)}
+    {...props}
+  >
+    <span className="fc-dropdown-checkbox-indicator">
+      <Menu.RadioItemIndicator>
+        <Check size={14} strokeWidth={2} />
+      </Menu.RadioItemIndicator>
+    </span>
+    {children}
+  </Menu.RadioItem>
+))
+DropdownMenuRadioItem.displayName = 'DropdownMenuRadioItem'
 
 // ── Separator ─────────────────────────────────────────────────────────────────
 

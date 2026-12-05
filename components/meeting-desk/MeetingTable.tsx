@@ -28,6 +28,8 @@ import {
   STATUS_COLORS,
   STATUS_LABELS,
 } from "./data";
+import { type MeetingFilterKey, type MeetingFilters, filterOptions } from "./filters";
+import { ColumnFilter } from "./ColumnFilter";
 import {
   MoreHorizontal,
   AlertCircle,
@@ -58,6 +60,8 @@ function statusToColor(status: MeetingStatus): StatusBadgeColor {
 function primaryAction(status: MeetingStatus): { label: string; variant: "primary" | "secondary" } {
   if (status === "needs-prep") return { label: "Prepare", variant: "primary" };
   if (status === "follow-up-pending") return { label: "Follow up", variant: "primary" };
+  if (status === "review-due" || status === "cancelled") return { label: "Send invite", variant: "primary" };
+  if (status === "no-show") return { label: "Reschedule", variant: "primary" };
   return { label: "Open", variant: "secondary" };
 }
 
@@ -100,10 +104,15 @@ function AlertsCell({ alerts }: { alerts: string[] }) {
 interface MeetingTableProps {
   meetings: MeetingRecord[];
   onRowClick: (meeting: MeetingRecord) => void;
+  /** Every meeting in the open tab; the column choices come from these. */
+  allMeetings: MeetingRecord[];
+  filters: MeetingFilters;
+  onFilterChange: (key: MeetingFilterKey, value: string) => void;
+  onReset: () => void;
 }
 
-export function MeetingTable({ meetings, onRowClick }: MeetingTableProps) {
-  const [page, setPage] = useState(1);
+export function MeetingTable({ meetings, onRowClick, allMeetings, filters, onFilterChange, onReset }: MeetingTableProps) {
+  const [requestedPage, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(8);
   const [checkedIds, setCheckedIds] = useState<Set<string>>(new Set());
 
@@ -112,7 +121,9 @@ export function MeetingTable({ meetings, onRowClick }: MeetingTableProps) {
     setPage(1);
   }
 
-  const totalPages = Math.ceil(meetings.length / pageSize);
+  const totalPages = Math.max(1, Math.ceil(meetings.length / pageSize));
+  // Filtering can leave fewer pages than the one that was open.
+  const page = Math.min(requestedPage, totalPages);
   const slice = meetings.slice((page - 1) * pageSize, page * pageSize);
   const allChecked = slice.length > 0 && slice.every((m) => checkedIds.has(m.id));
   const someChecked = slice.some((m) => checkedIds.has(m.id));
@@ -134,25 +145,54 @@ export function MeetingTable({ meetings, onRowClick }: MeetingTableProps) {
     });
   }
 
+  function handleColumnFilter(key: MeetingFilterKey, value: string) {
+    onFilterChange(key, value);
+    setPage(1);
+  }
+
+  const section = (filterKey: MeetingFilterKey, label: string) => ({
+    filterKey,
+    label,
+    value: filters[filterKey],
+    options: filterOptions(filterKey, allMeetings, filters[filterKey]),
+  });
+  const columns = [
+    { title: "Client", sections: [section("tier", "Client tier")] },
+    { title: "Meeting", sections: [section("meetingType", "Meeting type")] },
+    { title: "When", sections: [section("when", "When")] },
+    { title: "Alerts", sections: [section("alerts", "Alerts")] },
+    { title: "Open Actions", sections: [section("openActions", "Open actions")] },
+    { title: "Status", sections: [section("status", "Status")] },
+  ];
+
   return (
     <div>
       <div className="rounded-[var(--radius-xl)] border border-[var(--border-tertiary)] bg-[var(--bg-primary)] overflow-hidden">
         <Table className="min-w-[900px]">
           <TableHeader>
             <TableRow className="hover:bg-transparent">
-              <TableHead scope="col" className="w-10 px-4 py-3">
+              <TableHead scope="col" className="w-10 px-3 py-3">
                 <Checkbox checked={allChecked} indeterminate={!allChecked && someChecked} onChange={toggleAll} size="sm" aria-label="Select all" />
               </TableHead>
-              <TableHead scope="col" className="px-4 py-3 text-[11px] font-semibold text-[var(--text-tertiary)] uppercase tracking-wide">Client</TableHead>
-              <TableHead scope="col" className="px-4 py-3 text-[11px] font-semibold text-[var(--text-tertiary)] uppercase tracking-wide">Meeting</TableHead>
-              <TableHead scope="col" className="px-4 py-3 text-[11px] font-semibold text-[var(--text-tertiary)] uppercase tracking-wide">When</TableHead>
-              <TableHead scope="col" className="px-4 py-3 text-[11px] font-semibold text-[var(--text-tertiary)] uppercase tracking-wide">Alerts</TableHead>
-              <TableHead scope="col" className="px-4 py-3 text-[11px] font-semibold text-[var(--text-tertiary)] uppercase tracking-wide">Open Actions</TableHead>
-              <TableHead scope="col" className="px-4 py-3 text-[11px] font-semibold text-[var(--text-tertiary)] uppercase tracking-wide">Status</TableHead>
-              <TableHead scope="col" className="px-4 py-3 text-[11px] font-semibold text-[var(--text-tertiary)] uppercase tracking-wide">Actions</TableHead>
+              {columns.map((c) => (
+                <TableHead key={c.title} scope="col" className="px-3 py-3">
+                  <ColumnFilter title={c.title} sections={c.sections} onChange={handleColumnFilter} />
+                </TableHead>
+              ))}
+              <TableHead scope="col" className="px-3 py-3 text-xs font-semibold text-[var(--text-tertiary)] uppercase tracking-wide">Actions</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
+            {slice.length === 0 && (
+              // The headers stay, so the filter that emptied the list can be changed.
+              <TableRow className="hover:bg-transparent">
+                <TableCell colSpan={columns.length + 2} className="px-4 py-14 text-center">
+                  <div className="text-sm font-semibold text-[var(--text-primary)] mb-1">No meetings found</div>
+                  <p className="text-xs text-[var(--text-tertiary)] mb-4">Try changing a column filter or your search.</p>
+                  <Button variant="secondary" size="sm" onClick={onReset}>Reset filters</Button>
+                </TableCell>
+              </TableRow>
+            )}
             {slice.map((meeting) => {
               const action = primaryAction(meeting.status);
               const openActions = meeting.actionItems.filter((a) => a.status !== "completed").length;
@@ -170,11 +210,11 @@ export function MeetingTable({ meetings, onRowClick }: MeetingTableProps) {
                   aria-label={`Open ${meeting.meetingType} for ${meeting.client.name}`}
                   className="cursor-pointer group"
                 >
-                  <TableCell className="px-4 py-3.5" onClick={(e) => e.stopPropagation()}>
+                  <TableCell className="px-3 py-3.5" onClick={(e) => e.stopPropagation()}>
                     <Checkbox checked={checkedIds.has(meeting.id)} onChange={() => toggleOne(meeting.id)} size="sm" aria-label={`Select ${meeting.client.name}`} />
                   </TableCell>
 
-                  <TableCell className="px-4 py-3.5">
+                  <TableCell className="px-3 py-3.5">
                     <div className="flex items-center gap-2.5">
                       <Avatar size="sm" initials={initials(meeting.client.name)} />
                       <div>
@@ -184,22 +224,22 @@ export function MeetingTable({ meetings, onRowClick }: MeetingTableProps) {
                     </div>
                   </TableCell>
 
-                  <TableCell className="px-4 py-3.5">
+                  <TableCell className="px-3 py-3.5">
                     <div>
                       <div className="text-sm font-medium text-[var(--text-primary)] leading-snug">{meeting.meetingType}</div>
                       <div className="text-xs text-[var(--text-tertiary)] leading-tight">{meeting.mode} · {meeting.duration}</div>
                     </div>
                   </TableCell>
 
-                  <TableCell className="px-4 py-3.5">
+                  <TableCell className="px-3 py-3.5">
                     <WhenCell label={meeting.dateLabel} urgency={meeting.urgency} />
                   </TableCell>
 
-                  <TableCell className="px-4 py-3.5">
+                  <TableCell className="px-3 py-3.5">
                     <AlertsCell alerts={meeting.alerts} />
                   </TableCell>
 
-                  <TableCell className="px-4 py-3.5">
+                  <TableCell className="px-3 py-3.5">
                     {openActions > 0 ? (
                       <span className="text-sm font-semibold text-[var(--text-brand-primary)]">{openActions}</span>
                     ) : (
@@ -207,13 +247,13 @@ export function MeetingTable({ meetings, onRowClick }: MeetingTableProps) {
                     )}
                   </TableCell>
 
-                  <TableCell className="px-4 py-3.5">
+                  <TableCell className="px-3 py-3.5">
                     <Badge color={statusToColor(meeting.status)} leadingIcon="dot" size="sm">
                       {STATUS_LABELS[meeting.status]}
                     </Badge>
                   </TableCell>
 
-                  <TableCell className="px-4 py-3.5" onClick={(e) => e.stopPropagation()}>
+                  <TableCell className="px-3 py-3.5" onClick={(e) => e.stopPropagation()}>
                     <div className="flex items-center gap-1.5">
                       <Button
                         variant={action.variant}
@@ -249,7 +289,7 @@ export function MeetingTable({ meetings, onRowClick }: MeetingTableProps) {
 
       <div className="flex items-center justify-between mt-4 px-1">
         <div className="text-xs text-[var(--text-tertiary)]">
-          Showing {((page - 1) * pageSize) + 1}–{Math.min(page * pageSize, meetings.length)} of {meetings.length} meetings
+          Showing {meetings.length === 0 ? 0 : (page - 1) * pageSize + 1}–{Math.min(page * pageSize, meetings.length)} of {meetings.length} meetings
         </div>
         <div className="flex items-center gap-1">
           <Button variant="secondary" size="sm" iconOnly leadingIcon={<ChevronLeft size={14} strokeWidth={2} />} onClick={() => setPage((p) => Math.max(1, p - 1))} disabled={page === 1} aria-label="Previous page" />

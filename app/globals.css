@@ -30,8 +30,8 @@
     --color-brand-900: #06231d;
 
     /* Primary / Grey */
-    --color-grey-25: #fbfbfb;
-    --color-grey-50: #f0f1f2;
+    --color-grey-25: #fafafa;
+    --color-grey-50: #f1f3f6;
     --color-grey-100: #e9eaec;
     --color-grey-200: #d1d3d8;
     --color-grey-250: #a7acb4;
@@ -42,12 +42,12 @@
     --color-grey-500: #565b66;
     --color-grey-700: #40444d;
     --color-grey-800: #30333a;
-    --color-grey-900: #25282d;
-    --color-grey-925: #202227;
+    --color-grey-900: #26292e;
+    --color-grey-925: #1F2229;
     --color-grey-950: #1b1d21;
 
     /* Primary / Warning */
-    --color-warning-25: #fff9f2;
+    --color-warning-25: #fff2e1;
     --color-warning-50: #fbf1e6;
     --color-warning-100: #f3d5b2;
     --color-warning-200: #eec08c;
@@ -61,7 +61,7 @@
 
     /* Primary / Error */
     --color-error-25: #fffbfb;
-    --color-error-50: #fef3f2;
+    --color-error-50: #fcf1f0;
     --color-error-100: #f4bcbc;
     --color-error-200: #ef9b9b;
     --color-error-300: #e86e6e;
@@ -73,7 +73,7 @@
     --color-error-900: #5c1010;
 
     /* Primary / Success */
-    --color-success-25: #f3f9f4;
+    --color-success-25: #f4faf5;
     --color-success-50: #ebf4ec;
     --color-success-100: #c1dcc3;
     --color-success-200: #a3cba5;
@@ -87,7 +87,7 @@
 
     /* Primary / Info */
     --color-info-25: #f5f8ff;
-    --color-info-50: #eff4ff;
+    --color-info-50: #edf2fd;
     --color-info-100: #d1e0ff;
     --color-info-200: #b2ccff;
     --color-info-300: #84adff;
@@ -140,7 +140,7 @@
 
     /* Secondary / Rose */
     --color-rose-25: #fff5f6;
-    --color-rose-50: #fff1f3;
+    --color-rose-50: #faecee;
     --color-rose-100: #ffe4e8;
     --color-rose-200: #fecdd6;
     --color-rose-300: #fea3b4;
@@ -153,7 +153,7 @@
 
     /* Secondary / Orange */
     --color-orange-25: #fefaf5;
-    --color-orange-50: #fef6ee;
+    --color-orange-50: #fef5ec;
     --color-orange-100: #fdead7;
     --color-orange-200: #f9dbaf;
     --color-orange-300: #f7b27a;
@@ -806,7 +806,6 @@
     --select-sm-chevron: 16px;  --select-md-chevron: 20px;
     --select-icon-size:   20px;   /* leading icon */
     --select-avatar-size: 24px;   /* leading avatar */
-    --select-dot-size:    8px;    /* circle, in a 10px slot */
 
     /* Trigger colors  — Select/* tokens */
     --select-label-text:      var(--text-secondary);   /* Select/Text/Label */
@@ -816,7 +815,6 @@
     --select-hint-text:       var(--text-tertiary);   /* Select/Text/Hint */
     --select-icon:            var(--icon-placeholder);   /* Select/Icon/Default (chevron) */
     --select-leading-icon:    var(--icon-quaternary);    /* Icon/Default/Quaternary */
-    --select-dot:             var(--fg-status-success);  /* Foreground/Status/Success */
     --select-avatar-ring:     var(--border-secondary);
     --select-bg:              var(--bg-primary);   /* Select/Background/Default */
     /* Rest border matches Input: Border.Default.Control (Grey 285, 3.76:1 on white,
@@ -859,7 +857,7 @@
     --select-item-text:       var(--text-primary);
     --select-item-secondary:  var(--text-tertiary);
     --select-item-bg-hover:   #fafafa;   /* Figma Colors/Background/bg-primary_hover */
-    --select-item-check:      var(--icon-brand-primary);   /* brand-500 */
+    --select-item-check:      var(--icon-brand-primary);   /* Figma color/icon/brand/primary #2f7d6b (select and combobox items) */
     --select-item-text-dis:   var(--text-disabled);
 
     /* ── Chip ───────────────────────────────────────────────────
@@ -1113,16 +1111,16 @@
     --tabs-sm-line-px: 12px; --tabs-md-line-px: 16px; --tabs-lg-line-px: 24px;
 
     /* Count pill (Figma tabs/trigger/count/*) */
-    --tabs-count-bg-inactive:     var(--color-grey-50);    /* #f0f1f2 */
+    --tabs-count-bg-inactive:     var(--color-grey-50);    /* #f1f3f6 */
     --tabs-count-text-inactive:   var(--color-grey-300);   /* #6b7280 */
     --tabs-count-bg-active:       var(--bg-primary);       /* #ffffff */
-    --tabs-count-text-active:     var(--text-primary);     /* #25282d */
+    --tabs-count-text-active:     var(--text-primary);     /* #26292e */
     --tabs-count-border-active:   var(--border-primary);
 
     /* Trigger colors */
     --tabs-trigger-text:          var(--color-grey-300);   /* #6b7280 Default (Figma Tabs/Trigger/Default/text) */
-    --tabs-trigger-text-hover:    var(--text-primary);   /* #25282d Hover */
-    --tabs-trigger-text-active:   var(--text-primary);   /* #25282d Active */
+    --tabs-trigger-text-hover:    var(--text-primary);   /* #26292e Hover */
+    --tabs-trigger-text-active:   var(--text-primary);   /* #26292e Active */
     --tabs-trigger-text-disabled: var(--text-disabled);
     --tabs-trigger-icon-disabled: var(--fg-disabled);   /* differs from text-disabled in dark mode */
     --tabs-trigger-bg-hover:      var(--overlay-medium);   /* Black 12% on the Grey 100 track: clearly darker; White 8% in dark */
@@ -1172,9 +1170,9 @@
        Light values from the file; text / background per colour. */
     --avatar-primary-text:      #226657;  --avatar-primary-bg:      #eaf4f1;
     --avatar-positive-text:     #28652b;  --avatar-positive-bg:     #ebf4ec;
-    --avatar-negative-text:     #9c1b1b;  --avatar-negative-bg:     #fef3f2;
+    --avatar-negative-text:     #9c1b1b;  --avatar-negative-bg:     #fcf1f0;
     --avatar-notice-text:       #9a5404;  --avatar-notice-bg:       #fbf1e6;
-    --avatar-info-text:         #0040c1;  --avatar-info-bg:         #eff4ff;
+    --avatar-info-text:         #0040c1;  --avatar-info-bg:         #edf2fd;
     /* Cut-out ring around the status dot — tracks the surface behind the
        avatar, so it must follow --bg-primary rather than a border colour. */
     --avatar-ring:        var(--bg-primary);
@@ -1205,12 +1203,12 @@
     /* Figma Avatar/AddButton values (9971:37161 variables) */
     --avatar-add-bg:          #ffffff;   /* Avatar/AddButton/Background/Default */
     --avatar-add-border:      #d1d3d8;   /* Avatar/AddButton/Border/Default */
-    --avatar-add-bg-hover:    #f0f1f2;   /* Avatar/AddButton/Background/Hover */
+    --avatar-add-bg-hover:    #f1f3f6;   /* Avatar/AddButton/Background/Hover */
     /* Figma: legacy fg-quaternary #a4a7ae (2.5:1) — the plus is the only
        affordance, so it uses the placeholder icon colour to reach 3:1. */
     --avatar-add-icon:        #a4a7ae;   /* Avatar/AddButton/Icon/Default (fg-quaternary) */
     --avatar-add-icon-hover:  #40444d;   /* Avatar/AddButton/Icon/Hover */
-    --avatar-add-bg-dis:      #f0f1f2;   /* Avatar/AddButton/Background/Disabled */
+    --avatar-add-bg-dis:      #f1f3f6;   /* Avatar/AddButton/Background/Disabled */
     --avatar-add-border-dis:  #d1d3d8;   /* Avatar/AddButton/Border/Disabled */
     --avatar-add-icon-dis:    #6b7280;   /* Avatar/AddButton/Icon/Disabled */
     --avatar-add-focus-bg:    #ffffff;   /* Avatar/AddButton/Focus/Background */
@@ -1490,17 +1488,17 @@
     --cmp-button-brand-link-grey-disabled-text: #6b7280;
     --cmp-button-brand-link-grey-hover-background: #ffffff00;
     --cmp-button-brand-link-grey-hover-border: #ffffff00;
-    --cmp-button-brand-link-grey-hover-icon: #25282d;
-    --cmp-button-brand-link-grey-hover-text: #25282d;
+    --cmp-button-brand-link-grey-hover-icon: #26292e;
+    --cmp-button-brand-link-grey-hover-text: #26292e;
     --cmp-button-brand-link-grey-pressed-background: #ffffff00;
     --cmp-button-brand-link-grey-pressed-border: #ffffff00;
-    --cmp-button-brand-link-grey-pressed-icon: #25282d;
-    --cmp-button-brand-link-grey-pressed-text: #25282d;
+    --cmp-button-brand-link-grey-pressed-icon: #26292e;
+    --cmp-button-brand-link-grey-pressed-text: #26292e;
     --cmp-button-brand-primary-default-background: #2f7d6b;
     --cmp-button-brand-primary-default-border: #2f7d6b;
     --cmp-button-brand-primary-default-icon: #ffffff;
     --cmp-button-brand-primary-default-text: #ffffff;
-    --cmp-button-brand-primary-disabled-background: #f0f1f2;
+    --cmp-button-brand-primary-disabled-background: #f1f3f6;
     --cmp-button-brand-primary-disabled-border: #d1d3d8;
     --cmp-button-brand-primary-disabled-icon: #6b7280;
     --cmp-button-brand-primary-disabled-text: #6b7280;
@@ -1516,7 +1514,7 @@
     --cmp-button-brand-secondary-default-border: #d1d3d8;
     --cmp-button-brand-secondary-default-icon: #565b66;
     --cmp-button-brand-secondary-default-text: #565b66;
-    --cmp-button-brand-secondary-disabled-background: #fbfbfb;
+    --cmp-button-brand-secondary-disabled-background: #fafafa;
     --cmp-button-brand-secondary-disabled-border: #e9eaec;
     --cmp-button-brand-secondary-disabled-icon: #6b7280;
     --cmp-button-brand-secondary-disabled-text: #6b7280;
@@ -1524,14 +1522,14 @@
     --cmp-button-brand-secondary-height-height-md: 40px;
     --cmp-button-brand-secondary-height-height-sm: 36px;
     --cmp-button-brand-secondary-height-height-xl: 44px;
-    --cmp-button-brand-secondary-hover-background: #f0f1f2;
+    --cmp-button-brand-secondary-hover-background: #f1f3f6;
     --cmp-button-brand-secondary-hover-border: #606773;
     --cmp-button-brand-secondary-hover-icon: #40444d;
-    --cmp-button-brand-secondary-hover-text: #25282d;
+    --cmp-button-brand-secondary-hover-text: #26292e;
     --cmp-button-brand-secondary-pressed-background: #e9eaec;
     --cmp-button-brand-secondary-pressed-border: #2f7d6b;
-    --cmp-button-brand-secondary-pressed-icon: #25282d;
-    --cmp-button-brand-secondary-pressed-text: #25282d;
+    --cmp-button-brand-secondary-pressed-icon: #26292e;
+    --cmp-button-brand-secondary-pressed-text: #26292e;
     --cmp-button-brand-tertiary-default-background: #ffffff;
     --cmp-button-brand-tertiary-default-border: #e9eaec;
     --cmp-button-brand-tertiary-default-icon: #565b66;
@@ -1540,14 +1538,14 @@
     --cmp-button-brand-tertiary-disabled-border: #ffffff00;
     --cmp-button-brand-tertiary-disabled-icon: #6b7280;
     --cmp-button-brand-tertiary-disabled-text: #6b7280;
-    --cmp-button-brand-tertiary-hover-background: #fbfbfb;
+    --cmp-button-brand-tertiary-hover-background: #fafafa;
     --cmp-button-brand-tertiary-hover-border: #d1d3d8;
-    --cmp-button-brand-tertiary-hover-icon: #25282d;
+    --cmp-button-brand-tertiary-hover-icon: #26292e;
     --cmp-button-brand-tertiary-hover-text: #30333a;
     --cmp-button-brand-tertiary-pressed-background: #e9eaec;
     --cmp-button-brand-tertiary-pressed-border: #2f7d6b;
-    --cmp-button-brand-tertiary-pressed-icon: #25282d;
-    --cmp-button-brand-tertiary-pressed-text: #25282d;
+    --cmp-button-brand-tertiary-pressed-icon: #26292e;
+    --cmp-button-brand-tertiary-pressed-text: #26292e;
     --cmp-button-destructive-height-height-lg: 48px;
     --cmp-button-destructive-height-height-md: 40px;
     --cmp-button-destructive-height-height-sm: 36px;
@@ -1578,17 +1576,17 @@
     --cmp-button-destructive-link-grey-disabled-text: #6b7280;
     --cmp-button-destructive-link-grey-hover-background: #ffffff00;
     --cmp-button-destructive-link-grey-hover-border: #ffffff00;
-    --cmp-button-destructive-link-grey-hover-icon: #25282d;
-    --cmp-button-destructive-link-grey-hover-text: #25282d;
+    --cmp-button-destructive-link-grey-hover-icon: #26292e;
+    --cmp-button-destructive-link-grey-hover-text: #26292e;
     --cmp-button-destructive-link-grey-pressed-background: #ffffff00;
     --cmp-button-destructive-link-grey-pressed-border: #ffffff00;
-    --cmp-button-destructive-link-grey-pressed-icon: #25282d;
-    --cmp-button-destructive-link-grey-pressed-text: #25282d;
+    --cmp-button-destructive-link-grey-pressed-icon: #26292e;
+    --cmp-button-destructive-link-grey-pressed-text: #26292e;
     --cmp-button-destructive-primary-default-background: #dc2626;
     --cmp-button-destructive-primary-default-border: #dc2626;
     --cmp-button-destructive-primary-default-icon: #ffffff;
     --cmp-button-destructive-primary-default-text: #ffffff;
-    --cmp-button-destructive-primary-disabled-background: #f0f1f2;
+    --cmp-button-destructive-primary-disabled-background: #f1f3f6;
     --cmp-button-destructive-primary-disabled-border: #d1d3d8;
     --cmp-button-destructive-primary-disabled-icon: #6b7280;
     --cmp-button-destructive-primary-disabled-text: #6b7280;
@@ -1608,7 +1606,7 @@
     --cmp-button-destructive-secondary-disabled-border: #d1d3d8;
     --cmp-button-destructive-secondary-disabled-icon: #6b7280;
     --cmp-button-destructive-secondary-disabled-text: #6b7280;
-    --cmp-button-destructive-secondary-hover-background: #fef3f2;
+    --cmp-button-destructive-secondary-hover-background: #fcf1f0;
     --cmp-button-destructive-secondary-hover-border: #c82323;
     --cmp-button-destructive-secondary-hover-icon: #c82323;
     --cmp-button-destructive-secondary-hover-text: #c82323;
@@ -1624,7 +1622,7 @@
     --cmp-button-destructive-tertiary-disabled-border: #ffffff00;
     --cmp-button-destructive-tertiary-disabled-icon: #6b7280;
     --cmp-button-destructive-tertiary-disabled-text: #6b7280;
-    --cmp-button-destructive-tertiary-hover-background: #fef3f2;
+    --cmp-button-destructive-tertiary-hover-background: #fcf1f0;
     --cmp-button-destructive-tertiary-hover-border: #f4bcbc;
     --cmp-button-destructive-tertiary-hover-icon: #c82323;
     --cmp-button-destructive-tertiary-hover-text: #c82323;
@@ -1644,13 +1642,13 @@
     --cmp-icon-weight-strong: 2.5px;
     /* list item */
     --cmp-list-item-background-default: #ffffff;
-    --cmp-list-item-background-hover: #f0f1f2;
+    --cmp-list-item-background-hover: #f1f3f6;
     --cmp-list-item-background-selected: #eaf4f1;
     --cmp-list-item-border-divider: #e9eaec;
     --cmp-list-item-icon-check: #2f7d6b;
-    --cmp-list-item-text-default: #25282d;
+    --cmp-list-item-text-default: #26292e;
     --cmp-list-item-text-disabled: #6b7280;
-    --cmp-list-item-tile-background-disabled: #f0f1f2;
+    --cmp-list-item-tile-background-disabled: #f1f3f6;
     --cmp-list-item-tile-background: #eaf4f1;
     --cmp-list-item-tile-icon-disabled: #6b7280;
     --cmp-list-item-tile-icon: #2f7d6b;
@@ -1659,14 +1657,14 @@
     --cmp-segmentcontrol-active-background: #ffffff;
     --cmp-segmentcontrol-active-icon: #2f7d6b;
     --cmp-segmentcontrol-active-shadow: #0000000a;
-    --cmp-segmentcontrol-active-text: #25282d;
+    --cmp-segmentcontrol-active-text: #26292e;
     --cmp-segmentcontrol-default-background: #ffffff;
     --cmp-segmentcontrol-default-icon: #40444d;
     --cmp-segmentcontrol-default-text: #6b7280;
     --cmp-segmentcontrol-disabled-background: #ffffff;
     --cmp-segmentcontrol-disabled-icon: #6b7280;
     --cmp-segmentcontrol-disabled-text: #6b7280;
-    --cmp-segmentcontrol-track-background: #f0f1f2;
+    --cmp-segmentcontrol-track-background: #f1f3f6;
     /* switch */
     --cmp-switch-default-background: #e9eaec;
     --cmp-switch-default-border: #d1d3d8;
@@ -1681,7 +1679,7 @@
     --cmp-switch-dimension-sm-height: 20px;
     --cmp-switch-dimension-sm-thumb-size: 16px;
     --cmp-switch-dimension-sm-width: 36px;
-    --cmp-switch-disabled-background: #f0f1f2;
+    --cmp-switch-disabled-background: #f1f3f6;
     --cmp-switch-disabled-border: #d1d3d8;
     --cmp-switch-disabled-knob-background: #ffffff;
     --cmp-switch-disabled-knob-shadow: #00000014;
@@ -1694,7 +1692,7 @@
     --cmp-switch-hover-knob-background: #ffffff;
     --cmp-switch-hover-knob-shadow: #00000014;
     /* badge */
-    --cmp-badge-blue-background: #eff4ff;
+    --cmp-badge-blue-background: #edf2fd;
     --cmp-badge-blue-border: #d1e0ff;
     --cmp-badge-blue-dot: #2970ff;
     --cmp-badge-blue-icon: #0040c1;
@@ -1704,12 +1702,12 @@
     --cmp-badge-brand-dot: #2f7d6b;
     --cmp-badge-brand-icon: #226657;
     --cmp-badge-brand-text: #226657;
-    --cmp-badge-error-background: #fef3f2;
+    --cmp-badge-error-background: #fcf1f0;
     --cmp-badge-error-border: #f4bcbc;
     --cmp-badge-error-dot: #dc2626;
     --cmp-badge-error-icon: #9c1b1b;
     --cmp-badge-error-text: #9c1b1b;
-    --cmp-badge-grey-background: #f0f1f2;
+    --cmp-badge-grey-background: #f1f3f6;
     --cmp-badge-grey-border: #d1d3d8;
     --cmp-badge-grey-dot: #565b66;
     --cmp-badge-grey-icon: #40444d;
@@ -1728,7 +1726,7 @@
     --cmp-buttongroup-brand-primary-default-background: #2f7d6b;
     --cmp-buttongroup-brand-primary-default-icon: #ffffff;
     --cmp-buttongroup-brand-primary-default-text: #ffffff;
-    --cmp-buttongroup-brand-primary-disabled-background: #f0f1f2;
+    --cmp-buttongroup-brand-primary-disabled-background: #f1f3f6;
     --cmp-buttongroup-brand-primary-disabled-icon: #6b7280;
     --cmp-buttongroup-brand-primary-disabled-text: #6b7280;
     --cmp-buttongroup-brand-primary-hover-background: #226657;
@@ -1738,23 +1736,23 @@
     --cmp-buttongroup-brand-secondary-default-border: #d1d3d8;
     --cmp-buttongroup-brand-secondary-default-icon: #565b66;
     --cmp-buttongroup-brand-secondary-default-text: #565b66;
-    --cmp-buttongroup-brand-secondary-disabled-background: #fbfbfb;
+    --cmp-buttongroup-brand-secondary-disabled-background: #fafafa;
     --cmp-buttongroup-brand-secondary-disabled-border: #e9eaec;
     --cmp-buttongroup-brand-secondary-disabled-icon: #6b7280;
     --cmp-buttongroup-brand-secondary-disabled-text: #6b7280;
-    --cmp-buttongroup-brand-secondary-hover-background: #f0f1f2;
+    --cmp-buttongroup-brand-secondary-hover-background: #f1f3f6;
     --cmp-buttongroup-brand-secondary-hover-border: #606773;
     --cmp-buttongroup-brand-secondary-hover-icon: #40444d;
-    --cmp-buttongroup-brand-secondary-hover-text: #25282d;
+    --cmp-buttongroup-brand-secondary-hover-text: #26292e;
     --cmp-buttongroup-brand-tertiary-default-border: #d1d3d8;
     --cmp-buttongroup-brand-tertiary-default-icon: #565b66;
     --cmp-buttongroup-brand-tertiary-default-text: #565b66;
     --cmp-buttongroup-brand-tertiary-disabled-border: #e9eaec;
     --cmp-buttongroup-brand-tertiary-disabled-icon: #6b7280;
     --cmp-buttongroup-brand-tertiary-disabled-text: #6b7280;
-    --cmp-buttongroup-brand-tertiary-hover-background: #fbfbfb;
+    --cmp-buttongroup-brand-tertiary-hover-background: #fafafa;
     --cmp-buttongroup-brand-tertiary-hover-border: #606773;
-    --cmp-buttongroup-brand-tertiary-hover-icon: #25282d;
+    --cmp-buttongroup-brand-tertiary-hover-icon: #26292e;
     --cmp-buttongroup-brand-tertiary-hover-text: #30333a;
     --cmp-buttongroup-destructive-primary-default-background: #dc2626;
     --cmp-buttongroup-destructive-primary-default-icon: #ffffff;
@@ -1769,7 +1767,7 @@
     --cmp-buttongroup-destructive-secondary-default-border: #dc2626;
     --cmp-buttongroup-destructive-secondary-default-icon: #dc2626;
     --cmp-buttongroup-destructive-secondary-default-text: #c82323;
-    --cmp-buttongroup-destructive-secondary-disabled-background: #fbfbfb;
+    --cmp-buttongroup-destructive-secondary-disabled-background: #fafafa;
     --cmp-buttongroup-destructive-secondary-disabled-border: #e9eaec;
     --cmp-buttongroup-destructive-secondary-disabled-icon: #6b7280;
     --cmp-buttongroup-destructive-secondary-disabled-text: #6b7280;
@@ -1783,7 +1781,7 @@
     --cmp-buttongroup-destructive-tertiary-disabled-border: #e9eaec;
     --cmp-buttongroup-destructive-tertiary-disabled-icon: #6b7280;
     --cmp-buttongroup-destructive-tertiary-disabled-text: #6b7280;
-    --cmp-buttongroup-destructive-tertiary-hover-background: #fef3f2;
+    --cmp-buttongroup-destructive-tertiary-hover-background: #fcf1f0;
     --cmp-buttongroup-destructive-tertiary-hover-border: #dc2626;
     --cmp-buttongroup-destructive-tertiary-hover-icon: #c82323;
     --cmp-buttongroup-destructive-tertiary-hover-text: #c82323;
@@ -1800,7 +1798,7 @@
     --cmp-buttongroup-positive-secondary-default-border: #388e3c;
     --cmp-buttongroup-positive-secondary-default-icon: #388e3c;
     --cmp-buttongroup-positive-secondary-default-text: #1f4e21;
-    --cmp-buttongroup-positive-secondary-disabled-background: #fbfbfb;
+    --cmp-buttongroup-positive-secondary-disabled-background: #fafafa;
     --cmp-buttongroup-positive-secondary-disabled-border: #e9eaec;
     --cmp-buttongroup-positive-secondary-disabled-icon: #6b7280;
     --cmp-buttongroup-positive-secondary-disabled-text: #6b7280;
@@ -1853,7 +1851,7 @@
     --cmp-checkbox-checked-default-background: #2f7d6b;
     --cmp-checkbox-checked-default-border: #2f7d6b;
     --cmp-checkbox-checked-default-icon: #ffffff;
-    --cmp-checkbox-checked-disabled-background: #f0f1f2;
+    --cmp-checkbox-checked-disabled-background: #f1f3f6;
     --cmp-checkbox-checked-disabled-border: #d1d3d8;
     --cmp-checkbox-checked-disabled-icon: #6b7280;
     --cmp-checkbox-checked-hover-background: #164f44;
@@ -1865,7 +1863,7 @@
     --cmp-checkbox-intermediate-default-background: #2f7d6b;
     --cmp-checkbox-intermediate-default-border: #2f7d6b;
     --cmp-checkbox-intermediate-default-icon: #ffffff;
-    --cmp-checkbox-intermediate-disabled-background: #f0f1f2;
+    --cmp-checkbox-intermediate-disabled-background: #f1f3f6;
     --cmp-checkbox-intermediate-disabled-border: #d1d3d8;
     --cmp-checkbox-intermediate-disabled-icon: #6b7280;
     --cmp-checkbox-intermediate-hover-background: #164f44;
@@ -1875,9 +1873,9 @@
     --cmp-checkbox-intermediate-pressed-border: #0c3830;
     --cmp-checkbox-intermediate-pressed-icon: #ffffff;
     --cmp-checkbox-unchecked-default-background: #ffffff;
-    --cmp-checkbox-unchecked-default-border: #25282d;
-    --cmp-checkbox-unchecked-default-icon: #25282d;
-    --cmp-checkbox-unchecked-disabled-background: #f0f1f2;
+    --cmp-checkbox-unchecked-default-border: #26292e;
+    --cmp-checkbox-unchecked-default-icon: #26292e;
+    --cmp-checkbox-unchecked-disabled-background: #f1f3f6;
     --cmp-checkbox-unchecked-disabled-border: #d1d3d8;
     --cmp-checkbox-unchecked-disabled-icon: #6b7280;
     --cmp-checkbox-unchecked-hover-background: #fafffd;
@@ -1890,7 +1888,7 @@
     --cmp-radio-checked-default-background: #2f7d6b;
     --cmp-radio-checked-default-border: #2f7d6b;
     --cmp-radio-checked-default-icon: #ffffff;
-    --cmp-radio-checked-disabled-background: #f0f1f2;
+    --cmp-radio-checked-disabled-background: #f1f3f6;
     --cmp-radio-checked-disabled-border: #d1d3d8;
     --cmp-radio-checked-disabled-icon: #6b7280;
     --cmp-radio-checked-hover-background: #164f44;
@@ -1900,9 +1898,9 @@
     --cmp-radio-checked-pressed-border: #0c3830;
     --cmp-radio-checked-pressed-icon: #ffffff;
     --cmp-radio-unchecked-default-background: #ffffff;
-    --cmp-radio-unchecked-default-border: #25282d;
-    --cmp-radio-unchecked-default-icon: #25282d;
-    --cmp-radio-unchecked-disabled-background: #f0f1f2;
+    --cmp-radio-unchecked-default-border: #26292e;
+    --cmp-radio-unchecked-default-icon: #26292e;
+    --cmp-radio-unchecked-disabled-background: #f1f3f6;
     --cmp-radio-unchecked-disabled-border: #d1d3d8;
     --cmp-radio-unchecked-disabled-icon: #6b7280;
     --cmp-radio-unchecked-hover-background: #fafffd;
@@ -1918,7 +1916,7 @@
     --cmp-dropdown-avatar-default-context-text: #606773;
     --cmp-dropdown-avatar-default-leading-icon: #d1d3d8;
     --cmp-dropdown-avatar-default-trailing-icon: #565b66;
-    --cmp-dropdown-avatar-disabled-background: #f0f1f2;
+    --cmp-dropdown-avatar-disabled-background: #f1f3f6;
     --cmp-dropdown-avatar-disabled-border: #d1d3d8;
     --cmp-dropdown-avatar-disabled-content-text: #6b7280;
     --cmp-dropdown-avatar-disabled-context-text: #6b7280;
@@ -1926,21 +1924,21 @@
     --cmp-dropdown-avatar-disabled-trailing-icon: #565b66;
     --cmp-dropdown-avatar-focused-background: #ffffff;
     --cmp-dropdown-avatar-focused-border: #2f7d6b;
-    --cmp-dropdown-avatar-focused-context-text: #25282d;
+    --cmp-dropdown-avatar-focused-context-text: #26292e;
     --cmp-dropdown-avatar-focused-support-text: #565b66;
     --cmp-dropdown-avatar-focused-trailing-icon: #565b66;
     --cmp-dropdown-avatar-open-background: #ffffff;
     --cmp-dropdown-avatar-open-border: #2f7d6b;
-    --cmp-dropdown-avatar-open-context-text: #25282d;
+    --cmp-dropdown-avatar-open-context-text: #26292e;
     --cmp-dropdown-avatar-open-menu-bg: #ffffff;
     --cmp-dropdown-avatar-open-menu-border: #d1d3d8;
-    --cmp-dropdown-avatar-open-menu-selected-bg: #f0f1f2;
+    --cmp-dropdown-avatar-open-menu-selected-bg: #f1f3f6;
     --cmp-dropdown-avatar-open-selected-icon: #2f7d6b;
     --cmp-dropdown-avatar-open-support-text: #565b66;
     --cmp-dropdown-avatar-open-trailing-icon: #565b66;
     --cmp-dropdown-avatar-selected-background: #ffffff;
     --cmp-dropdown-avatar-selected-border: #7e8490;
-    --cmp-dropdown-avatar-selected-context-text: #25282d;
+    --cmp-dropdown-avatar-selected-context-text: #26292e;
     --cmp-dropdown-avatar-selected-support-text: #565b66;
     --cmp-dropdown-avatar-selected-trailing-icon: #565b66;
     --cmp-dropdown-grouped-default-background: #ffffff;
@@ -1948,29 +1946,29 @@
     --cmp-dropdown-grouped-default-context-text: #606773;
     --cmp-dropdown-grouped-default-leading-icon: #ffffff;
     --cmp-dropdown-grouped-default-shortcut-key: #ffffff;
-    --cmp-dropdown-grouped-disabled-background: #f0f1f2;
+    --cmp-dropdown-grouped-disabled-background: #f1f3f6;
     --cmp-dropdown-grouped-disabled-border: #d1d3d8;
     --cmp-dropdown-grouped-disabled-content-text: #6b7280;
     --cmp-dropdown-grouped-disabled-context-text: #6b7280;
     --cmp-dropdown-grouped-disabled-trailing-icon: #565b66;
     --cmp-dropdown-grouped-focused-background: #ffffff;
     --cmp-dropdown-grouped-focused-border: #2f7d6b;
-    --cmp-dropdown-grouped-focused-context-text: #25282d;
+    --cmp-dropdown-grouped-focused-context-text: #26292e;
     --cmp-dropdown-grouped-focused-leading-icon: #ffffff;
     --cmp-dropdown-grouped-focused-support-text: #565b66;
     --cmp-dropdown-grouped-open-background: #ffffff;
     --cmp-dropdown-grouped-open-border: #2f7d6b;
-    --cmp-dropdown-grouped-open-context-text: #25282d;
+    --cmp-dropdown-grouped-open-context-text: #26292e;
     --cmp-dropdown-grouped-open-leading-icon: #ffffff;
     --cmp-dropdown-grouped-open-menu-bg: #ffffff;
     --cmp-dropdown-grouped-open-menu-border: #d1d3d8;
-    --cmp-dropdown-grouped-open-menu-selected-bg: #f0f1f2;
+    --cmp-dropdown-grouped-open-menu-selected-bg: #f1f3f6;
     --cmp-dropdown-grouped-open-selected-icon: #2f7d6b;
     --cmp-dropdown-grouped-open-shortcut-key: #ffffff;
     --cmp-dropdown-grouped-open-support-text: #565b66;
     --cmp-dropdown-grouped-selected-background: #ffffff;
     --cmp-dropdown-grouped-selected-border: #7e8490;
-    --cmp-dropdown-grouped-selected-context-text: #25282d;
+    --cmp-dropdown-grouped-selected-context-text: #26292e;
     --cmp-dropdown-grouped-selected-leading-icon: #ffffff;
     --cmp-dropdown-grouped-selected-support-text: #565b66;
     --cmp-dropdown-help-icon: #606773;
@@ -1980,7 +1978,7 @@
     --cmp-dropdown-icon-leading-default-context-text: #606773;
     --cmp-dropdown-icon-leading-default-leading-icon: #565b66;
     --cmp-dropdown-icon-leading-default-trailing-icon: #565b66;
-    --cmp-dropdown-icon-leading-disabled-background: #f0f1f2;
+    --cmp-dropdown-icon-leading-disabled-background: #f1f3f6;
     --cmp-dropdown-icon-leading-disabled-border: #d1d3d8;
     --cmp-dropdown-icon-leading-disabled-content-text: #6b7280;
     --cmp-dropdown-icon-leading-disabled-context-text: #6b7280;
@@ -1988,23 +1986,23 @@
     --cmp-dropdown-icon-leading-disabled-trailing-icon: #565b66;
     --cmp-dropdown-icon-leading-focused-background: #ffffff;
     --cmp-dropdown-icon-leading-focused-border: #2f7d6b;
-    --cmp-dropdown-icon-leading-focused-context-text: #25282d;
+    --cmp-dropdown-icon-leading-focused-context-text: #26292e;
     --cmp-dropdown-icon-leading-focused-leading-icon: #565b66;
     --cmp-dropdown-icon-leading-focused-support-text: #565b66;
     --cmp-dropdown-icon-leading-focused-trailing-icon: #565b66;
     --cmp-dropdown-icon-leading-open-background: #ffffff;
     --cmp-dropdown-icon-leading-open-border: #2f7d6b;
-    --cmp-dropdown-icon-leading-open-context-text: #25282d;
+    --cmp-dropdown-icon-leading-open-context-text: #26292e;
     --cmp-dropdown-icon-leading-open-leading-icon: #565b66;
     --cmp-dropdown-icon-leading-open-menu-bg: #ffffff;
     --cmp-dropdown-icon-leading-open-menu-border: #d1d3d8;
-    --cmp-dropdown-icon-leading-open-menu-selected-bg: #f0f1f2;
+    --cmp-dropdown-icon-leading-open-menu-selected-bg: #f1f3f6;
     --cmp-dropdown-icon-leading-open-selected-icon: #2f7d6b;
     --cmp-dropdown-icon-leading-open-support-text: #565b66;
     --cmp-dropdown-icon-leading-open-trailing-icon: #565b66;
     --cmp-dropdown-icon-leading-selected-background: #ffffff;
     --cmp-dropdown-icon-leading-selected-border: #7e8490;
-    --cmp-dropdown-icon-leading-selected-context-text: #25282d;
+    --cmp-dropdown-icon-leading-selected-context-text: #26292e;
     --cmp-dropdown-icon-leading-selected-leading-icon: #565b66;
     --cmp-dropdown-icon-leading-selected-support-text: #565b66;
     --cmp-dropdown-icon-leading-selected-trailing-icon: #565b66;
@@ -2014,30 +2012,30 @@
     --cmp-dropdown-multi-select-default-context-text: #606773;
     --cmp-dropdown-multi-select-default-leading-icon: #ffffff;
     --cmp-dropdown-multi-select-default-shortcut-key: #ffffff;
-    --cmp-dropdown-multi-select-disabled-background: #f0f1f2;
+    --cmp-dropdown-multi-select-disabled-background: #f1f3f6;
     --cmp-dropdown-multi-select-disabled-border: #d1d3d8;
     --cmp-dropdown-multi-select-disabled-content-text: #6b7280;
     --cmp-dropdown-multi-select-disabled-context-text: #6b7280;
     --cmp-dropdown-multi-select-disabled-trailing-icon: #565b66;
     --cmp-dropdown-multi-select-focused-background: #ffffff;
     --cmp-dropdown-multi-select-focused-border: #2f7d6b;
-    --cmp-dropdown-multi-select-focused-context-text: #25282d;
+    --cmp-dropdown-multi-select-focused-context-text: #26292e;
     --cmp-dropdown-multi-select-focused-leading-icon: #ffffff;
     --cmp-dropdown-multi-select-focused-shortcut-key: #ffffff;
     --cmp-dropdown-multi-select-focused-support-text: #565b66;
     --cmp-dropdown-multi-select-open-background: #ffffff;
     --cmp-dropdown-multi-select-open-border: #2f7d6b;
-    --cmp-dropdown-multi-select-open-context-text: #25282d;
+    --cmp-dropdown-multi-select-open-context-text: #26292e;
     --cmp-dropdown-multi-select-open-leading-icon: #ffffff;
     --cmp-dropdown-multi-select-open-menu-bg: #ffffff;
     --cmp-dropdown-multi-select-open-menu-border: #d1d3d8;
-    --cmp-dropdown-multi-select-open-menu-selected-bg: #f0f1f2;
+    --cmp-dropdown-multi-select-open-menu-selected-bg: #f1f3f6;
     --cmp-dropdown-multi-select-open-selected-icon: #ffffff;
     --cmp-dropdown-multi-select-open-shortcut-key: #ffffff;
     --cmp-dropdown-multi-select-open-support-text: #565b66;
     --cmp-dropdown-multi-select-selected-background: #ffffff;
     --cmp-dropdown-multi-select-selected-border: #7e8490;
-    --cmp-dropdown-multi-select-selected-context-text: #25282d;
+    --cmp-dropdown-multi-select-selected-context-text: #26292e;
     --cmp-dropdown-multi-select-selected-leading-icon: #ffffff;
     --cmp-dropdown-multi-select-selected-support-text: #565b66;
     --cmp-dropdown-scroll-bg: #0000003d;
@@ -2046,7 +2044,7 @@
     --cmp-dropdown-search-default-context-text: #606773;
     --cmp-dropdown-search-default-leading-icon: #565b66;
     --cmp-dropdown-search-default-shortcut-key: #6b7280;
-    --cmp-dropdown-search-disabled-background: #f0f1f2;
+    --cmp-dropdown-search-disabled-background: #f1f3f6;
     --cmp-dropdown-search-disabled-border: #d1d3d8;
     --cmp-dropdown-search-disabled-content-text: #6b7280;
     --cmp-dropdown-search-disabled-context-text: #6b7280;
@@ -2054,23 +2052,23 @@
     --cmp-dropdown-search-disabled-shortcut-key: #6b7280;
     --cmp-dropdown-search-focused-background: #ffffff;
     --cmp-dropdown-search-focused-border: #2f7d6b;
-    --cmp-dropdown-search-focused-context-text: #25282d;
+    --cmp-dropdown-search-focused-context-text: #26292e;
     --cmp-dropdown-search-focused-leading-icon: #565b66;
     --cmp-dropdown-search-focused-shortcut-key: #6b7280;
     --cmp-dropdown-search-focused-support-text: #565b66;
     --cmp-dropdown-search-open-background: #ffffff;
     --cmp-dropdown-search-open-border: #2f7d6b;
-    --cmp-dropdown-search-open-context-text: #25282d;
+    --cmp-dropdown-search-open-context-text: #26292e;
     --cmp-dropdown-search-open-leading-icon: #565b66;
     --cmp-dropdown-search-open-menu-bg: #ffffff;
     --cmp-dropdown-search-open-menu-border: #d1d3d8;
-    --cmp-dropdown-search-open-menu-selected-bg: #f0f1f2;
+    --cmp-dropdown-search-open-menu-selected-bg: #f1f3f6;
     --cmp-dropdown-search-open-selected-icon: #2f7d6b;
     --cmp-dropdown-search-open-shortcut-key: #6b7280;
     --cmp-dropdown-search-open-support-text: #565b66;
     --cmp-dropdown-search-selected-background: #ffffff;
     --cmp-dropdown-search-selected-border: #7e8490;
-    --cmp-dropdown-search-selected-context-text: #25282d;
+    --cmp-dropdown-search-selected-context-text: #26292e;
     --cmp-dropdown-search-selected-leading-icon: #565b66;
     --cmp-dropdown-search-selected-shortcut-key: #6b7280;
     --cmp-dropdown-search-selected-support-text: #565b66;
@@ -2078,27 +2076,27 @@
     --cmp-dropdown-single-select-default-border: #7e8490;
     --cmp-dropdown-single-select-default-context-text: #606773;
     --cmp-dropdown-single-select-default-trailing-icon: #565b66;
-    --cmp-dropdown-single-select-disabled-background: #f0f1f2;
+    --cmp-dropdown-single-select-disabled-background: #f1f3f6;
     --cmp-dropdown-single-select-disabled-border: #d1d3d8;
     --cmp-dropdown-single-select-disabled-content-text: #6b7280;
     --cmp-dropdown-single-select-disabled-context-text: #6b7280;
     --cmp-dropdown-single-select-disabled-trailing-icon: #565b66;
     --cmp-dropdown-single-select-focused-background: #ffffff;
     --cmp-dropdown-single-select-focused-border: #2f7d6b;
-    --cmp-dropdown-single-select-focused-context-text: #25282d;
+    --cmp-dropdown-single-select-focused-context-text: #26292e;
     --cmp-dropdown-single-select-focused-support-text: #565b66;
     --cmp-dropdown-single-select-open-background: #ffffff;
     --cmp-dropdown-single-select-open-border: #2f7d6b;
-    --cmp-dropdown-single-select-open-context-text: #25282d;
+    --cmp-dropdown-single-select-open-context-text: #26292e;
     --cmp-dropdown-single-select-open-menu-bg: #ffffff;
     --cmp-dropdown-single-select-open-menu-border: #d1d3d8;
-    --cmp-dropdown-single-select-open-menu-selected-bg: #f0f1f2;
+    --cmp-dropdown-single-select-open-menu-selected-bg: #f1f3f6;
     --cmp-dropdown-single-select-open-selected-icon: #2f7d6b;
     --cmp-dropdown-single-select-open-support-text: #565b66;
     --cmp-dropdown-single-select-open-trailing-icon: #565b66;
     --cmp-dropdown-single-select-selected-background: #ffffff;
     --cmp-dropdown-single-select-selected-border: #7e8490;
-    --cmp-dropdown-single-select-selected-context-text: #25282d;
+    --cmp-dropdown-single-select-selected-context-text: #26292e;
     --cmp-dropdown-single-select-selected-support-text: #565b66;
     --cmp-dropdown-single-select-selected-trailing-icon: #565b66;
     --cmp-dropdown-tags-default-background: #ffffff;
@@ -2106,7 +2104,7 @@
     --cmp-dropdown-tags-default-context-text: #606773;
     --cmp-dropdown-tags-default-leading-icon: #565b66;
     --cmp-dropdown-tags-default-shortcut-key: #6b7280;
-    --cmp-dropdown-tags-disabled-background: #f0f1f2;
+    --cmp-dropdown-tags-disabled-background: #f1f3f6;
     --cmp-dropdown-tags-disabled-border: #d1d3d8;
     --cmp-dropdown-tags-disabled-content-text: #6b7280;
     --cmp-dropdown-tags-disabled-context-text: #6b7280;
@@ -2114,7 +2112,7 @@
     --cmp-dropdown-tags-disabled-shortcut-key: #6b7280;
     --cmp-dropdown-tags-focused-background: #ffffff;
     --cmp-dropdown-tags-focused-border: #2f7d6b;
-    --cmp-dropdown-tags-focused-context-text: #25282d;
+    --cmp-dropdown-tags-focused-context-text: #26292e;
     --cmp-dropdown-tags-focused-leading-icon: #565b66;
     --cmp-dropdown-tags-focused-shortcut-key: #6b7280;
     --cmp-dropdown-tags-focused-support-text: #565b66;
@@ -2123,11 +2121,11 @@
     --cmp-dropdown-tags-focused-tag-text: #40444d;
     --cmp-dropdown-tags-open-background: #ffffff;
     --cmp-dropdown-tags-open-border: #2f7d6b;
-    --cmp-dropdown-tags-open-context-text: #25282d;
+    --cmp-dropdown-tags-open-context-text: #26292e;
     --cmp-dropdown-tags-open-leading-icon: #565b66;
     --cmp-dropdown-tags-open-menu-bg: #ffffff;
     --cmp-dropdown-tags-open-menu-border: #d1d3d8;
-    --cmp-dropdown-tags-open-menu-selected-bg: #f0f1f2;
+    --cmp-dropdown-tags-open-menu-selected-bg: #f1f3f6;
     --cmp-dropdown-tags-open-selected-icon: #2f7d6b;
     --cmp-dropdown-tags-open-shortcut-key: #6b7280;
     --cmp-dropdown-tags-open-support-text: #565b66;
@@ -2136,12 +2134,12 @@
     --cmp-dropdown-tags-open-tag-text: #40444d;
     --cmp-dropdown-tags-selected-background: #ffffff;
     --cmp-dropdown-tags-selected-border: #7e8490;
-    --cmp-dropdown-tags-selected-context-text: #25282d;
+    --cmp-dropdown-tags-selected-context-text: #26292e;
     --cmp-dropdown-tags-selected-leading-icon: #565b66;
     --cmp-dropdown-tags-selected-shortcut-key: #6b7280;
     --cmp-dropdown-tags-selected-support-text: #565b66;
     --cmp-dropdown-tags-selected-tag-bg: #ffffff;
-    --cmp-dropdown-tags-selected-tag-border: #25282d;
+    --cmp-dropdown-tags-selected-tag-border: #26292e;
     --cmp-dropdown-tags-selected-tag-icon: #565b66;
     --cmp-dropdown-tags-selected-tag-text: #40444d;
     /* tag */
@@ -2163,7 +2161,7 @@
     --cmp-tag-brand-default-background: #eaf4f1;
     --cmp-tag-brand-default-border: #8ecbba;
     --cmp-tag-brand-default-label: #226657;
-    --cmp-tag-brand-disabled-background: #f0f1f2;
+    --cmp-tag-brand-disabled-background: #f1f3f6;
     --cmp-tag-brand-disabled-border: #d1d3d8;
     --cmp-tag-brand-disabled-label: #6b7280;
     --cmp-tag-brand-dot-background: #eaf4f1;
@@ -2185,120 +2183,120 @@
     --cmp-tag-brand-selected-background: #2f7d6b;
     --cmp-tag-brand-selected-border: #8ecbba;
     --cmp-tag-brand-selected-label: #ffffff;
-    --cmp-tag-danger-avatar-background: #fef3f2;
+    --cmp-tag-danger-avatar-background: #fcf1f0;
     --cmp-tag-danger-avatar-border: #dc2626;
     --cmp-tag-danger-avatar-label: #c82323;
-    --cmp-tag-danger-basic-background: #fef3f2;
+    --cmp-tag-danger-basic-background: #fcf1f0;
     --cmp-tag-danger-basic-border: #dc2626;
     --cmp-tag-danger-basic-label: #c82323;
-    --cmp-tag-danger-closeable-background: #fef3f2;
+    --cmp-tag-danger-closeable-background: #fcf1f0;
     --cmp-tag-danger-closeable-border: #dc2626;
     --cmp-tag-danger-closeable-icon: #dc2626;
     --cmp-tag-danger-closeable-label: #c82323;
-    --cmp-tag-danger-count-background: #fef3f2;
+    --cmp-tag-danger-count-background: #fcf1f0;
     --cmp-tag-danger-count-border: #dc2626;
     --cmp-tag-danger-count-label: #c82323;
     --cmp-tag-danger-count-number-bg: #ffffff;
     --cmp-tag-danger-count-number: #c82323;
-    --cmp-tag-danger-default-background: #fef3f2;
+    --cmp-tag-danger-default-background: #fcf1f0;
     --cmp-tag-danger-default-border: #dc2626;
     --cmp-tag-danger-default-label: #c82323;
-    --cmp-tag-danger-disabled-background: #f0f1f2;
+    --cmp-tag-danger-disabled-background: #f1f3f6;
     --cmp-tag-danger-disabled-border: #d1d3d8;
     --cmp-tag-danger-disabled-label: #6b7280;
-    --cmp-tag-danger-dot-background: #fef3f2;
+    --cmp-tag-danger-dot-background: #fcf1f0;
     --cmp-tag-danger-dot-border: #dc2626;
     --cmp-tag-danger-dot-dot: #dc2626;
     --cmp-tag-danger-dot-label: #c82323;
     --cmp-tag-danger-hover-background: #f4bcbc;
     --cmp-tag-danger-hover-border: #c82323;
     --cmp-tag-danger-hover-label: #c82323;
-    --cmp-tag-danger-icon-close-background: #fef3f2;
+    --cmp-tag-danger-icon-close-background: #fcf1f0;
     --cmp-tag-danger-icon-close-border: #dc2626;
     --cmp-tag-danger-icon-close-label: #c82323;
     --cmp-tag-danger-icon-close-leading-icon: #dc2626;
     --cmp-tag-danger-icon-close-trailing-icon: #dc2626;
-    --cmp-tag-danger-icon-background: #fef3f2;
+    --cmp-tag-danger-icon-background: #fcf1f0;
     --cmp-tag-danger-icon-border: #dc2626;
     --cmp-tag-danger-icon-icon: #dc2626;
     --cmp-tag-danger-icon-label: #c82323;
     --cmp-tag-danger-selected-background: #c82323;
     --cmp-tag-danger-selected-border: #dc2626;
     --cmp-tag-danger-selected-label: #ffffff;
-    --cmp-tag-info-avatar-background: #eff4ff;
+    --cmp-tag-info-avatar-background: #edf2fd;
     --cmp-tag-info-avatar-border: #d1e0ff;
     --cmp-tag-info-avatar-label: #155eef;
-    --cmp-tag-info-basic-background: #eff4ff;
+    --cmp-tag-info-basic-background: #edf2fd;
     --cmp-tag-info-basic-border: #d1e0ff;
     --cmp-tag-info-basic-label: #155eef;
-    --cmp-tag-info-closeable-background: #eff4ff;
+    --cmp-tag-info-closeable-background: #edf2fd;
     --cmp-tag-info-closeable-border: #d1e0ff;
     --cmp-tag-info-closeable-icon: #2970ff;
     --cmp-tag-info-closeable-label: #155eef;
-    --cmp-tag-info-count-background: #eff4ff;
+    --cmp-tag-info-count-background: #edf2fd;
     --cmp-tag-info-count-border: #d1e0ff;
     --cmp-tag-info-count-label: #155eef;
     --cmp-tag-info-count-number-bg: #ffffff;
     --cmp-tag-info-count-number: #155eef;
-    --cmp-tag-info-default-background: #eff4ff;
+    --cmp-tag-info-default-background: #edf2fd;
     --cmp-tag-info-default-border: #d1e0ff;
     --cmp-tag-info-default-label: #155eef;
-    --cmp-tag-info-disabled-background: #f0f1f2;
+    --cmp-tag-info-disabled-background: #f1f3f6;
     --cmp-tag-info-disabled-border: #d1d3d8;
     --cmp-tag-info-disabled-label: #6b7280;
-    --cmp-tag-info-dot-background: #eff4ff;
+    --cmp-tag-info-dot-background: #edf2fd;
     --cmp-tag-info-dot-border: #d1e0ff;
     --cmp-tag-info-dot-dot: #2970ff;
     --cmp-tag-info-dot-label: #155eef;
     --cmp-tag-info-hover-background: #d1e0ff;
     --cmp-tag-info-hover-border: #d1e0ff;
     --cmp-tag-info-hover-label: #155eef;
-    --cmp-tag-info-icon-close-background: #eff4ff;
+    --cmp-tag-info-icon-close-background: #edf2fd;
     --cmp-tag-info-icon-close-border: #d1e0ff;
     --cmp-tag-info-icon-close-label: #155eef;
     --cmp-tag-info-icon-close-leading-icon: #2970ff;
     --cmp-tag-info-icon-close-trailing-icon: #2970ff;
-    --cmp-tag-info-icon-background: #eff4ff;
+    --cmp-tag-info-icon-background: #edf2fd;
     --cmp-tag-info-icon-border: #d1e0ff;
     --cmp-tag-info-icon-icon: #2970ff;
     --cmp-tag-info-icon-label: #155eef;
     --cmp-tag-info-selected-background: #0040c1;
     --cmp-tag-info-selected-border: #d1e0ff;
     --cmp-tag-info-selected-label: #ffffff;
-    --cmp-tag-neutral-avatar-background: #f0f1f2;
+    --cmp-tag-neutral-avatar-background: #f1f3f6;
     --cmp-tag-neutral-avatar-border: #d1d3d8;
     --cmp-tag-neutral-avatar-label: #40444d;
-    --cmp-tag-neutral-basic-background: #f0f1f2;
+    --cmp-tag-neutral-basic-background: #f1f3f6;
     --cmp-tag-neutral-basic-border: #d1d3d8;
     --cmp-tag-neutral-basic-label: #40444d;
-    --cmp-tag-neutral-closeable-background: #f0f1f2;
+    --cmp-tag-neutral-closeable-background: #f1f3f6;
     --cmp-tag-neutral-closeable-border: #d1d3d8;
     --cmp-tag-neutral-closeable-icon: #40444d;
     --cmp-tag-neutral-closeable-label: #40444d;
-    --cmp-tag-neutral-count-background: #f0f1f2;
+    --cmp-tag-neutral-count-background: #f1f3f6;
     --cmp-tag-neutral-count-border: #d1d3d8;
     --cmp-tag-neutral-count-label: #40444d;
     --cmp-tag-neutral-count-number-bg: #ffffff;
     --cmp-tag-neutral-count-number: #40444d;
-    --cmp-tag-neutral-default-background: #f0f1f2;
+    --cmp-tag-neutral-default-background: #f1f3f6;
     --cmp-tag-neutral-default-border: #d1d3d8;
     --cmp-tag-neutral-default-label: #40444d;
-    --cmp-tag-neutral-disabled-background: #f0f1f2;
+    --cmp-tag-neutral-disabled-background: #f1f3f6;
     --cmp-tag-neutral-disabled-border: #d1d3d8;
     --cmp-tag-neutral-disabled-label: #6b7280;
-    --cmp-tag-neutral-dot-background: #f0f1f2;
+    --cmp-tag-neutral-dot-background: #f1f3f6;
     --cmp-tag-neutral-dot-border: #d1d3d8;
     --cmp-tag-neutral-dot-dot: #40444d;
     --cmp-tag-neutral-dot-label: #40444d;
     --cmp-tag-neutral-hover-background: #e9eaec;
     --cmp-tag-neutral-hover-border: #d1d3d8;
     --cmp-tag-neutral-hover-label: #40444d;
-    --cmp-tag-neutral-icon-close-background: #f0f1f2;
+    --cmp-tag-neutral-icon-close-background: #f1f3f6;
     --cmp-tag-neutral-icon-close-border: #d1d3d8;
     --cmp-tag-neutral-icon-close-label: #40444d;
     --cmp-tag-neutral-icon-close-leading-icon: #40444d;
     --cmp-tag-neutral-icon-close-trailing-icon: #40444d;
-    --cmp-tag-neutral-icon-background: #f0f1f2;
+    --cmp-tag-neutral-icon-background: #f1f3f6;
     --cmp-tag-neutral-icon-border: #d1d3d8;
     --cmp-tag-neutral-icon-icon: #40444d;
     --cmp-tag-neutral-icon-label: #40444d;
@@ -2323,7 +2321,7 @@
     --cmp-tag-success-default-background: #ebf4ec;
     --cmp-tag-success-default-border: #388e3c;
     --cmp-tag-success-default-label: #28652b;
-    --cmp-tag-success-disabled-background: #f0f1f2;
+    --cmp-tag-success-disabled-background: #f1f3f6;
     --cmp-tag-success-disabled-border: #d1d3d8;
     --cmp-tag-success-disabled-label: #6b7280;
     --cmp-tag-success-dot-background: #ebf4ec;
@@ -2363,7 +2361,7 @@
     --cmp-tag-warning-default-background: #fbf1e6;
     --cmp-tag-warning-default-border: #d97706;
     --cmp-tag-warning-default-label: #9a5404;
-    --cmp-tag-warning-disabled-background: #f0f1f2;
+    --cmp-tag-warning-disabled-background: #f1f3f6;
     --cmp-tag-warning-disabled-border: #d1d3d8;
     --cmp-tag-warning-disabled-label: #6b7280;
     --cmp-tag-warning-dot-background: #fbf1e6;
@@ -2384,21 +2382,21 @@
     --cmp-tag-warning-icon-label: #9a5404;
     --cmp-tag-warning-selected-background: #e19238;
     --cmp-tag-warning-selected-border: #d97706;
-    --cmp-tag-warning-selected-label: #25282d;
+    --cmp-tag-warning-selected-label: #26292e;
     /* avatar */
     --cmp-avatar-addbutton-background-default: #ffffff;
-    --cmp-avatar-addbutton-background-disabled: #f0f1f2;
-    --cmp-avatar-addbutton-background-hover: #f0f1f2;
+    --cmp-avatar-addbutton-background-disabled: #f1f3f6;
+    --cmp-avatar-addbutton-background-hover: #f1f3f6;
     --cmp-avatar-addbutton-border-default: #d1d3d8;
     --cmp-avatar-addbutton-border-disabled: #d1d3d8;
     --cmp-avatar-addbutton-cursor-fill: #ffffff;
-    --cmp-avatar-addbutton-cursor-outline: #25282d;
+    --cmp-avatar-addbutton-cursor-outline: #26292e;
     --cmp-avatar-addbutton-cursor-shadow: #0000004d;
     --cmp-avatar-addbutton-focus-background: #ffffff;
     --cmp-avatar-addbutton-focus-ring: #2f7d6b;
     --cmp-avatar-addbutton-icon-disabled: #6b7280;
     --cmp-avatar-addbutton-icon-hover: #40444d;
-    --cmp-avatar-addbutton-tooltip-background: #25282d;
+    --cmp-avatar-addbutton-tooltip-background: #26292e;
     --cmp-avatar-addbutton-tooltip-shadow-1: #0000001f;
     --cmp-avatar-addbutton-tooltip-shadow-2: #00000014;
     --cmp-avatar-addbutton-tooltip-shadow-3: #0000000a;
@@ -2410,7 +2408,7 @@
     --cmp-avatar-icon-size-sm: 16px;
     --cmp-avatar-icon-size-xs: 16px;
     --cmp-avatar-image-border: #0000000a;
-    --cmp-avatar-info-initials-background: #eff4ff;
+    --cmp-avatar-info-initials-background: #edf2fd;
     --cmp-avatar-info-initials-border: #e9eaec;
     --cmp-avatar-info-initials-text: #0040c1;
     --cmp-avatar-interactive-background: #e9eaec;
@@ -2419,7 +2417,7 @@
     --cmp-avatar-interactive-overlay-active: #0000003d;
     --cmp-avatar-interactive-overlay-hover: #0000001f;
     --cmp-avatar-interactive-silhouette: #606773;
-    --cmp-avatar-negative-initials-background: #fef3f2;
+    --cmp-avatar-negative-initials-background: #fcf1f0;
     --cmp-avatar-negative-initials-border: #e9eaec;
     --cmp-avatar-negative-initials-text: #9c1b1b;
     --cmp-avatar-neutral-dot-background: #e9eaec;
@@ -2429,7 +2427,7 @@
     --cmp-avatar-neutral-image-dot-border: #0000000a;
     --cmp-avatar-neutral-image-tick-border: #0000000a;
     --cmp-avatar-neutral-image-border: #0000000a;
-    --cmp-avatar-neutral-initials-background: #f0f1f2;
+    --cmp-avatar-neutral-initials-background: #f1f3f6;
     --cmp-avatar-neutral-initials-border: #e9eaec;
     --cmp-avatar-neutral-initials-text: #40444d;
     --cmp-avatar-notice-initials-background: #fbf1e6;
@@ -2446,7 +2444,7 @@
     --cmp-input-default-affix-text: #565b66;
     --cmp-input-default-context-text: #606773;
     --cmp-input-default-help-text: #40444d;
-    --cmp-input-default-label-text: #25282d;
+    --cmp-input-default-label-text: #26292e;
     --cmp-input-default-leading-icon: #565b66;
     --cmp-input-default-placeholder-bg: #ffffff;
     --cmp-input-default-placeholder-border: #7e8490;
@@ -2457,12 +2455,12 @@
     --cmp-input-disabled-help-text: #6b7280;
     --cmp-input-disabled-label-text: #6b7280;
     --cmp-input-disabled-leading-icon: #606773;
-    --cmp-input-disabled-placeholder-bg: #f0f1f2;
+    --cmp-input-disabled-placeholder-bg: #f1f3f6;
     --cmp-input-disabled-placeholder-border: #d1d3d8;
     --cmp-input-disabled-tag-text: #40444d;
     --cmp-input-disabled-trailing-icon: #606773;
     --cmp-input-error-affix-text: #565b66;
-    --cmp-input-error-context-text: #25282d;
+    --cmp-input-error-context-text: #26292e;
     --cmp-input-error-help-text: #c82323;
     --cmp-input-error-label-text: #c82323;
     --cmp-input-error-leading-icon: #dc2626;
@@ -2471,18 +2469,18 @@
     --cmp-input-error-tag-text: #40444d;
     --cmp-input-error-trailing-icon: #dc2626;
     --cmp-input-filled-focused-affix-text: #565b66;
-    --cmp-input-filled-focused-context-text: #25282d;
+    --cmp-input-filled-focused-context-text: #26292e;
     --cmp-input-filled-focused-help-text: #40444d;
-    --cmp-input-filled-focused-label-text: #25282d;
+    --cmp-input-filled-focused-label-text: #26292e;
     --cmp-input-filled-focused-leading-icon: #40444d;
     --cmp-input-filled-focused-placeholder-bg: #ffffff;
     --cmp-input-filled-focused-placeholder-border: #2f7d6b;
     --cmp-input-filled-focused-tag-text: #164f44;
     --cmp-input-filled-focused-trailing-icon: #40444d;
     --cmp-input-filled-affix-text: #565b66;
-    --cmp-input-filled-context-text: #25282d;
+    --cmp-input-filled-context-text: #26292e;
     --cmp-input-filled-help-text: #40444d;
-    --cmp-input-filled-label-text: #25282d;
+    --cmp-input-filled-label-text: #26292e;
     --cmp-input-filled-leading-icon: #565b66;
     --cmp-input-filled-placeholder-bg: #ffffff;
     --cmp-input-filled-placeholder-border: #7e8490;
@@ -2491,7 +2489,7 @@
     --cmp-input-focus-affix-text: #565b66;
     --cmp-input-focus-context-text: #606773;
     --cmp-input-focus-help-text: #40444d;
-    --cmp-input-focus-label-text: #25282d;
+    --cmp-input-focus-label-text: #26292e;
     --cmp-input-focus-leading-icon: #40444d;
     --cmp-input-focus-placeholder-bg: #ffffff;
     --cmp-input-focus-placeholder-border: #2f7d6b;
@@ -2500,19 +2498,19 @@
     --cmp-input-read-only-affix-text: #565b66;
     --cmp-input-read-only-context-text: #40444d;
     --cmp-input-read-only-help-text: #40444d;
-    --cmp-input-read-only-label-text: #25282d;
+    --cmp-input-read-only-label-text: #26292e;
     --cmp-input-read-only-leading-icon: #565b66;
-    --cmp-input-read-only-placeholder-bg: #f0f1f2;
+    --cmp-input-read-only-placeholder-bg: #f1f3f6;
     --cmp-input-read-only-placeholder-border: #d1d3d8;
     --cmp-input-read-only-tag-text: #40444d;
     --cmp-input-read-only-trailing-icon: #565b66;
     /* tabs */
     --cmp-tabs-focus-ring: #2f7d6b;
     --cmp-tabs-line-indicator-active: #2f7d6b;
-    --cmp-tabs-line-indicator-default: #25282d;
+    --cmp-tabs-line-indicator-default: #26292e;
     --cmp-tabs-line-indicator-hover: #d1d3d8;
-    --cmp-tabs-list-background: #f0f1f2;
-    --cmp-tabs-list-border-default: #25282d;
+    --cmp-tabs-list-background: #f1f3f6;
+    --cmp-tabs-list-border-default: #26292e;
     --cmp-tabs-trigger-background-active: #ffffff;
     --cmp-tabs-trigger-background-default: #e9eaec;
     --cmp-tabs-trigger-background-hover: #fafffd;
@@ -2520,28 +2518,28 @@
     --cmp-tabs-trigger-border-active: #2f7d6b;
     --cmp-tabs-trigger-border-hover: #d1d3d8;
     --cmp-tabs-trigger-count-background-active: #ffffff;
-    --cmp-tabs-trigger-count-background-inactive: #f0f1f2;
-    --cmp-tabs-trigger-count-text: #25282d;
+    --cmp-tabs-trigger-count-background-inactive: #f1f3f6;
+    --cmp-tabs-trigger-count-text: #26292e;
     --cmp-tabs-trigger-icon-active: #2f7d6b;
     --cmp-tabs-trigger-icon-default: #40444d;
     --cmp-tabs-trigger-icon-disabled: #6b7280;
-    --cmp-tabs-trigger-text-active: #25282d;
+    --cmp-tabs-trigger-text-active: #26292e;
     --cmp-tabs-trigger-text-default: #6b7280;
     --cmp-tabs-trigger-text-disabled: #6b7280;
-    --cmp-tabs-trigger-text-hover: #25282d;
+    --cmp-tabs-trigger-text-hover: #26292e;
 }
 
 [data-theme="dark"] {
     /* button */
-    --cmp-button-brand-link-brand-default-background: #202227;
+    --cmp-button-brand-link-brand-default-background: #1F2229;
     --cmp-button-brand-link-brand-default-border: #ffffff00;
     --cmp-button-brand-link-brand-default-icon: #3d9480;
     --cmp-button-brand-link-brand-default-text: #8ecbba;
-    --cmp-button-brand-link-brand-disabled-background: #202227;
+    --cmp-button-brand-link-brand-disabled-background: #1F2229;
     --cmp-button-brand-link-brand-disabled-border: #ffffff00;
     --cmp-button-brand-link-brand-disabled-icon: #606773;
     --cmp-button-brand-link-brand-disabled-text: #606773;
-    --cmp-button-brand-link-brand-hover-background: #202227;
+    --cmp-button-brand-link-brand-hover-background: #1F2229;
     --cmp-button-brand-link-brand-hover-border: #ffffff00;
     --cmp-button-brand-link-brand-hover-icon: #5aaf99;
     --cmp-button-brand-link-brand-hover-text: #5aaf99;
@@ -2559,17 +2557,17 @@
     --cmp-button-brand-link-grey-disabled-text: #606773;
     --cmp-button-brand-link-grey-hover-background: #ffffff00;
     --cmp-button-brand-link-grey-hover-border: #ffffff00;
-    --cmp-button-brand-link-grey-hover-icon: #fbfbfb;
-    --cmp-button-brand-link-grey-hover-text: #fbfbfb;
+    --cmp-button-brand-link-grey-hover-icon: #fafafa;
+    --cmp-button-brand-link-grey-hover-text: #fafafa;
     --cmp-button-brand-link-grey-pressed-background: #ffffff00;
     --cmp-button-brand-link-grey-pressed-border: #ffffff00;
-    --cmp-button-brand-link-grey-pressed-icon: #fbfbfb;
-    --cmp-button-brand-link-grey-pressed-text: #fbfbfb;
+    --cmp-button-brand-link-grey-pressed-icon: #fafafa;
+    --cmp-button-brand-link-grey-pressed-text: #fafafa;
     --cmp-button-brand-primary-default-background: #2f7d6b;
     --cmp-button-brand-primary-default-border: #3d9480;
     --cmp-button-brand-primary-default-icon: #ffffff;
     --cmp-button-brand-primary-default-text: #ffffff;
-    --cmp-button-brand-primary-disabled-background: #25282d;
+    --cmp-button-brand-primary-disabled-background: #26292e;
     --cmp-button-brand-primary-disabled-border: #30333a;
     --cmp-button-brand-primary-disabled-icon: #606773;
     --cmp-button-brand-primary-disabled-text: #606773;
@@ -2581,7 +2579,7 @@
     --cmp-button-brand-primary-pressed-border: #8ecbba;
     --cmp-button-brand-primary-pressed-icon: #ffffff;
     --cmp-button-brand-primary-pressed-text: #ffffff;
-    --cmp-button-brand-secondary-default-background: #202227;
+    --cmp-button-brand-secondary-default-background: #1F2229;
     --cmp-button-brand-secondary-default-border: #40444d;
     --cmp-button-brand-secondary-default-icon: #a7acb4;
     --cmp-button-brand-secondary-default-text: #a7acb4;
@@ -2593,30 +2591,30 @@
     --cmp-button-brand-secondary-height-height-md: 40px;
     --cmp-button-brand-secondary-height-height-sm: 36px;
     --cmp-button-brand-secondary-height-height-xl: 44px;
-    --cmp-button-brand-secondary-hover-background: #25282d;
+    --cmp-button-brand-secondary-hover-background: #26292e;
     --cmp-button-brand-secondary-hover-border: #7e8490;
     --cmp-button-brand-secondary-hover-icon: #d1d3d8;
-    --cmp-button-brand-secondary-hover-text: #fbfbfb;
+    --cmp-button-brand-secondary-hover-text: #fafafa;
     --cmp-button-brand-secondary-pressed-background: #30333a;
     --cmp-button-brand-secondary-pressed-border: #3d9480;
-    --cmp-button-brand-secondary-pressed-icon: #fbfbfb;
-    --cmp-button-brand-secondary-pressed-text: #fbfbfb;
-    --cmp-button-brand-tertiary-default-background: #202227;
+    --cmp-button-brand-secondary-pressed-icon: #fafafa;
+    --cmp-button-brand-secondary-pressed-text: #fafafa;
+    --cmp-button-brand-tertiary-default-background: #1F2229;
     --cmp-button-brand-tertiary-default-border: #30333a;
     --cmp-button-brand-tertiary-default-icon: #a7acb4;
     --cmp-button-brand-tertiary-default-text: #a7acb4;
-    --cmp-button-brand-tertiary-disabled-background: #202227;
+    --cmp-button-brand-tertiary-disabled-background: #1F2229;
     --cmp-button-brand-tertiary-disabled-border: #ffffff00;
     --cmp-button-brand-tertiary-disabled-icon: #606773;
     --cmp-button-brand-tertiary-disabled-text: #606773;
     --cmp-button-brand-tertiary-hover-background: #1b1d21;
     --cmp-button-brand-tertiary-hover-border: #40444d;
-    --cmp-button-brand-tertiary-hover-icon: #fbfbfb;
-    --cmp-button-brand-tertiary-hover-text: #f0f1f2;
+    --cmp-button-brand-tertiary-hover-icon: #fafafa;
+    --cmp-button-brand-tertiary-hover-text: #f1f3f6;
     --cmp-button-brand-tertiary-pressed-background: #30333a;
     --cmp-button-brand-tertiary-pressed-border: #3d9480;
-    --cmp-button-brand-tertiary-pressed-icon: #fbfbfb;
-    --cmp-button-brand-tertiary-pressed-text: #fbfbfb;
+    --cmp-button-brand-tertiary-pressed-icon: #fafafa;
+    --cmp-button-brand-tertiary-pressed-text: #fafafa;
     --cmp-button-destructive-height-height-lg: 48px;
     --cmp-button-destructive-height-height-md: 40px;
     --cmp-button-destructive-height-height-sm: 36px;
@@ -2647,17 +2645,17 @@
     --cmp-button-destructive-link-grey-disabled-text: #606773;
     --cmp-button-destructive-link-grey-hover-background: #ffffff00;
     --cmp-button-destructive-link-grey-hover-border: #ffffff00;
-    --cmp-button-destructive-link-grey-hover-icon: #fbfbfb;
-    --cmp-button-destructive-link-grey-hover-text: #fbfbfb;
+    --cmp-button-destructive-link-grey-hover-icon: #fafafa;
+    --cmp-button-destructive-link-grey-hover-text: #fafafa;
     --cmp-button-destructive-link-grey-pressed-background: #ffffff00;
     --cmp-button-destructive-link-grey-pressed-border: #ffffff00;
-    --cmp-button-destructive-link-grey-pressed-icon: #fbfbfb;
-    --cmp-button-destructive-link-grey-pressed-text: #fbfbfb;
+    --cmp-button-destructive-link-grey-pressed-icon: #fafafa;
+    --cmp-button-destructive-link-grey-pressed-text: #fafafa;
     --cmp-button-destructive-primary-default-background: #dc2626;
     --cmp-button-destructive-primary-default-border: #e35151;
     --cmp-button-destructive-primary-default-icon: #ffffff;
     --cmp-button-destructive-primary-default-text: #ffffff;
-    --cmp-button-destructive-primary-disabled-background: #25282d;
+    --cmp-button-destructive-primary-disabled-background: #26292e;
     --cmp-button-destructive-primary-disabled-border: #30333a;
     --cmp-button-destructive-primary-disabled-icon: #606773;
     --cmp-button-destructive-primary-disabled-text: #606773;
@@ -2669,11 +2667,11 @@
     --cmp-button-destructive-primary-pressed-border: #e86e6e;
     --cmp-button-destructive-primary-pressed-icon: #ffffff;
     --cmp-button-destructive-primary-pressed-text: #ffffff;
-    --cmp-button-destructive-secondary-default-background: #202227;
+    --cmp-button-destructive-secondary-default-background: #1F2229;
     --cmp-button-destructive-secondary-default-border: #e35151;
     --cmp-button-destructive-secondary-default-icon: #e35151;
     --cmp-button-destructive-secondary-default-text: #e86e6e;
-    --cmp-button-destructive-secondary-disabled-background: #202227;
+    --cmp-button-destructive-secondary-disabled-background: #1F2229;
     --cmp-button-destructive-secondary-disabled-border: #30333a;
     --cmp-button-destructive-secondary-disabled-icon: #606773;
     --cmp-button-destructive-secondary-disabled-text: #606773;
@@ -2685,11 +2683,11 @@
     --cmp-button-destructive-secondary-pressed-border: #e86e6e;
     --cmp-button-destructive-secondary-pressed-icon: #ef9b9b;
     --cmp-button-destructive-secondary-pressed-text: #ef9b9b;
-    --cmp-button-destructive-tertiary-default-background: #202227;
+    --cmp-button-destructive-tertiary-default-background: #1F2229;
     --cmp-button-destructive-tertiary-default-border: #791515;
     --cmp-button-destructive-tertiary-default-icon: #e35151;
     --cmp-button-destructive-tertiary-default-text: #e86e6e;
-    --cmp-button-destructive-tertiary-disabled-background: #202227;
+    --cmp-button-destructive-tertiary-disabled-background: #1F2229;
     --cmp-button-destructive-tertiary-disabled-border: #ffffff00;
     --cmp-button-destructive-tertiary-disabled-icon: #606773;
     --cmp-button-destructive-tertiary-disabled-text: #606773;
@@ -2712,30 +2710,30 @@
     --cmp-icon-weight-regular: 1.5px;
     --cmp-icon-weight-strong: 2.5px;
     /* list item */
-    --cmp-list-item-background-default: #202227;
-    --cmp-list-item-background-hover: #25282d;
+    --cmp-list-item-background-default: #1F2229;
+    --cmp-list-item-background-hover: #26292e;
     --cmp-list-item-background-selected: #06231d;
     --cmp-list-item-border-divider: #30333a;
     --cmp-list-item-icon-check: #3d9480;
-    --cmp-list-item-text-default: #fbfbfb;
+    --cmp-list-item-text-default: #fafafa;
     --cmp-list-item-text-disabled: #606773;
-    --cmp-list-item-tile-background-disabled: #25282d;
+    --cmp-list-item-tile-background-disabled: #26292e;
     --cmp-list-item-tile-background: #06231d;
     --cmp-list-item-tile-icon-disabled: #606773;
     --cmp-list-item-tile-icon: #3d9480;
-    --cmp-list-item-tile-ring: #202227;
+    --cmp-list-item-tile-ring: #1F2229;
     /* segmentcontrol */
-    --cmp-segmentcontrol-active-background: #202227;
+    --cmp-segmentcontrol-active-background: #1F2229;
     --cmp-segmentcontrol-active-icon: #3d9480;
     --cmp-segmentcontrol-active-shadow: #00000033;
-    --cmp-segmentcontrol-active-text: #fbfbfb;
-    --cmp-segmentcontrol-default-background: #202227;
+    --cmp-segmentcontrol-active-text: #fafafa;
+    --cmp-segmentcontrol-default-background: #1F2229;
     --cmp-segmentcontrol-default-icon: #d1d3d8;
     --cmp-segmentcontrol-default-text: #7e8490;
-    --cmp-segmentcontrol-disabled-background: #202227;
+    --cmp-segmentcontrol-disabled-background: #1F2229;
     --cmp-segmentcontrol-disabled-icon: #606773;
     --cmp-segmentcontrol-disabled-text: #606773;
-    --cmp-segmentcontrol-track-background: #25282d;
+    --cmp-segmentcontrol-track-background: #26292e;
     /* switch */
     --cmp-switch-default-background: #30333a;
     --cmp-switch-default-border: #40444d;
@@ -2750,9 +2748,9 @@
     --cmp-switch-dimension-sm-height: 20px;
     --cmp-switch-dimension-sm-thumb-size: 16px;
     --cmp-switch-dimension-sm-width: 36px;
-    --cmp-switch-disabled-background: #25282d;
+    --cmp-switch-disabled-background: #26292e;
     --cmp-switch-disabled-border: #30333a;
-    --cmp-switch-disabled-knob-background: #202227;
+    --cmp-switch-disabled-knob-background: #1F2229;
     --cmp-switch-disabled-knob-shadow: #0000004d;
     --cmp-switch-focus-background: #30333a;
     --cmp-switch-focus-border: #3d9480;
@@ -2778,7 +2776,7 @@
     --cmp-badge-error-dot: #e35151;
     --cmp-badge-error-icon: #ef9b9b;
     --cmp-badge-error-text: #ef9b9b;
-    --cmp-badge-grey-background: #25282d;
+    --cmp-badge-grey-background: #26292e;
     --cmp-badge-grey-border: #40444d;
     --cmp-badge-grey-dot: #a7acb4;
     --cmp-badge-grey-icon: #d1d3d8;
@@ -2797,13 +2795,13 @@
     --cmp-buttongroup-brand-primary-default-background: #2f7d6b;
     --cmp-buttongroup-brand-primary-default-icon: #ffffff;
     --cmp-buttongroup-brand-primary-default-text: #ffffff;
-    --cmp-buttongroup-brand-primary-disabled-background: #25282d;
+    --cmp-buttongroup-brand-primary-disabled-background: #26292e;
     --cmp-buttongroup-brand-primary-disabled-icon: #606773;
     --cmp-buttongroup-brand-primary-disabled-text: #606773;
     --cmp-buttongroup-brand-primary-hover-background: #226657;
     --cmp-buttongroup-brand-primary-hover-icon: #ffffff;
     --cmp-buttongroup-brand-primary-hover-text: #ffffff;
-    --cmp-buttongroup-brand-secondary-default-background: #202227;
+    --cmp-buttongroup-brand-secondary-default-background: #1F2229;
     --cmp-buttongroup-brand-secondary-default-border: #40444d;
     --cmp-buttongroup-brand-secondary-default-icon: #a7acb4;
     --cmp-buttongroup-brand-secondary-default-text: #a7acb4;
@@ -2811,10 +2809,10 @@
     --cmp-buttongroup-brand-secondary-disabled-border: #30333a;
     --cmp-buttongroup-brand-secondary-disabled-icon: #606773;
     --cmp-buttongroup-brand-secondary-disabled-text: #606773;
-    --cmp-buttongroup-brand-secondary-hover-background: #25282d;
+    --cmp-buttongroup-brand-secondary-hover-background: #26292e;
     --cmp-buttongroup-brand-secondary-hover-border: #7e8490;
     --cmp-buttongroup-brand-secondary-hover-icon: #d1d3d8;
-    --cmp-buttongroup-brand-secondary-hover-text: #fbfbfb;
+    --cmp-buttongroup-brand-secondary-hover-text: #fafafa;
     --cmp-buttongroup-brand-tertiary-default-border: #40444d;
     --cmp-buttongroup-brand-tertiary-default-icon: #a7acb4;
     --cmp-buttongroup-brand-tertiary-default-text: #a7acb4;
@@ -2823,8 +2821,8 @@
     --cmp-buttongroup-brand-tertiary-disabled-text: #606773;
     --cmp-buttongroup-brand-tertiary-hover-background: #1b1d21;
     --cmp-buttongroup-brand-tertiary-hover-border: #7e8490;
-    --cmp-buttongroup-brand-tertiary-hover-icon: #fbfbfb;
-    --cmp-buttongroup-brand-tertiary-hover-text: #f0f1f2;
+    --cmp-buttongroup-brand-tertiary-hover-icon: #fafafa;
+    --cmp-buttongroup-brand-tertiary-hover-text: #f1f3f6;
     --cmp-buttongroup-destructive-primary-default-background: #dc2626;
     --cmp-buttongroup-destructive-primary-default-icon: #ffffff;
     --cmp-buttongroup-destructive-primary-default-text: #ffffff;
@@ -2857,14 +2855,14 @@
     --cmp-buttongroup-destructive-tertiary-hover-icon: #e86e6e;
     --cmp-buttongroup-destructive-tertiary-hover-text: #e86e6e;
     --cmp-buttongroup-positive-primary-default-background: #28652b;
-    --cmp-buttongroup-positive-primary-default-icon: #25282d;
-    --cmp-buttongroup-positive-primary-default-text: #25282d;
+    --cmp-buttongroup-positive-primary-default-icon: #26292e;
+    --cmp-buttongroup-positive-primary-default-text: #26292e;
     --cmp-buttongroup-positive-primary-disabled-background: #28652b;
     --cmp-buttongroup-positive-primary-disabled-icon: #a3cba5;
     --cmp-buttongroup-positive-primary-disabled-text: #a3cba5;
     --cmp-buttongroup-positive-primary-hover-background: #1f4e21;
-    --cmp-buttongroup-positive-primary-hover-icon: #25282d;
-    --cmp-buttongroup-positive-primary-hover-text: #25282d;
+    --cmp-buttongroup-positive-primary-hover-icon: #26292e;
+    --cmp-buttongroup-positive-primary-hover-text: #26292e;
     --cmp-buttongroup-positive-secondary-default-background: #1f4e21;
     --cmp-buttongroup-positive-secondary-default-border: #60a563;
     --cmp-buttongroup-positive-secondary-default-icon: #60a563;
@@ -2889,40 +2887,40 @@
     --cmp-buttongroup-positive-tertiary-hover-text: #a3cba5;
     --cmp-buttongroup-white-primary-default-background: #ffffff3d;
     --cmp-buttongroup-white-primary-default-border: #ffffff3d;
-    --cmp-buttongroup-white-primary-default-icon: #25282d;
-    --cmp-buttongroup-white-primary-default-text: #25282d;
+    --cmp-buttongroup-white-primary-default-icon: #26292e;
+    --cmp-buttongroup-white-primary-default-text: #26292e;
     --cmp-buttongroup-white-primary-disabled-background: #ffffff14;
     --cmp-buttongroup-white-primary-disabled-border: #ffffff3d;
     --cmp-buttongroup-white-primary-disabled-icon: #ffffff66;
     --cmp-buttongroup-white-primary-disabled-text: #ffffff66;
     --cmp-buttongroup-white-primary-hover-background: #ffffff3d;
     --cmp-buttongroup-white-primary-hover-border: #ffffff3d;
-    --cmp-buttongroup-white-primary-hover-icon: #25282d;
-    --cmp-buttongroup-white-primary-hover-text: #25282d;
+    --cmp-buttongroup-white-primary-hover-icon: #26292e;
+    --cmp-buttongroup-white-primary-hover-text: #26292e;
     --cmp-buttongroup-white-secondary-default-background: #ffffff14;
     --cmp-buttongroup-white-secondary-default-border: #ffffff66;
-    --cmp-buttongroup-white-secondary-default-icon: #25282d;
-    --cmp-buttongroup-white-secondary-default-text: #25282d;
+    --cmp-buttongroup-white-secondary-default-icon: #26292e;
+    --cmp-buttongroup-white-secondary-default-text: #26292e;
     --cmp-buttongroup-white-secondary-disabled-background: #ffffff0a;
     --cmp-buttongroup-white-secondary-disabled-border: #ffffff29;
     --cmp-buttongroup-white-secondary-disabled-icon: #ffffff66;
     --cmp-buttongroup-white-secondary-disabled-text: #ffffff66;
     --cmp-buttongroup-white-secondary-hover-background: #ffffff29;
     --cmp-buttongroup-white-secondary-hover-border: #ffffff66;
-    --cmp-buttongroup-white-secondary-hover-icon: #25282d;
-    --cmp-buttongroup-white-secondary-hover-text: #25282d;
-    --cmp-buttongroup-white-tertiary-default-icon: #25282d;
-    --cmp-buttongroup-white-tertiary-default-text: #25282d;
+    --cmp-buttongroup-white-secondary-hover-icon: #26292e;
+    --cmp-buttongroup-white-secondary-hover-text: #26292e;
+    --cmp-buttongroup-white-tertiary-default-icon: #26292e;
+    --cmp-buttongroup-white-tertiary-default-text: #26292e;
     --cmp-buttongroup-white-tertiary-disabled-icon: #ffffff66;
     --cmp-buttongroup-white-tertiary-disabled-text: #ffffff66;
     --cmp-buttongroup-white-tertiary-hover-background: #ffffff14;
-    --cmp-buttongroup-white-tertiary-hover-icon: #25282d;
-    --cmp-buttongroup-white-tertiary-hover-text: #25282d;
+    --cmp-buttongroup-white-tertiary-hover-icon: #26292e;
+    --cmp-buttongroup-white-tertiary-hover-text: #26292e;
     /* checkbox */
     --cmp-checkbox-checked-default-background: #2f7d6b;
     --cmp-checkbox-checked-default-border: #3d9480;
     --cmp-checkbox-checked-default-icon: #ffffff;
-    --cmp-checkbox-checked-disabled-background: #25282d;
+    --cmp-checkbox-checked-disabled-background: #26292e;
     --cmp-checkbox-checked-disabled-border: #30333a;
     --cmp-checkbox-checked-disabled-icon: #606773;
     --cmp-checkbox-checked-hover-background: #164f44;
@@ -2934,7 +2932,7 @@
     --cmp-checkbox-intermediate-default-background: #2f7d6b;
     --cmp-checkbox-intermediate-default-border: #3d9480;
     --cmp-checkbox-intermediate-default-icon: #ffffff;
-    --cmp-checkbox-intermediate-disabled-background: #25282d;
+    --cmp-checkbox-intermediate-disabled-background: #26292e;
     --cmp-checkbox-intermediate-disabled-border: #30333a;
     --cmp-checkbox-intermediate-disabled-icon: #606773;
     --cmp-checkbox-intermediate-hover-background: #164f44;
@@ -2943,10 +2941,10 @@
     --cmp-checkbox-intermediate-pressed-background: #5aaf99;
     --cmp-checkbox-intermediate-pressed-border: #c4e5dc;
     --cmp-checkbox-intermediate-pressed-icon: #ffffff;
-    --cmp-checkbox-unchecked-default-background: #202227;
-    --cmp-checkbox-unchecked-default-border: #f0f1f2;
-    --cmp-checkbox-unchecked-default-icon: #fbfbfb;
-    --cmp-checkbox-unchecked-disabled-background: #25282d;
+    --cmp-checkbox-unchecked-default-background: #1F2229;
+    --cmp-checkbox-unchecked-default-border: #f1f3f6;
+    --cmp-checkbox-unchecked-default-icon: #fafafa;
+    --cmp-checkbox-unchecked-disabled-background: #26292e;
     --cmp-checkbox-unchecked-disabled-border: #30333a;
     --cmp-checkbox-unchecked-disabled-icon: #606773;
     --cmp-checkbox-unchecked-hover-background: #06231d;
@@ -2959,7 +2957,7 @@
     --cmp-radio-checked-default-background: #2f7d6b;
     --cmp-radio-checked-default-border: #3d9480;
     --cmp-radio-checked-default-icon: #ffffff;
-    --cmp-radio-checked-disabled-background: #25282d;
+    --cmp-radio-checked-disabled-background: #26292e;
     --cmp-radio-checked-disabled-border: #30333a;
     --cmp-radio-checked-disabled-icon: #606773;
     --cmp-radio-checked-hover-background: #164f44;
@@ -2968,10 +2966,10 @@
     --cmp-radio-checked-pressed-background: #5aaf99;
     --cmp-radio-checked-pressed-border: #c4e5dc;
     --cmp-radio-checked-pressed-icon: #ffffff;
-    --cmp-radio-unchecked-default-background: #202227;
-    --cmp-radio-unchecked-default-border: #f0f1f2;
-    --cmp-radio-unchecked-default-icon: #fbfbfb;
-    --cmp-radio-unchecked-disabled-background: #25282d;
+    --cmp-radio-unchecked-default-background: #1F2229;
+    --cmp-radio-unchecked-default-border: #f1f3f6;
+    --cmp-radio-unchecked-default-icon: #fafafa;
+    --cmp-radio-unchecked-disabled-background: #26292e;
     --cmp-radio-unchecked-disabled-border: #30333a;
     --cmp-radio-unchecked-disabled-icon: #606773;
     --cmp-radio-unchecked-hover-background: #06231d;
@@ -2982,235 +2980,235 @@
     --cmp-radio-unchecked-pressed-icon: #d1d3d8;
     /* dropdown */
     --cmp-dropdown-astric: #3d9480;
-    --cmp-dropdown-avatar-default-background: #202227;
+    --cmp-dropdown-avatar-default-background: #1F2229;
     --cmp-dropdown-avatar-default-border: #7e8490;
     --cmp-dropdown-avatar-default-context-text: #7e8490;
     --cmp-dropdown-avatar-default-leading-icon: #40444d;
     --cmp-dropdown-avatar-default-trailing-icon: #9196a1;
-    --cmp-dropdown-avatar-disabled-background: #25282d;
+    --cmp-dropdown-avatar-disabled-background: #26292e;
     --cmp-dropdown-avatar-disabled-border: #30333a;
     --cmp-dropdown-avatar-disabled-content-text: #606773;
     --cmp-dropdown-avatar-disabled-context-text: #606773;
     --cmp-dropdown-avatar-disabled-leading-icon: #606773;
     --cmp-dropdown-avatar-disabled-trailing-icon: #9196a1;
-    --cmp-dropdown-avatar-focused-background: #202227;
+    --cmp-dropdown-avatar-focused-background: #1F2229;
     --cmp-dropdown-avatar-focused-border: #3d9480;
-    --cmp-dropdown-avatar-focused-context-text: #fbfbfb;
+    --cmp-dropdown-avatar-focused-context-text: #fafafa;
     --cmp-dropdown-avatar-focused-support-text: #a7acb4;
     --cmp-dropdown-avatar-focused-trailing-icon: #9196a1;
-    --cmp-dropdown-avatar-open-background: #202227;
+    --cmp-dropdown-avatar-open-background: #1F2229;
     --cmp-dropdown-avatar-open-border: #3d9480;
-    --cmp-dropdown-avatar-open-context-text: #fbfbfb;
-    --cmp-dropdown-avatar-open-menu-bg: #202227;
+    --cmp-dropdown-avatar-open-context-text: #fafafa;
+    --cmp-dropdown-avatar-open-menu-bg: #1F2229;
     --cmp-dropdown-avatar-open-menu-border: #40444d;
-    --cmp-dropdown-avatar-open-menu-selected-bg: #25282d;
+    --cmp-dropdown-avatar-open-menu-selected-bg: #26292e;
     --cmp-dropdown-avatar-open-selected-icon: #3d9480;
     --cmp-dropdown-avatar-open-support-text: #a7acb4;
     --cmp-dropdown-avatar-open-trailing-icon: #9196a1;
-    --cmp-dropdown-avatar-selected-background: #202227;
+    --cmp-dropdown-avatar-selected-background: #1F2229;
     --cmp-dropdown-avatar-selected-border: #7e8490;
-    --cmp-dropdown-avatar-selected-context-text: #fbfbfb;
+    --cmp-dropdown-avatar-selected-context-text: #fafafa;
     --cmp-dropdown-avatar-selected-support-text: #a7acb4;
     --cmp-dropdown-avatar-selected-trailing-icon: #9196a1;
-    --cmp-dropdown-grouped-default-background: #202227;
+    --cmp-dropdown-grouped-default-background: #1F2229;
     --cmp-dropdown-grouped-default-border: #7e8490;
     --cmp-dropdown-grouped-default-context-text: #7e8490;
     --cmp-dropdown-grouped-default-leading-icon: #ffffff;
     --cmp-dropdown-grouped-default-shortcut-key: #ffffff;
-    --cmp-dropdown-grouped-disabled-background: #25282d;
+    --cmp-dropdown-grouped-disabled-background: #26292e;
     --cmp-dropdown-grouped-disabled-border: #30333a;
     --cmp-dropdown-grouped-disabled-content-text: #606773;
     --cmp-dropdown-grouped-disabled-context-text: #606773;
     --cmp-dropdown-grouped-disabled-trailing-icon: #9196a1;
-    --cmp-dropdown-grouped-focused-background: #202227;
+    --cmp-dropdown-grouped-focused-background: #1F2229;
     --cmp-dropdown-grouped-focused-border: #3d9480;
-    --cmp-dropdown-grouped-focused-context-text: #fbfbfb;
+    --cmp-dropdown-grouped-focused-context-text: #fafafa;
     --cmp-dropdown-grouped-focused-leading-icon: #ffffff;
     --cmp-dropdown-grouped-focused-support-text: #a7acb4;
-    --cmp-dropdown-grouped-open-background: #202227;
+    --cmp-dropdown-grouped-open-background: #1F2229;
     --cmp-dropdown-grouped-open-border: #3d9480;
-    --cmp-dropdown-grouped-open-context-text: #fbfbfb;
+    --cmp-dropdown-grouped-open-context-text: #fafafa;
     --cmp-dropdown-grouped-open-leading-icon: #ffffff;
-    --cmp-dropdown-grouped-open-menu-bg: #202227;
+    --cmp-dropdown-grouped-open-menu-bg: #1F2229;
     --cmp-dropdown-grouped-open-menu-border: #40444d;
-    --cmp-dropdown-grouped-open-menu-selected-bg: #25282d;
+    --cmp-dropdown-grouped-open-menu-selected-bg: #26292e;
     --cmp-dropdown-grouped-open-selected-icon: #3d9480;
     --cmp-dropdown-grouped-open-shortcut-key: #ffffff;
     --cmp-dropdown-grouped-open-support-text: #a7acb4;
-    --cmp-dropdown-grouped-selected-background: #202227;
+    --cmp-dropdown-grouped-selected-background: #1F2229;
     --cmp-dropdown-grouped-selected-border: #7e8490;
-    --cmp-dropdown-grouped-selected-context-text: #fbfbfb;
+    --cmp-dropdown-grouped-selected-context-text: #fafafa;
     --cmp-dropdown-grouped-selected-leading-icon: #ffffff;
     --cmp-dropdown-grouped-selected-support-text: #a7acb4;
     --cmp-dropdown-help-icon: #7e8490;
     --cmp-dropdown-hint-text: #a7acb4;
-    --cmp-dropdown-icon-leading-default-background: #202227;
+    --cmp-dropdown-icon-leading-default-background: #1F2229;
     --cmp-dropdown-icon-leading-default-border: #7e8490;
     --cmp-dropdown-icon-leading-default-context-text: #7e8490;
     --cmp-dropdown-icon-leading-default-leading-icon: #9196a1;
     --cmp-dropdown-icon-leading-default-trailing-icon: #9196a1;
-    --cmp-dropdown-icon-leading-disabled-background: #25282d;
+    --cmp-dropdown-icon-leading-disabled-background: #26292e;
     --cmp-dropdown-icon-leading-disabled-border: #30333a;
     --cmp-dropdown-icon-leading-disabled-content-text: #606773;
     --cmp-dropdown-icon-leading-disabled-context-text: #606773;
     --cmp-dropdown-icon-leading-disabled-leading-icon: #606773;
     --cmp-dropdown-icon-leading-disabled-trailing-icon: #9196a1;
-    --cmp-dropdown-icon-leading-focused-background: #202227;
+    --cmp-dropdown-icon-leading-focused-background: #1F2229;
     --cmp-dropdown-icon-leading-focused-border: #3d9480;
-    --cmp-dropdown-icon-leading-focused-context-text: #fbfbfb;
+    --cmp-dropdown-icon-leading-focused-context-text: #fafafa;
     --cmp-dropdown-icon-leading-focused-leading-icon: #9196a1;
     --cmp-dropdown-icon-leading-focused-support-text: #a7acb4;
     --cmp-dropdown-icon-leading-focused-trailing-icon: #9196a1;
-    --cmp-dropdown-icon-leading-open-background: #202227;
+    --cmp-dropdown-icon-leading-open-background: #1F2229;
     --cmp-dropdown-icon-leading-open-border: #3d9480;
-    --cmp-dropdown-icon-leading-open-context-text: #fbfbfb;
+    --cmp-dropdown-icon-leading-open-context-text: #fafafa;
     --cmp-dropdown-icon-leading-open-leading-icon: #9196a1;
-    --cmp-dropdown-icon-leading-open-menu-bg: #202227;
+    --cmp-dropdown-icon-leading-open-menu-bg: #1F2229;
     --cmp-dropdown-icon-leading-open-menu-border: #40444d;
-    --cmp-dropdown-icon-leading-open-menu-selected-bg: #25282d;
+    --cmp-dropdown-icon-leading-open-menu-selected-bg: #26292e;
     --cmp-dropdown-icon-leading-open-selected-icon: #3d9480;
     --cmp-dropdown-icon-leading-open-support-text: #a7acb4;
     --cmp-dropdown-icon-leading-open-trailing-icon: #9196a1;
-    --cmp-dropdown-icon-leading-selected-background: #202227;
+    --cmp-dropdown-icon-leading-selected-background: #1F2229;
     --cmp-dropdown-icon-leading-selected-border: #7e8490;
-    --cmp-dropdown-icon-leading-selected-context-text: #fbfbfb;
+    --cmp-dropdown-icon-leading-selected-context-text: #fafafa;
     --cmp-dropdown-icon-leading-selected-leading-icon: #9196a1;
     --cmp-dropdown-icon-leading-selected-support-text: #a7acb4;
     --cmp-dropdown-icon-leading-selected-trailing-icon: #9196a1;
     --cmp-dropdown-label-text: #d1d3d8;
-    --cmp-dropdown-multi-select-default-background: #202227;
+    --cmp-dropdown-multi-select-default-background: #1F2229;
     --cmp-dropdown-multi-select-default-border: #7e8490;
     --cmp-dropdown-multi-select-default-context-text: #7e8490;
     --cmp-dropdown-multi-select-default-leading-icon: #ffffff;
     --cmp-dropdown-multi-select-default-shortcut-key: #ffffff;
-    --cmp-dropdown-multi-select-disabled-background: #25282d;
+    --cmp-dropdown-multi-select-disabled-background: #26292e;
     --cmp-dropdown-multi-select-disabled-border: #30333a;
     --cmp-dropdown-multi-select-disabled-content-text: #606773;
     --cmp-dropdown-multi-select-disabled-context-text: #606773;
     --cmp-dropdown-multi-select-disabled-trailing-icon: #9196a1;
-    --cmp-dropdown-multi-select-focused-background: #202227;
+    --cmp-dropdown-multi-select-focused-background: #1F2229;
     --cmp-dropdown-multi-select-focused-border: #3d9480;
-    --cmp-dropdown-multi-select-focused-context-text: #fbfbfb;
+    --cmp-dropdown-multi-select-focused-context-text: #fafafa;
     --cmp-dropdown-multi-select-focused-leading-icon: #ffffff;
     --cmp-dropdown-multi-select-focused-shortcut-key: #ffffff;
     --cmp-dropdown-multi-select-focused-support-text: #a7acb4;
-    --cmp-dropdown-multi-select-open-background: #202227;
+    --cmp-dropdown-multi-select-open-background: #1F2229;
     --cmp-dropdown-multi-select-open-border: #3d9480;
-    --cmp-dropdown-multi-select-open-context-text: #fbfbfb;
+    --cmp-dropdown-multi-select-open-context-text: #fafafa;
     --cmp-dropdown-multi-select-open-leading-icon: #ffffff;
-    --cmp-dropdown-multi-select-open-menu-bg: #202227;
+    --cmp-dropdown-multi-select-open-menu-bg: #1F2229;
     --cmp-dropdown-multi-select-open-menu-border: #40444d;
-    --cmp-dropdown-multi-select-open-menu-selected-bg: #25282d;
+    --cmp-dropdown-multi-select-open-menu-selected-bg: #26292e;
     --cmp-dropdown-multi-select-open-selected-icon: #ffffff;
     --cmp-dropdown-multi-select-open-shortcut-key: #ffffff;
     --cmp-dropdown-multi-select-open-support-text: #a7acb4;
-    --cmp-dropdown-multi-select-selected-background: #202227;
+    --cmp-dropdown-multi-select-selected-background: #1F2229;
     --cmp-dropdown-multi-select-selected-border: #7e8490;
-    --cmp-dropdown-multi-select-selected-context-text: #fbfbfb;
+    --cmp-dropdown-multi-select-selected-context-text: #fafafa;
     --cmp-dropdown-multi-select-selected-leading-icon: #ffffff;
     --cmp-dropdown-multi-select-selected-support-text: #a7acb4;
     --cmp-dropdown-scroll-bg: #ffffff3d;
-    --cmp-dropdown-search-default-background: #202227;
+    --cmp-dropdown-search-default-background: #1F2229;
     --cmp-dropdown-search-default-border: #7e8490;
     --cmp-dropdown-search-default-context-text: #7e8490;
     --cmp-dropdown-search-default-leading-icon: #9196a1;
     --cmp-dropdown-search-default-shortcut-key: #7e8490;
-    --cmp-dropdown-search-disabled-background: #25282d;
+    --cmp-dropdown-search-disabled-background: #26292e;
     --cmp-dropdown-search-disabled-border: #30333a;
     --cmp-dropdown-search-disabled-content-text: #606773;
     --cmp-dropdown-search-disabled-context-text: #606773;
     --cmp-dropdown-search-disabled-leading-icon: #606773;
     --cmp-dropdown-search-disabled-shortcut-key: #606773;
-    --cmp-dropdown-search-focused-background: #202227;
+    --cmp-dropdown-search-focused-background: #1F2229;
     --cmp-dropdown-search-focused-border: #3d9480;
-    --cmp-dropdown-search-focused-context-text: #fbfbfb;
+    --cmp-dropdown-search-focused-context-text: #fafafa;
     --cmp-dropdown-search-focused-leading-icon: #9196a1;
     --cmp-dropdown-search-focused-shortcut-key: #7e8490;
     --cmp-dropdown-search-focused-support-text: #a7acb4;
-    --cmp-dropdown-search-open-background: #202227;
+    --cmp-dropdown-search-open-background: #1F2229;
     --cmp-dropdown-search-open-border: #3d9480;
-    --cmp-dropdown-search-open-context-text: #fbfbfb;
+    --cmp-dropdown-search-open-context-text: #fafafa;
     --cmp-dropdown-search-open-leading-icon: #9196a1;
-    --cmp-dropdown-search-open-menu-bg: #202227;
+    --cmp-dropdown-search-open-menu-bg: #1F2229;
     --cmp-dropdown-search-open-menu-border: #40444d;
-    --cmp-dropdown-search-open-menu-selected-bg: #25282d;
+    --cmp-dropdown-search-open-menu-selected-bg: #26292e;
     --cmp-dropdown-search-open-selected-icon: #3d9480;
     --cmp-dropdown-search-open-shortcut-key: #7e8490;
     --cmp-dropdown-search-open-support-text: #a7acb4;
-    --cmp-dropdown-search-selected-background: #202227;
+    --cmp-dropdown-search-selected-background: #1F2229;
     --cmp-dropdown-search-selected-border: #7e8490;
-    --cmp-dropdown-search-selected-context-text: #fbfbfb;
+    --cmp-dropdown-search-selected-context-text: #fafafa;
     --cmp-dropdown-search-selected-leading-icon: #9196a1;
     --cmp-dropdown-search-selected-shortcut-key: #7e8490;
     --cmp-dropdown-search-selected-support-text: #a7acb4;
-    --cmp-dropdown-single-select-default-background: #202227;
+    --cmp-dropdown-single-select-default-background: #1F2229;
     --cmp-dropdown-single-select-default-border: #7e8490;
     --cmp-dropdown-single-select-default-context-text: #7e8490;
     --cmp-dropdown-single-select-default-trailing-icon: #9196a1;
-    --cmp-dropdown-single-select-disabled-background: #25282d;
+    --cmp-dropdown-single-select-disabled-background: #26292e;
     --cmp-dropdown-single-select-disabled-border: #30333a;
     --cmp-dropdown-single-select-disabled-content-text: #606773;
     --cmp-dropdown-single-select-disabled-context-text: #606773;
     --cmp-dropdown-single-select-disabled-trailing-icon: #9196a1;
-    --cmp-dropdown-single-select-focused-background: #202227;
+    --cmp-dropdown-single-select-focused-background: #1F2229;
     --cmp-dropdown-single-select-focused-border: #3d9480;
-    --cmp-dropdown-single-select-focused-context-text: #fbfbfb;
+    --cmp-dropdown-single-select-focused-context-text: #fafafa;
     --cmp-dropdown-single-select-focused-support-text: #a7acb4;
-    --cmp-dropdown-single-select-open-background: #202227;
+    --cmp-dropdown-single-select-open-background: #1F2229;
     --cmp-dropdown-single-select-open-border: #3d9480;
-    --cmp-dropdown-single-select-open-context-text: #fbfbfb;
-    --cmp-dropdown-single-select-open-menu-bg: #202227;
+    --cmp-dropdown-single-select-open-context-text: #fafafa;
+    --cmp-dropdown-single-select-open-menu-bg: #1F2229;
     --cmp-dropdown-single-select-open-menu-border: #40444d;
-    --cmp-dropdown-single-select-open-menu-selected-bg: #25282d;
+    --cmp-dropdown-single-select-open-menu-selected-bg: #26292e;
     --cmp-dropdown-single-select-open-selected-icon: #3d9480;
     --cmp-dropdown-single-select-open-support-text: #a7acb4;
     --cmp-dropdown-single-select-open-trailing-icon: #9196a1;
-    --cmp-dropdown-single-select-selected-background: #202227;
+    --cmp-dropdown-single-select-selected-background: #1F2229;
     --cmp-dropdown-single-select-selected-border: #7e8490;
-    --cmp-dropdown-single-select-selected-context-text: #fbfbfb;
+    --cmp-dropdown-single-select-selected-context-text: #fafafa;
     --cmp-dropdown-single-select-selected-support-text: #a7acb4;
     --cmp-dropdown-single-select-selected-trailing-icon: #9196a1;
-    --cmp-dropdown-tags-default-background: #202227;
+    --cmp-dropdown-tags-default-background: #1F2229;
     --cmp-dropdown-tags-default-border: #7e8490;
     --cmp-dropdown-tags-default-context-text: #7e8490;
     --cmp-dropdown-tags-default-leading-icon: #9196a1;
     --cmp-dropdown-tags-default-shortcut-key: #7e8490;
-    --cmp-dropdown-tags-disabled-background: #25282d;
+    --cmp-dropdown-tags-disabled-background: #26292e;
     --cmp-dropdown-tags-disabled-border: #30333a;
     --cmp-dropdown-tags-disabled-content-text: #606773;
     --cmp-dropdown-tags-disabled-context-text: #606773;
     --cmp-dropdown-tags-disabled-leading-icon: #606773;
     --cmp-dropdown-tags-disabled-shortcut-key: #606773;
-    --cmp-dropdown-tags-focused-background: #202227;
+    --cmp-dropdown-tags-focused-background: #1F2229;
     --cmp-dropdown-tags-focused-border: #3d9480;
-    --cmp-dropdown-tags-focused-context-text: #fbfbfb;
+    --cmp-dropdown-tags-focused-context-text: #fafafa;
     --cmp-dropdown-tags-focused-leading-icon: #9196a1;
     --cmp-dropdown-tags-focused-shortcut-key: #7e8490;
     --cmp-dropdown-tags-focused-support-text: #a7acb4;
-    --cmp-dropdown-tags-focused-tag-bg: #202227;
+    --cmp-dropdown-tags-focused-tag-bg: #1F2229;
     --cmp-dropdown-tags-focused-tag-icon: #9196a1;
     --cmp-dropdown-tags-focused-tag-text: #d1d3d8;
-    --cmp-dropdown-tags-open-background: #202227;
+    --cmp-dropdown-tags-open-background: #1F2229;
     --cmp-dropdown-tags-open-border: #3d9480;
-    --cmp-dropdown-tags-open-context-text: #fbfbfb;
+    --cmp-dropdown-tags-open-context-text: #fafafa;
     --cmp-dropdown-tags-open-leading-icon: #9196a1;
-    --cmp-dropdown-tags-open-menu-bg: #202227;
+    --cmp-dropdown-tags-open-menu-bg: #1F2229;
     --cmp-dropdown-tags-open-menu-border: #40444d;
-    --cmp-dropdown-tags-open-menu-selected-bg: #25282d;
+    --cmp-dropdown-tags-open-menu-selected-bg: #26292e;
     --cmp-dropdown-tags-open-selected-icon: #3d9480;
     --cmp-dropdown-tags-open-shortcut-key: #7e8490;
     --cmp-dropdown-tags-open-support-text: #a7acb4;
-    --cmp-dropdown-tags-open-tag-bg: #202227;
+    --cmp-dropdown-tags-open-tag-bg: #1F2229;
     --cmp-dropdown-tags-open-tag-icon: #9196a1;
     --cmp-dropdown-tags-open-tag-text: #d1d3d8;
-    --cmp-dropdown-tags-selected-background: #202227;
+    --cmp-dropdown-tags-selected-background: #1F2229;
     --cmp-dropdown-tags-selected-border: #7e8490;
-    --cmp-dropdown-tags-selected-context-text: #fbfbfb;
+    --cmp-dropdown-tags-selected-context-text: #fafafa;
     --cmp-dropdown-tags-selected-leading-icon: #9196a1;
     --cmp-dropdown-tags-selected-shortcut-key: #7e8490;
     --cmp-dropdown-tags-selected-support-text: #a7acb4;
-    --cmp-dropdown-tags-selected-tag-bg: #202227;
-    --cmp-dropdown-tags-selected-tag-border: #f0f1f2;
+    --cmp-dropdown-tags-selected-tag-bg: #1F2229;
+    --cmp-dropdown-tags-selected-tag-border: #f1f3f6;
     --cmp-dropdown-tags-selected-tag-icon: #9196a1;
     --cmp-dropdown-tags-selected-tag-text: #d1d3d8;
     /* tag */
@@ -3227,12 +3225,12 @@
     --cmp-tag-brand-count-background: #06231d;
     --cmp-tag-brand-count-border: #164f44;
     --cmp-tag-brand-count-label: #5aaf99;
-    --cmp-tag-brand-count-number-bg: #202227;
+    --cmp-tag-brand-count-number-bg: #1F2229;
     --cmp-tag-brand-count-number: #5aaf99;
     --cmp-tag-brand-default-background: #06231d;
     --cmp-tag-brand-default-border: #164f44;
     --cmp-tag-brand-default-label: #5aaf99;
-    --cmp-tag-brand-disabled-background: #25282d;
+    --cmp-tag-brand-disabled-background: #26292e;
     --cmp-tag-brand-disabled-border: #30333a;
     --cmp-tag-brand-disabled-label: #606773;
     --cmp-tag-brand-dot-background: #06231d;
@@ -3267,12 +3265,12 @@
     --cmp-tag-danger-count-background: #5c1010;
     --cmp-tag-danger-count-border: #e35151;
     --cmp-tag-danger-count-label: #e86e6e;
-    --cmp-tag-danger-count-number-bg: #202227;
+    --cmp-tag-danger-count-number-bg: #1F2229;
     --cmp-tag-danger-count-number: #e86e6e;
     --cmp-tag-danger-default-background: #5c1010;
     --cmp-tag-danger-default-border: #e35151;
     --cmp-tag-danger-default-label: #e86e6e;
-    --cmp-tag-danger-disabled-background: #25282d;
+    --cmp-tag-danger-disabled-background: #26292e;
     --cmp-tag-danger-disabled-border: #30333a;
     --cmp-tag-danger-disabled-label: #606773;
     --cmp-tag-danger-dot-background: #5c1010;
@@ -3307,12 +3305,12 @@
     --cmp-tag-info-count-background: #002266;
     --cmp-tag-info-count-border: #00359e;
     --cmp-tag-info-count-label: #84adff;
-    --cmp-tag-info-count-number-bg: #202227;
+    --cmp-tag-info-count-number-bg: #1F2229;
     --cmp-tag-info-count-number: #84adff;
     --cmp-tag-info-default-background: #002266;
     --cmp-tag-info-default-border: #00359e;
     --cmp-tag-info-default-label: #84adff;
-    --cmp-tag-info-disabled-background: #25282d;
+    --cmp-tag-info-disabled-background: #26292e;
     --cmp-tag-info-disabled-border: #30333a;
     --cmp-tag-info-disabled-label: #606773;
     --cmp-tag-info-dot-background: #002266;
@@ -3334,40 +3332,40 @@
     --cmp-tag-info-selected-background: #0040c1;
     --cmp-tag-info-selected-border: #00359e;
     --cmp-tag-info-selected-label: #ffffff;
-    --cmp-tag-neutral-avatar-background: #25282d;
+    --cmp-tag-neutral-avatar-background: #26292e;
     --cmp-tag-neutral-avatar-border: #40444d;
     --cmp-tag-neutral-avatar-label: #d1d3d8;
-    --cmp-tag-neutral-basic-background: #25282d;
+    --cmp-tag-neutral-basic-background: #26292e;
     --cmp-tag-neutral-basic-border: #40444d;
     --cmp-tag-neutral-basic-label: #d1d3d8;
-    --cmp-tag-neutral-closeable-background: #25282d;
+    --cmp-tag-neutral-closeable-background: #26292e;
     --cmp-tag-neutral-closeable-border: #40444d;
     --cmp-tag-neutral-closeable-icon: #d1d3d8;
     --cmp-tag-neutral-closeable-label: #d1d3d8;
-    --cmp-tag-neutral-count-background: #25282d;
+    --cmp-tag-neutral-count-background: #26292e;
     --cmp-tag-neutral-count-border: #40444d;
     --cmp-tag-neutral-count-label: #d1d3d8;
-    --cmp-tag-neutral-count-number-bg: #202227;
+    --cmp-tag-neutral-count-number-bg: #1F2229;
     --cmp-tag-neutral-count-number: #d1d3d8;
-    --cmp-tag-neutral-default-background: #25282d;
+    --cmp-tag-neutral-default-background: #26292e;
     --cmp-tag-neutral-default-border: #40444d;
     --cmp-tag-neutral-default-label: #d1d3d8;
-    --cmp-tag-neutral-disabled-background: #25282d;
+    --cmp-tag-neutral-disabled-background: #26292e;
     --cmp-tag-neutral-disabled-border: #30333a;
     --cmp-tag-neutral-disabled-label: #606773;
-    --cmp-tag-neutral-dot-background: #25282d;
+    --cmp-tag-neutral-dot-background: #26292e;
     --cmp-tag-neutral-dot-border: #40444d;
     --cmp-tag-neutral-dot-dot: #d1d3d8;
     --cmp-tag-neutral-dot-label: #d1d3d8;
     --cmp-tag-neutral-hover-background: #30333a;
     --cmp-tag-neutral-hover-border: #40444d;
     --cmp-tag-neutral-hover-label: #d1d3d8;
-    --cmp-tag-neutral-icon-close-background: #25282d;
+    --cmp-tag-neutral-icon-close-background: #26292e;
     --cmp-tag-neutral-icon-close-border: #40444d;
     --cmp-tag-neutral-icon-close-label: #d1d3d8;
     --cmp-tag-neutral-icon-close-leading-icon: #d1d3d8;
     --cmp-tag-neutral-icon-close-trailing-icon: #d1d3d8;
-    --cmp-tag-neutral-icon-background: #25282d;
+    --cmp-tag-neutral-icon-background: #26292e;
     --cmp-tag-neutral-icon-border: #40444d;
     --cmp-tag-neutral-icon-icon: #d1d3d8;
     --cmp-tag-neutral-icon-label: #d1d3d8;
@@ -3387,12 +3385,12 @@
     --cmp-tag-success-count-background: #183c19;
     --cmp-tag-success-count-border: #60a563;
     --cmp-tag-success-count-label: #7ab37c;
-    --cmp-tag-success-count-number-bg: #202227;
+    --cmp-tag-success-count-number-bg: #1F2229;
     --cmp-tag-success-count-number: #7ab37c;
     --cmp-tag-success-default-background: #183c19;
     --cmp-tag-success-default-border: #60a563;
     --cmp-tag-success-default-label: #7ab37c;
-    --cmp-tag-success-disabled-background: #25282d;
+    --cmp-tag-success-disabled-background: #26292e;
     --cmp-tag-success-disabled-border: #30333a;
     --cmp-tag-success-disabled-label: #606773;
     --cmp-tag-success-dot-background: #183c19;
@@ -3427,12 +3425,12 @@
     --cmp-tag-warning-count-background: #5b3203;
     --cmp-tag-warning-count-border: #e19238;
     --cmp-tag-warning-count-label: #e6a458;
-    --cmp-tag-warning-count-number-bg: #202227;
+    --cmp-tag-warning-count-number-bg: #1F2229;
     --cmp-tag-warning-count-number: #e6a458;
     --cmp-tag-warning-default-background: #5b3203;
     --cmp-tag-warning-default-border: #e19238;
     --cmp-tag-warning-default-label: #e6a458;
-    --cmp-tag-warning-disabled-background: #25282d;
+    --cmp-tag-warning-disabled-background: #26292e;
     --cmp-tag-warning-disabled-border: #30333a;
     --cmp-tag-warning-disabled-label: #606773;
     --cmp-tag-warning-dot-background: #5b3203;
@@ -3453,27 +3451,27 @@
     --cmp-tag-warning-icon-label: #e6a458;
     --cmp-tag-warning-selected-background: #e19238;
     --cmp-tag-warning-selected-border: #e19238;
-    --cmp-tag-warning-selected-label: #25282d;
+    --cmp-tag-warning-selected-label: #26292e;
     /* avatar */
-    --cmp-avatar-addbutton-background-default: #202227;
-    --cmp-avatar-addbutton-background-disabled: #25282d;
-    --cmp-avatar-addbutton-background-hover: #25282d;
+    --cmp-avatar-addbutton-background-default: #1F2229;
+    --cmp-avatar-addbutton-background-disabled: #26292e;
+    --cmp-avatar-addbutton-background-hover: #26292e;
     --cmp-avatar-addbutton-border-default: #40444d;
     --cmp-avatar-addbutton-border-disabled: #30333a;
-    --cmp-avatar-addbutton-cursor-fill: #202227;
-    --cmp-avatar-addbutton-cursor-outline: #fbfbfb;
+    --cmp-avatar-addbutton-cursor-fill: #1F2229;
+    --cmp-avatar-addbutton-cursor-outline: #fafafa;
     --cmp-avatar-addbutton-cursor-shadow: #00000099;
-    --cmp-avatar-addbutton-focus-background: #202227;
+    --cmp-avatar-addbutton-focus-background: #1F2229;
     --cmp-avatar-addbutton-focus-ring: #3d9480;
     --cmp-avatar-addbutton-icon-disabled: #606773;
     --cmp-avatar-addbutton-icon-hover: #d1d3d8;
-    --cmp-avatar-addbutton-tooltip-background: #f0f1f2;
+    --cmp-avatar-addbutton-tooltip-background: #f1f3f6;
     --cmp-avatar-addbutton-tooltip-shadow-1: #00000066;
     --cmp-avatar-addbutton-tooltip-shadow-2: #0000004d;
     --cmp-avatar-addbutton-tooltip-shadow-3: #00000033;
-    --cmp-avatar-addbutton-tooltip-text: #25282d;
+    --cmp-avatar-addbutton-tooltip-text: #26292e;
     --cmp-avatar-background-default: #30333a;
-    --cmp-avatar-badge-background: #202227;
+    --cmp-avatar-badge-background: #1F2229;
     --cmp-avatar-border-default: #40444d;
     --cmp-avatar-icon-size-md: 20px;
     --cmp-avatar-icon-size-sm: 16px;
@@ -3498,7 +3496,7 @@
     --cmp-avatar-neutral-image-dot-border: #ffffff0a;
     --cmp-avatar-neutral-image-tick-border: #ffffff0a;
     --cmp-avatar-neutral-image-border: #ffffff0a;
-    --cmp-avatar-neutral-initials-background: #25282d;
+    --cmp-avatar-neutral-initials-background: #26292e;
     --cmp-avatar-neutral-initials-border: #30333a;
     --cmp-avatar-neutral-initials-text: #d1d3d8;
     --cmp-avatar-notice-initials-background: #5b3203;
@@ -3515,9 +3513,9 @@
     --cmp-input-default-affix-text: #a7acb4;
     --cmp-input-default-context-text: #7e8490;
     --cmp-input-default-help-text: #d1d3d8;
-    --cmp-input-default-label-text: #fbfbfb;
+    --cmp-input-default-label-text: #fafafa;
     --cmp-input-default-leading-icon: #a7acb4;
-    --cmp-input-default-placeholder-bg: #202227;
+    --cmp-input-default-placeholder-bg: #1F2229;
     --cmp-input-default-placeholder-border: #7e8490;
     --cmp-input-default-tag-text: #d1d3d8;
     --cmp-input-default-trailing-icon: #a7acb4;
@@ -3526,78 +3524,78 @@
     --cmp-input-disabled-help-text: #606773;
     --cmp-input-disabled-label-text: #606773;
     --cmp-input-disabled-leading-icon: #7e8490;
-    --cmp-input-disabled-placeholder-bg: #25282d;
+    --cmp-input-disabled-placeholder-bg: #26292e;
     --cmp-input-disabled-placeholder-border: #30333a;
     --cmp-input-disabled-tag-text: #d1d3d8;
     --cmp-input-disabled-trailing-icon: #7e8490;
     --cmp-input-error-affix-text: #a7acb4;
-    --cmp-input-error-context-text: #fbfbfb;
+    --cmp-input-error-context-text: #fafafa;
     --cmp-input-error-help-text: #e86e6e;
     --cmp-input-error-label-text: #e86e6e;
     --cmp-input-error-leading-icon: #e35151;
-    --cmp-input-error-placeholder-bg: #202227;
+    --cmp-input-error-placeholder-bg: #1F2229;
     --cmp-input-error-placeholder-border: #e35151;
     --cmp-input-error-tag-text: #d1d3d8;
     --cmp-input-error-trailing-icon: #e35151;
     --cmp-input-filled-focused-affix-text: #a7acb4;
-    --cmp-input-filled-focused-context-text: #fbfbfb;
+    --cmp-input-filled-focused-context-text: #fafafa;
     --cmp-input-filled-focused-help-text: #d1d3d8;
-    --cmp-input-filled-focused-label-text: #fbfbfb;
+    --cmp-input-filled-focused-label-text: #fafafa;
     --cmp-input-filled-focused-leading-icon: #d1d3d8;
-    --cmp-input-filled-focused-placeholder-bg: #202227;
+    --cmp-input-filled-focused-placeholder-bg: #1F2229;
     --cmp-input-filled-focused-placeholder-border: #3d9480;
     --cmp-input-filled-focused-tag-text: #8ecbba;
     --cmp-input-filled-focused-trailing-icon: #d1d3d8;
     --cmp-input-filled-affix-text: #a7acb4;
-    --cmp-input-filled-context-text: #fbfbfb;
+    --cmp-input-filled-context-text: #fafafa;
     --cmp-input-filled-help-text: #d1d3d8;
-    --cmp-input-filled-label-text: #fbfbfb;
+    --cmp-input-filled-label-text: #fafafa;
     --cmp-input-filled-leading-icon: #a7acb4;
-    --cmp-input-filled-placeholder-bg: #202227;
+    --cmp-input-filled-placeholder-bg: #1F2229;
     --cmp-input-filled-placeholder-border: #7e8490;
     --cmp-input-filled-tag-text: #8ecbba;
     --cmp-input-filled-trailing-icon: #a7acb4;
     --cmp-input-focus-affix-text: #a7acb4;
     --cmp-input-focus-context-text: #7e8490;
     --cmp-input-focus-help-text: #d1d3d8;
-    --cmp-input-focus-label-text: #fbfbfb;
+    --cmp-input-focus-label-text: #fafafa;
     --cmp-input-focus-leading-icon: #d1d3d8;
-    --cmp-input-focus-placeholder-bg: #202227;
+    --cmp-input-focus-placeholder-bg: #1F2229;
     --cmp-input-focus-placeholder-border: #3d9480;
     --cmp-input-focus-tag-text: #d1d3d8;
     --cmp-input-focus-trailing-icon: #d1d3d8;
     --cmp-input-read-only-affix-text: #a7acb4;
     --cmp-input-read-only-context-text: #d1d3d8;
     --cmp-input-read-only-help-text: #d1d3d8;
-    --cmp-input-read-only-label-text: #fbfbfb;
+    --cmp-input-read-only-label-text: #fafafa;
     --cmp-input-read-only-leading-icon: #a7acb4;
-    --cmp-input-read-only-placeholder-bg: #25282d;
+    --cmp-input-read-only-placeholder-bg: #26292e;
     --cmp-input-read-only-placeholder-border: #30333a;
     --cmp-input-read-only-tag-text: #d1d3d8;
     --cmp-input-read-only-trailing-icon: #a7acb4;
     /* tabs */
     --cmp-tabs-focus-ring: #3d9480;
     --cmp-tabs-line-indicator-active: #3d9480;
-    --cmp-tabs-line-indicator-default: #f0f1f2;
+    --cmp-tabs-line-indicator-default: #f1f3f6;
     --cmp-tabs-line-indicator-hover: #7e8490;
-    --cmp-tabs-list-background: #25282d;
-    --cmp-tabs-list-border-default: #f0f1f2;
-    --cmp-tabs-trigger-background-active: #202227;
+    --cmp-tabs-list-background: #26292e;
+    --cmp-tabs-list-border-default: #f1f3f6;
+    --cmp-tabs-trigger-background-active: #1F2229;
     --cmp-tabs-trigger-background-default: #30333a;
     --cmp-tabs-trigger-background-hover: #06231d;
     --cmp-tabs-trigger-background-pressed: #0c3830;
     --cmp-tabs-trigger-border-active: #3d9480;
     --cmp-tabs-trigger-border-hover: #7e8490;
-    --cmp-tabs-trigger-count-background-active: #202227;
-    --cmp-tabs-trigger-count-background-inactive: #25282d;
-    --cmp-tabs-trigger-count-text: #fbfbfb;
+    --cmp-tabs-trigger-count-background-active: #1F2229;
+    --cmp-tabs-trigger-count-background-inactive: #26292e;
+    --cmp-tabs-trigger-count-text: #fafafa;
     --cmp-tabs-trigger-icon-active: #3d9480;
     --cmp-tabs-trigger-icon-default: #d1d3d8;
     --cmp-tabs-trigger-icon-disabled: #606773;
-    --cmp-tabs-trigger-text-active: #fbfbfb;
+    --cmp-tabs-trigger-text-active: #fafafa;
     --cmp-tabs-trigger-text-default: #7e8490;
     --cmp-tabs-trigger-text-disabled: #606773;
-    --cmp-tabs-trigger-text-hover: #fbfbfb;
+    --cmp-tabs-trigger-text-hover: #fafafa;
 }
 /* [FC-COMPONENT-VARS:END] */
 
@@ -5198,6 +5196,10 @@
   }
   .fc-segment-item[data-active] .fc-segment-icon { color: var(--cmp-segmentcontrol-active-icon); }
 
+  /* Count after the label */
+  .fc-segment-count { font-size: 12px; line-height: 18px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--text-tertiary); }
+  .fc-segment-item:disabled .fc-segment-count { color: inherit; }
+
   /* Hover — inactive segments */
   .fc-segment-item:hover:not(:disabled):not([data-active]) { color: var(--cmp-segmentcontrol-active-text); }
 
@@ -6034,15 +6036,6 @@
   }
   .fc-select-leading-avatar :is(img, svg) { width: 100%; height: 100%; object-fit: cover; }
 
-  .fc-select-dot {
-    width:            var(--select-dot-size);
-    height:           var(--select-dot-size);
-    margin:           0 1px;               /* 8px dot in Figma's 10px slot */
-    border-radius:    var(--radius-full);
-    background-color: var(--select-dot);
-    flex-shrink:      0;
-  }
-
   /* Chevron */
   .fc-select-chevron {
     display:     flex;
@@ -6164,15 +6157,6 @@
     box-shadow:    inset 0 0 0 0.5px var(--select-avatar-ring);
   }
   .fc-select-item-avatar :is(img, svg) { width: 100%; height: 100%; object-fit: cover; }
-
-  .fc-select-item-dot {
-    width:            var(--select-dot-size);
-    height:           var(--select-dot-size);
-    margin:           0 1px;
-    border-radius:    var(--radius-full);
-    background-color: var(--select-dot);
-    flex-shrink:      0;
-  }
 
   /* Item text — primary and supporting text sit inline (Figma) */
   .fc-select-item-texts {
@@ -7021,4 +7005,24 @@
 @media (prefers-reduced-motion: reduce) {
   .fc-rise, .fc-grow, .fc-wipe, .fc-sweep, .fc-reveal { animation: none; }
   .fc-sweep { mask-image: none; -webkit-mask-image: none; }
+}
+
+/* Finny's logo: the sparkle breathes and turns a little; the plus twinkles. */
+@keyframes fc-finny-breathe {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  50%      { transform: scale(1.22) rotate(18deg); }
+}
+@keyframes fc-finny-twinkle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  45%      { opacity: 0.25; transform: scale(0.6); }
+  60%      { opacity: 1; transform: scale(1.15); }
+}
+.fc-finny-star, .fc-finny-plus {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.fc-finny-star { animation: fc-finny-breathe 3.2s ease-in-out infinite; }
+.fc-finny-plus { animation: fc-finny-twinkle 2.4s ease-in-out infinite 0.6s; }
+@media (prefers-reduced-motion: reduce) {
+  .fc-finny-star, .fc-finny-plus { animation: none; }
 }

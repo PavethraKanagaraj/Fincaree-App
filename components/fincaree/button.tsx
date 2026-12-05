@@ -3,15 +3,16 @@
 /**
  * Fincaree Button Component
  *
- * All colors are driven by CSS custom properties that are generated from
- * design-system/figma/components.json via `npm run tokens`.
+ * All colors and sizes come from the Figma `Components` collection (button/*),
+ * exposed in app/globals.css as --cmp-button-* (Light on :root, Dark on
+ * [data-theme="dark"]). The --btn-* variables used by .fc-btn-* point at them.
  *
  * To update button tokens:
- *   1. Edit design-system/figma/components.json
- *   2. Run: npm run tokens
- *   3. The CSS vars in globals.css update → this component reflects the change
+ *   1. Refresh the live table (design-system/figma_jsons/backups/Optimized version/live-read)
+ *   2. Run: python3 scripts/build-component-css.py
+ *   3. Check the --btn-* mapping in globals.css if a token was renamed
  *
- * Figma source: E3iIKwdE2far5TdrPYla2z  node: 18:11389
+ * Figma source: optimized-DS-Master-File (E5zafpV6OaItL3sqbbHjSP)  page: button (18:11389)
  *
  * Variants   (Figma: Hierarchy)       : primary | secondary | tertiary | link-brand | link-grey
  * Color      (Figma: color)           : brand | destructive

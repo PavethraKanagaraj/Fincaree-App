@@ -1,0 +1,240 @@
+tag/brand/avatar/background|#eaf4f1|#06231d
+tag/brand/avatar/border|#8ecbba|#164f44
+tag/brand/avatar/label|#226657|#5aaf99
+tag/brand/basic/background|#eaf4f1|#06231d
+tag/brand/basic/border|#8ecbba|#164f44
+tag/brand/basic/label|#226657|#5aaf99
+tag/brand/closeable/background|#eaf4f1|#06231d
+tag/brand/closeable/border|#8ecbba|#164f44
+tag/brand/closeable/icon|#2f7d6b|#3d9480
+tag/brand/closeable/label|#226657|#5aaf99
+tag/brand/count/background|#eaf4f1|#06231d
+tag/brand/count/border|#8ecbba|#164f44
+tag/brand/count/label|#226657|#5aaf99
+tag/brand/count/number bg|#ffffff|#202227
+tag/brand/count/number|#226657|#5aaf99
+tag/brand/default/background|#eaf4f1|#06231d
+tag/brand/default/border|#8ecbba|#164f44
+tag/brand/default/label|#226657|#5aaf99
+tag/brand/disabled/background|#f0f1f2|#25282d
+tag/brand/disabled/border|#d1d3d8|#30333a
+tag/brand/disabled/label|#6b7280|#606773
+tag/brand/dot/background|#eaf4f1|#06231d
+tag/brand/dot/border|#8ecbba|#164f44
+tag/brand/dot/dot|#2f7d6b|#3d9480
+tag/brand/dot/label|#226657|#5aaf99
+tag/brand/hover/background|#c4e5dc|#0c3830
+tag/brand/hover/border|#8ecbba|#164f44
+tag/brand/hover/label|#226657|#5aaf99
+tag/brand/icon close/background|#eaf4f1|#06231d
+tag/brand/icon close/border|#8ecbba|#164f44
+tag/brand/icon close/label|#226657|#5aaf99
+tag/brand/icon close/leading icon|#2f7d6b|#3d9480
+tag/brand/icon close/trailing icon|#2f7d6b|#3d9480
+tag/brand/icon/background|#eaf4f1|#06231d
+tag/brand/icon/border|#8ecbba|#164f44
+tag/brand/icon/icon|#2f7d6b|#3d9480
+tag/brand/icon/label|#226657|#5aaf99
+tag/brand/selected/background|#2f7d6b|#2f7d6b
+tag/brand/selected/border|#8ecbba|#164f44
+tag/brand/selected/label|#ffffff|#ffffff
+tag/danger/avatar/background|#fef3f2|#5c1010
+tag/danger/avatar/border|#dc2626|#e35151
+tag/danger/avatar/label|#c82323|#e86e6e
+tag/danger/basic/background|#fef3f2|#5c1010
+tag/danger/basic/border|#dc2626|#e35151
+tag/danger/basic/label|#c82323|#e86e6e
+tag/danger/closeable/background|#fef3f2|#5c1010
+tag/danger/closeable/border|#dc2626|#e35151
+tag/danger/closeable/icon|#dc2626|#e35151
+tag/danger/closeable/label|#c82323|#e86e6e
+tag/danger/count/background|#fef3f2|#5c1010
+tag/danger/count/border|#dc2626|#e35151
+tag/danger/count/label|#c82323|#e86e6e
+tag/danger/count/number bg|#ffffff|#202227
+tag/danger/count/number|#c82323|#e86e6e
+tag/danger/default/background|#fef3f2|#5c1010
+tag/danger/default/border|#dc2626|#e35151
+tag/danger/default/label|#c82323|#e86e6e
+tag/danger/disabled/background|#f0f1f2|#25282d
+tag/danger/disabled/border|#d1d3d8|#30333a
+tag/danger/disabled/label|#6b7280|#606773
+tag/danger/dot/background|#fef3f2|#5c1010
+tag/danger/dot/border|#dc2626|#e35151
+tag/danger/dot/dot|#dc2626|#e35151
+tag/danger/dot/label|#c82323|#e86e6e
+tag/danger/hover/background|#f4bcbc|#791515
+tag/danger/hover/border|#c82323|#e86e6e
+tag/danger/hover/label|#c82323|#e86e6e
+tag/danger/icon close/background|#fef3f2|#5c1010
+tag/danger/icon close/border|#dc2626|#e35151
+tag/danger/icon close/label|#c82323|#e86e6e
+tag/danger/icon close/leading icon|#dc2626|#e35151
+tag/danger/icon close/trailing icon|#dc2626|#e35151
+tag/danger/icon/background|#fef3f2|#5c1010
+tag/danger/icon/border|#dc2626|#e35151
+tag/danger/icon/icon|#dc2626|#e35151
+tag/danger/icon/label|#c82323|#e86e6e
+tag/danger/selected/background|#c82323|#c82323
+tag/danger/selected/border|#dc2626|#e35151
+tag/danger/selected/label|#ffffff|#ffffff
+tag/info/avatar/background|#eff4ff|#002266
+tag/info/avatar/border|#d1e0ff|#00359e
+tag/info/avatar/label|#155eef|#84adff
+tag/info/basic/background|#eff4ff|#002266
+tag/info/basic/border|#d1e0ff|#00359e
+tag/info/basic/label|#155eef|#84adff
+tag/info/closeable/background|#eff4ff|#002266
+tag/info/closeable/border|#d1e0ff|#00359e
+tag/info/closeable/icon|#2970ff|#528bff
+tag/info/closeable/label|#155eef|#84adff
+tag/info/count/background|#eff4ff|#002266
+tag/info/count/border|#d1e0ff|#00359e
+tag/info/count/label|#155eef|#84adff
+tag/info/count/number bg|#ffffff|#202227
+tag/info/count/number|#155eef|#84adff
+tag/info/default/background|#eff4ff|#002266
+tag/info/default/border|#d1e0ff|#00359e
+tag/info/default/label|#155eef|#84adff
+tag/info/disabled/background|#f0f1f2|#25282d
+tag/info/disabled/border|#d1d3d8|#30333a
+tag/info/disabled/label|#6b7280|#606773
+tag/info/dot/background|#eff4ff|#002266
+tag/info/dot/border|#d1e0ff|#00359e
+tag/info/dot/dot|#2970ff|#528bff
+tag/info/dot/label|#155eef|#84adff
+tag/info/hover/background|#d1e0ff|#00359e
+tag/info/hover/border|#d1e0ff|#00359e
+tag/info/hover/label|#155eef|#84adff
+tag/info/icon close/background|#eff4ff|#002266
+tag/info/icon close/border|#d1e0ff|#00359e
+tag/info/icon close/label|#155eef|#84adff
+tag/info/icon close/leading icon|#2970ff|#528bff
+tag/info/icon close/trailing icon|#2970ff|#528bff
+tag/info/icon/background|#eff4ff|#002266
+tag/info/icon/border|#d1e0ff|#00359e
+tag/info/icon/icon|#2970ff|#528bff
+tag/info/icon/label|#155eef|#84adff
+tag/info/selected/background|#0040c1|#0040c1
+tag/info/selected/border|#d1e0ff|#00359e
+tag/info/selected/label|#ffffff|#ffffff
+tag/neutral/avatar/background|#f0f1f2|#25282d
+tag/neutral/avatar/border|#d1d3d8|#40444d
+tag/neutral/avatar/label|#40444d|#d1d3d8
+tag/neutral/basic/background|#f0f1f2|#25282d
+tag/neutral/basic/border|#d1d3d8|#40444d
+tag/neutral/basic/label|#40444d|#d1d3d8
+tag/neutral/closeable/background|#f0f1f2|#25282d
+tag/neutral/closeable/border|#d1d3d8|#40444d
+tag/neutral/closeable/icon|#40444d|#d1d3d8
+tag/neutral/closeable/label|#40444d|#d1d3d8
+tag/neutral/count/background|#f0f1f2|#25282d
+tag/neutral/count/border|#d1d3d8|#40444d
+tag/neutral/count/label|#40444d|#d1d3d8
+tag/neutral/count/number bg|#ffffff|#202227
+tag/neutral/count/number|#40444d|#d1d3d8
+tag/neutral/default/background|#f0f1f2|#25282d
+tag/neutral/default/border|#d1d3d8|#40444d
+tag/neutral/default/label|#40444d|#d1d3d8
+tag/neutral/disabled/background|#f0f1f2|#25282d
+tag/neutral/disabled/border|#d1d3d8|#30333a
+tag/neutral/disabled/label|#6b7280|#606773
+tag/neutral/dot/background|#f0f1f2|#25282d
+tag/neutral/dot/border|#d1d3d8|#40444d
+tag/neutral/dot/dot|#40444d|#d1d3d8
+tag/neutral/dot/label|#40444d|#d1d3d8
+tag/neutral/hover/background|#e9eaec|#30333a
+tag/neutral/hover/border|#d1d3d8|#40444d
+tag/neutral/hover/label|#40444d|#d1d3d8
+tag/neutral/icon close/background|#f0f1f2|#25282d
+tag/neutral/icon close/border|#d1d3d8|#40444d
+tag/neutral/icon close/label|#40444d|#d1d3d8
+tag/neutral/icon close/leading icon|#40444d|#d1d3d8
+tag/neutral/icon close/trailing icon|#40444d|#d1d3d8
+tag/neutral/icon/background|#f0f1f2|#25282d
+tag/neutral/icon/border|#d1d3d8|#40444d
+tag/neutral/icon/icon|#40444d|#d1d3d8
+tag/neutral/icon/label|#40444d|#d1d3d8
+tag/neutral/selected/background|#2f7d6b|#2f7d6b
+tag/neutral/selected/border|#d1d3d8|#40444d
+tag/neutral/selected/label|#ffffff|#ffffff
+tag/success/avatar/background|#ebf4ec|#183c19
+tag/success/avatar/border|#388e3c|#60a563
+tag/success/avatar/label|#28652b|#7ab37c
+tag/success/basic/background|#ebf4ec|#183c19
+tag/success/basic/border|#388e3c|#60a563
+tag/success/basic/label|#28652b|#7ab37c
+tag/success/closeable/background|#ebf4ec|#183c19
+tag/success/closeable/border|#388e3c|#60a563
+tag/success/closeable/icon|#388e3c|#60a563
+tag/success/closeable/label|#28652b|#7ab37c
+tag/success/count/background|#ebf4ec|#183c19
+tag/success/count/border|#388e3c|#60a563
+tag/success/count/label|#28652b|#7ab37c
+tag/success/count/number bg|#ffffff|#202227
+tag/success/count/number|#28652b|#7ab37c
+tag/success/default/background|#ebf4ec|#183c19
+tag/success/default/border|#388e3c|#60a563
+tag/success/default/label|#28652b|#7ab37c
+tag/success/disabled/background|#f0f1f2|#25282d
+tag/success/disabled/border|#d1d3d8|#30333a
+tag/success/disabled/label|#6b7280|#606773
+tag/success/dot/background|#ebf4ec|#183c19
+tag/success/dot/border|#388e3c|#60a563
+tag/success/dot/dot|#388e3c|#60a563
+tag/success/dot/label|#28652b|#7ab37c
+tag/success/hover/background|#c1dcc3|#1f4e21
+tag/success/hover/border|#388e3c|#60a563
+tag/success/hover/label|#28652b|#7ab37c
+tag/success/icon close/background|#ebf4ec|#183c19
+tag/success/icon close/border|#388e3c|#60a563
+tag/success/icon close/label|#28652b|#7ab37c
+tag/success/icon close/leading icon|#388e3c|#60a563
+tag/success/icon close/trailing icon|#388e3c|#60a563
+tag/success/icon/background|#ebf4ec|#183c19
+tag/success/icon/border|#388e3c|#60a563
+tag/success/icon/icon|#388e3c|#60a563
+tag/success/icon/label|#28652b|#7ab37c
+tag/success/selected/background|#28652b|#28652b
+tag/success/selected/border|#388e3c|#60a563
+tag/success/selected/label|#ffffff|#ffffff
+tag/warning/avatar/background|#fbf1e6|#5b3203
+tag/warning/avatar/border|#d97706|#e19238
+tag/warning/avatar/label|#9a5404|#e6a458
+tag/warning/basic/background|#fbf1e6|#5b3203
+tag/warning/basic/border|#d97706|#e19238
+tag/warning/basic/label|#9a5404|#e6a458
+tag/warning/closeable/background|#fbf1e6|#5b3203
+tag/warning/closeable/border|#d97706|#e19238
+tag/warning/closeable/icon|#c56c05|#e6a458
+tag/warning/closeable/label|#9a5404|#e6a458
+tag/warning/count/background|#fbf1e6|#5b3203
+tag/warning/count/border|#d97706|#e19238
+tag/warning/count/label|#9a5404|#e6a458
+tag/warning/count/number bg|#ffffff|#202227
+tag/warning/count/number|#9a5404|#e6a458
+tag/warning/default/background|#fbf1e6|#5b3203
+tag/warning/default/border|#d97706|#e19238
+tag/warning/default/label|#9a5404|#e6a458
+tag/warning/disabled/background|#f0f1f2|#25282d
+tag/warning/disabled/border|#d1d3d8|#30333a
+tag/warning/disabled/label|#6b7280|#606773
+tag/warning/dot/background|#fbf1e6|#5b3203
+tag/warning/dot/border|#d97706|#e19238
+tag/warning/dot/dot|#c56c05|#e6a458
+tag/warning/dot/label|#9a5404|#e6a458
+tag/warning/hover/background|#f3d5b2|#774103
+tag/warning/hover/border|#d97706|#e19238
+tag/warning/hover/label|#9a5404|#e6a458
+tag/warning/icon close/background|#fbf1e6|#5b3203
+tag/warning/icon close/border|#d97706|#e19238
+tag/warning/icon close/label|#9a5404|#e6a458
+tag/warning/icon close/leading icon|#c56c05|#e6a458
+tag/warning/icon close/trailing icon|#c56c05|#e6a458
+tag/warning/icon/background|#fbf1e6|#5b3203
+tag/warning/icon/border|#d97706|#e19238
+tag/warning/icon/icon|#c56c05|#e6a458
+tag/warning/icon/label|#9a5404|#e6a458
+tag/warning/selected/background|#e19238|#e19238
+tag/warning/selected/border|#d97706|#e19238
+tag/warning/selected/label|#25282d|#25282d

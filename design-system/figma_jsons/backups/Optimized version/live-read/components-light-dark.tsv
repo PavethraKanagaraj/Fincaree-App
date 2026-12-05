@@ -1,0 +1,1052 @@
+button/brand/link brand/default/background|#ffffff|#202227
+button/brand/link brand/default/border|#ffffff00|#ffffff00
+button/brand/link brand/default/icon|#2f7d6b|#3d9480
+button/brand/link brand/default/text|#164f44|#8ecbba
+button/brand/link brand/disabled/background|#ffffff|#202227
+button/brand/link brand/disabled/border|#ffffff00|#ffffff00
+button/brand/link brand/disabled/icon|#6b7280|#606773
+button/brand/link brand/disabled/text|#6b7280|#606773
+button/brand/link brand/hover/background|#ffffff|#202227
+button/brand/link brand/hover/border|#ffffff00|#ffffff00
+button/brand/link brand/hover/icon|#226657|#5aaf99
+button/brand/link brand/hover/text|#226657|#5aaf99
+button/brand/link brand/pressed/background|#e9eaec|#30333a
+button/brand/link brand/pressed/border|#ffffff00|#ffffff00
+button/brand/link brand/pressed/icon|#3d9480|#8ecbba
+button/brand/link brand/pressed/text|#0c3830|#c4e5dc
+button/brand/link grey/default/background|#ffffff00|#ffffff00
+button/brand/link grey/default/border|#ffffff00|#ffffff00
+button/brand/link grey/default/icon|#40444d|#d1d3d8
+button/brand/link grey/default/text|#40444d|#d1d3d8
+button/brand/link grey/disabled/background|#ffffff00|#ffffff00
+button/brand/link grey/disabled/border|#ffffff00|#ffffff00
+button/brand/link grey/disabled/icon|#6b7280|#606773
+button/brand/link grey/disabled/text|#6b7280|#606773
+button/brand/link grey/hover/background|#ffffff00|#ffffff00
+button/brand/link grey/hover/border|#ffffff00|#ffffff00
+button/brand/link grey/hover/icon|#25282d|#fbfbfb
+button/brand/link grey/hover/text|#25282d|#fbfbfb
+button/brand/link grey/pressed/background|#ffffff00|#ffffff00
+button/brand/link grey/pressed/border|#ffffff00|#ffffff00
+button/brand/link grey/pressed/icon|#25282d|#fbfbfb
+button/brand/link grey/pressed/text|#25282d|#fbfbfb
+button/brand/primary/default/background|#2f7d6b|#2f7d6b
+button/brand/primary/default/border|#2f7d6b|#3d9480
+button/brand/primary/default/icon|#ffffff|#ffffff
+button/brand/primary/default/text|#ffffff|#ffffff
+button/brand/primary/disabled/background|#f0f1f2|#25282d
+button/brand/primary/disabled/border|#d1d3d8|#30333a
+button/brand/primary/disabled/icon|#6b7280|#606773
+button/brand/primary/disabled/text|#6b7280|#606773
+button/brand/primary/hover/background|#226657|#226657
+button/brand/primary/hover/border|#226657|#5aaf99
+button/brand/primary/hover/icon|#ffffff|#ffffff
+button/brand/primary/hover/text|#ffffff|#ffffff
+button/brand/primary/pressed/background|#164f44|#164f44
+button/brand/primary/pressed/border|#164f44|#8ecbba
+button/brand/primary/pressed/icon|#ffffff|#ffffff
+button/brand/primary/pressed/text|#ffffff|#ffffff
+button/brand/secondary/default/background|#ffffff|#202227
+button/brand/secondary/default/border|#d1d3d8|#40444d
+button/brand/secondary/default/icon|#565b66|#a7acb4
+button/brand/secondary/default/text|#565b66|#a7acb4
+button/brand/secondary/disabled/background|#fbfbfb|#1b1d21
+button/brand/secondary/disabled/border|#e9eaec|#30333a
+button/brand/secondary/disabled/icon|#6b7280|#606773
+button/brand/secondary/disabled/text|#6b7280|#606773
+button/brand/secondary/height/height lg|48|48
+button/brand/secondary/height/height md|40|40
+button/brand/secondary/height/height sm|36|36
+button/brand/secondary/height/height xl|44|44
+button/brand/secondary/hover/background|#f0f1f2|#25282d
+button/brand/secondary/hover/border|#606773|#7e8490
+button/brand/secondary/hover/icon|#40444d|#d1d3d8
+button/brand/secondary/hover/text|#25282d|#fbfbfb
+button/brand/secondary/pressed/background|#e9eaec|#30333a
+button/brand/secondary/pressed/border|#2f7d6b|#3d9480
+button/brand/secondary/pressed/icon|#25282d|#fbfbfb
+button/brand/secondary/pressed/text|#25282d|#fbfbfb
+button/brand/tertiary/default/background|#ffffff|#202227
+button/brand/tertiary/default/border|#e9eaec|#30333a
+button/brand/tertiary/default/icon|#565b66|#a7acb4
+button/brand/tertiary/default/text|#565b66|#a7acb4
+button/brand/tertiary/disabled/background|#ffffff|#202227
+button/brand/tertiary/disabled/border|#ffffff00|#ffffff00
+button/brand/tertiary/disabled/icon|#6b7280|#606773
+button/brand/tertiary/disabled/text|#6b7280|#606773
+button/brand/tertiary/hover/background|#fbfbfb|#1b1d21
+button/brand/tertiary/hover/border|#d1d3d8|#40444d
+button/brand/tertiary/hover/icon|#25282d|#fbfbfb
+button/brand/tertiary/hover/text|#30333a|#f0f1f2
+button/brand/tertiary/pressed/background|#e9eaec|#30333a
+button/brand/tertiary/pressed/border|#2f7d6b|#3d9480
+button/brand/tertiary/pressed/icon|#25282d|#fbfbfb
+button/brand/tertiary/pressed/text|#25282d|#fbfbfb
+button/destructive/height/height lg|48|48
+button/destructive/height/height md|40|40
+button/destructive/height/height sm|36|36
+button/destructive/height/height xl|44|44
+button/destructive/link brand/default/background|#ffffff00|#ffffff00
+button/destructive/link brand/default/border|#ffffff00|#ffffff00
+button/destructive/link brand/default/icon|#dc2626|#e35151
+button/destructive/link brand/default/text|#c82323|#e86e6e
+button/destructive/link brand/disabled/background|#ffffff00|#ffffff00
+button/destructive/link brand/disabled/border|#ffffff00|#ffffff00
+button/destructive/link brand/disabled/icon|#6b7280|#606773
+button/destructive/link brand/disabled/text|#6b7280|#606773
+button/destructive/link brand/hover/background|#ffffff00|#ffffff00
+button/destructive/link brand/hover/border|#ffffff00|#ffffff00
+button/destructive/link brand/hover/icon|#c82323|#e86e6e
+button/destructive/link brand/hover/text|#9c1b1b|#ef9b9b
+button/destructive/link brand/pressed/background|#ffffff00|#ffffff00
+button/destructive/link brand/pressed/border|#ffffff00|#ffffff00
+button/destructive/link brand/pressed/icon|#9c1b1b|#ef9b9b
+button/destructive/link brand/pressed/text|#9c1b1b|#ef9b9b
+button/destructive/link grey/default/background|#ffffff00|#ffffff00
+button/destructive/link grey/default/border|#ffffff00|#ffffff00
+button/destructive/link grey/default/icon|#40444d|#d1d3d8
+button/destructive/link grey/default/text|#40444d|#d1d3d8
+button/destructive/link grey/disabled/background|#ffffff00|#ffffff00
+button/destructive/link grey/disabled/border|#ffffff00|#ffffff00
+button/destructive/link grey/disabled/icon|#6b7280|#606773
+button/destructive/link grey/disabled/text|#6b7280|#606773
+button/destructive/link grey/hover/background|#ffffff00|#ffffff00
+button/destructive/link grey/hover/border|#ffffff00|#ffffff00
+button/destructive/link grey/hover/icon|#25282d|#fbfbfb
+button/destructive/link grey/hover/text|#25282d|#fbfbfb
+button/destructive/link grey/pressed/background|#ffffff00|#ffffff00
+button/destructive/link grey/pressed/border|#ffffff00|#ffffff00
+button/destructive/link grey/pressed/icon|#25282d|#fbfbfb
+button/destructive/link grey/pressed/text|#25282d|#fbfbfb
+button/destructive/primary/default/background|#dc2626|#dc2626
+button/destructive/primary/default/border|#dc2626|#e35151
+button/destructive/primary/default/icon|#ffffff|#ffffff
+button/destructive/primary/default/text|#ffffff|#ffffff
+button/destructive/primary/disabled/background|#f0f1f2|#25282d
+button/destructive/primary/disabled/border|#d1d3d8|#30333a
+button/destructive/primary/disabled/icon|#6b7280|#606773
+button/destructive/primary/disabled/text|#6b7280|#606773
+button/destructive/primary/hover/background|#c82323|#c82323
+button/destructive/primary/hover/border|#c82323|#e86e6e
+button/destructive/primary/hover/icon|#ffffff|#ffffff
+button/destructive/primary/hover/text|#ffffff|#ffffff
+button/destructive/primary/pressed/background|#9c1b1b|#9c1b1b
+button/destructive/primary/pressed/border|#c82323|#e86e6e
+button/destructive/primary/pressed/icon|#ffffff|#ffffff
+button/destructive/primary/pressed/text|#ffffff|#ffffff
+button/destructive/secondary/default/background|#ffffff|#202227
+button/destructive/secondary/default/border|#dc2626|#e35151
+button/destructive/secondary/default/icon|#dc2626|#e35151
+button/destructive/secondary/default/text|#c82323|#e86e6e
+button/destructive/secondary/disabled/background|#ffffff|#202227
+button/destructive/secondary/disabled/border|#d1d3d8|#30333a
+button/destructive/secondary/disabled/icon|#6b7280|#606773
+button/destructive/secondary/disabled/text|#6b7280|#606773
+button/destructive/secondary/hover/background|#fef3f2|#5c1010
+button/destructive/secondary/hover/border|#c82323|#e86e6e
+button/destructive/secondary/hover/icon|#c82323|#e86e6e
+button/destructive/secondary/hover/text|#c82323|#e86e6e
+button/destructive/secondary/pressed/background|#f4bcbc|#791515
+button/destructive/secondary/pressed/border|#c82323|#e86e6e
+button/destructive/secondary/pressed/icon|#9c1b1b|#ef9b9b
+button/destructive/secondary/pressed/text|#9c1b1b|#ef9b9b
+button/destructive/tertiary/default/background|#ffffff|#202227
+button/destructive/tertiary/default/border|#f4bcbc|#791515
+button/destructive/tertiary/default/icon|#dc2626|#e35151
+button/destructive/tertiary/default/text|#c82323|#e86e6e
+button/destructive/tertiary/disabled/background|#ffffff|#202227
+button/destructive/tertiary/disabled/border|#ffffff00|#ffffff00
+button/destructive/tertiary/disabled/icon|#6b7280|#606773
+button/destructive/tertiary/disabled/text|#6b7280|#606773
+button/destructive/tertiary/hover/background|#fef3f2|#5c1010
+button/destructive/tertiary/hover/border|#f4bcbc|#791515
+button/destructive/tertiary/hover/icon|#c82323|#e86e6e
+button/destructive/tertiary/hover/text|#c82323|#e86e6e
+button/destructive/tertiary/pressed/background|#f4bcbc|#791515
+button/destructive/tertiary/pressed/border|#dc2626|#e35151
+button/destructive/tertiary/pressed/icon|#9c1b1b|#ef9b9b
+button/destructive/tertiary/pressed/text|#9c1b1b|#ef9b9b
+icon/size/2xl|40|40
+icon/size/lg|24|24
+icon/size/md|20|20
+icon/size/sm|16|16
+icon/size/xl|32|32
+icon/size/xs|12|12
+icon/weight/bold|2|2
+icon/weight/regular|1.5|1.5
+icon/weight/strong|2.5|2.5
+list item/background/default|#ffffff|#202227
+list item/background/hover|#f0f1f2|#25282d
+list item/background/selected|#eaf4f1|#06231d
+list item/border/divider|#e9eaec|#30333a
+list item/icon/check|#2f7d6b|#3d9480
+list item/text/default|#25282d|#fbfbfb
+list item/text/disabled|#6b7280|#606773
+list item/tile/background disabled|#f0f1f2|#25282d
+list item/tile/background|#eaf4f1|#06231d
+list item/tile/icon disabled|#6b7280|#606773
+list item/tile/icon|#2f7d6b|#3d9480
+list item/tile/ring|#ffffff|#202227
+segmentcontrol/active/background|#ffffff|#202227
+segmentcontrol/active/icon|#2f7d6b|#3d9480
+segmentcontrol/active/shadow|#0000000a|#00000033
+segmentcontrol/active/text|#25282d|#fbfbfb
+segmentcontrol/default/background|#ffffff|#202227
+segmentcontrol/default/icon|#40444d|#d1d3d8
+segmentcontrol/default/text|#6b7280|#7e8490
+segmentcontrol/disabled/background|#ffffff|#202227
+segmentcontrol/disabled/icon|#6b7280|#606773
+segmentcontrol/disabled/text|#6b7280|#606773
+segmentcontrol/track/background|#f0f1f2|#25282d
+switch/default/background|#e9eaec|#30333a
+switch/default/border|#d1d3d8|#40444d
+switch/default/knob background|#ffffff|#ffffff
+switch/default/knob shadow|#00000014|#0000004d
+switch/dimension/lg/height|28|28
+switch/dimension/lg/thumb size|24|24
+switch/dimension/lg/width|52|52
+switch/dimension/md/height|24|24
+switch/dimension/md/thumb size|20|20
+switch/dimension/md/width|44|44
+switch/dimension/sm/height|20|20
+switch/dimension/sm/thumb size|16|16
+switch/dimension/sm/width|36|36
+switch/disabled/background|#f0f1f2|#25282d
+switch/disabled/border|#d1d3d8|#30333a
+switch/disabled/knob background|#ffffff|#202227
+switch/disabled/knob shadow|#00000014|#0000004d
+switch/focus/background|#e9eaec|#30333a
+switch/focus/border|#2f7d6b|#3d9480
+switch/focus/knob background|#ffffff|#ffffff
+switch/focus/knob shadow|#00000014|#0000004d
+switch/hover/background|#e9eaec|#30333a
+switch/hover/border|#d1d3d8|#40444d
+switch/hover/knob background|#ffffff|#ffffff
+switch/hover/knob shadow|#00000014|#0000004d
+badge/blue/background|#eff4ff|#002266
+badge/blue/border|#d1e0ff|#00359e
+badge/blue/dot|#2970ff|#528bff
+badge/blue/icon|#0040c1|#b2ccff
+badge/blue/text|#0040c1|#b2ccff
+badge/brand/background|#eaf4f1|#06231d
+badge/brand/border|#c4e5dc|#0c3830
+badge/brand/dot|#2f7d6b|#3d9480
+badge/brand/icon|#226657|#5aaf99
+badge/brand/text|#226657|#5aaf99
+badge/error/background|#fef3f2|#5c1010
+badge/error/border|#f4bcbc|#791515
+badge/error/dot|#dc2626|#e35151
+badge/error/icon|#9c1b1b|#ef9b9b
+badge/error/text|#9c1b1b|#ef9b9b
+badge/grey/background|#f0f1f2|#25282d
+badge/grey/border|#d1d3d8|#40444d
+badge/grey/dot|#565b66|#a7acb4
+badge/grey/icon|#40444d|#d1d3d8
+badge/grey/text|#40444d|#d1d3d8
+badge/success/background|#ebf4ec|#183c19
+badge/success/border|#c1dcc3|#1f4e21
+badge/success/dot|#388e3c|#60a563
+badge/success/icon|#28652b|#7ab37c
+badge/success/text|#28652b|#7ab37c
+badge/warning/background|#fbf1e6|#5b3203
+badge/warning/border|#f3d5b2|#774103
+badge/warning/dot|#c56c05|#e6a458
+badge/warning/icon|#9a5404|#e6a458
+badge/warning/text|#9a5404|#e6a458
+buttongroup/brand/primary/default/background|#2f7d6b|#2f7d6b
+buttongroup/brand/primary/default/icon|#ffffff|#ffffff
+buttongroup/brand/primary/default/text|#ffffff|#ffffff
+buttongroup/brand/primary/disabled/background|#f0f1f2|#25282d
+buttongroup/brand/primary/disabled/icon|#6b7280|#606773
+buttongroup/brand/primary/disabled/text|#6b7280|#606773
+buttongroup/brand/primary/hover/background|#226657|#226657
+buttongroup/brand/primary/hover/icon|#ffffff|#ffffff
+buttongroup/brand/primary/hover/text|#ffffff|#ffffff
+buttongroup/brand/secondary/default/background|#ffffff|#202227
+buttongroup/brand/secondary/default/border|#d1d3d8|#40444d
+buttongroup/brand/secondary/default/icon|#565b66|#a7acb4
+buttongroup/brand/secondary/default/text|#565b66|#a7acb4
+buttongroup/brand/secondary/disabled/background|#fbfbfb|#1b1d21
+buttongroup/brand/secondary/disabled/border|#e9eaec|#30333a
+buttongroup/brand/secondary/disabled/icon|#6b7280|#606773
+buttongroup/brand/secondary/disabled/text|#6b7280|#606773
+buttongroup/brand/secondary/hover/background|#f0f1f2|#25282d
+buttongroup/brand/secondary/hover/border|#606773|#7e8490
+buttongroup/brand/secondary/hover/icon|#40444d|#d1d3d8
+buttongroup/brand/secondary/hover/text|#25282d|#fbfbfb
+buttongroup/brand/tertiary/default/border|#d1d3d8|#40444d
+buttongroup/brand/tertiary/default/icon|#565b66|#a7acb4
+buttongroup/brand/tertiary/default/text|#565b66|#a7acb4
+buttongroup/brand/tertiary/disabled/border|#e9eaec|#30333a
+buttongroup/brand/tertiary/disabled/icon|#6b7280|#606773
+buttongroup/brand/tertiary/disabled/text|#6b7280|#606773
+buttongroup/brand/tertiary/hover/background|#fbfbfb|#1b1d21
+buttongroup/brand/tertiary/hover/border|#606773|#7e8490
+buttongroup/brand/tertiary/hover/icon|#25282d|#fbfbfb
+buttongroup/brand/tertiary/hover/text|#30333a|#f0f1f2
+buttongroup/destructive/primary/default/background|#dc2626|#dc2626
+buttongroup/destructive/primary/default/icon|#ffffff|#ffffff
+buttongroup/destructive/primary/default/text|#ffffff|#ffffff
+buttongroup/destructive/primary/disabled/background|#ef9b9b|#9c1b1b
+buttongroup/destructive/primary/disabled/icon|#9c1b1b|#ef9b9b
+buttongroup/destructive/primary/disabled/text|#9c1b1b|#ef9b9b
+buttongroup/destructive/primary/hover/background|#c82323|#c82323
+buttongroup/destructive/primary/hover/icon|#ffffff|#ffffff
+buttongroup/destructive/primary/hover/text|#ffffff|#ffffff
+buttongroup/destructive/secondary/default/background|#f4bcbc|#791515
+buttongroup/destructive/secondary/default/border|#dc2626|#e35151
+buttongroup/destructive/secondary/default/icon|#dc2626|#e35151
+buttongroup/destructive/secondary/default/text|#c82323|#e86e6e
+buttongroup/destructive/secondary/disabled/background|#fbfbfb|#1b1d21
+buttongroup/destructive/secondary/disabled/border|#e9eaec|#30333a
+buttongroup/destructive/secondary/disabled/icon|#6b7280|#606773
+buttongroup/destructive/secondary/disabled/text|#6b7280|#606773
+buttongroup/destructive/secondary/hover/background|#ef9b9b|#9c1b1b
+buttongroup/destructive/secondary/hover/border|#dc2626|#e35151
+buttongroup/destructive/secondary/hover/icon|#c82323|#e86e6e
+buttongroup/destructive/secondary/hover/text|#c82323|#e86e6e
+buttongroup/destructive/tertiary/default/border|#dc2626|#e35151
+buttongroup/destructive/tertiary/default/icon|#dc2626|#e35151
+buttongroup/destructive/tertiary/default/text|#c82323|#e86e6e
+buttongroup/destructive/tertiary/disabled/border|#e9eaec|#30333a
+buttongroup/destructive/tertiary/disabled/icon|#6b7280|#606773
+buttongroup/destructive/tertiary/disabled/text|#6b7280|#606773
+buttongroup/destructive/tertiary/hover/background|#fef3f2|#5c1010
+buttongroup/destructive/tertiary/hover/border|#dc2626|#e35151
+buttongroup/destructive/tertiary/hover/icon|#c82323|#e86e6e
+buttongroup/destructive/tertiary/hover/text|#c82323|#e86e6e
+buttongroup/positive/primary/default/background|#28652b|#28652b
+buttongroup/positive/primary/default/icon|#ffffff|#25282d
+buttongroup/positive/primary/default/text|#ffffff|#25282d
+buttongroup/positive/primary/disabled/background|#a3cba5|#28652b
+buttongroup/positive/primary/disabled/icon|#1f4e21|#a3cba5
+buttongroup/positive/primary/disabled/text|#1f4e21|#a3cba5
+buttongroup/positive/primary/hover/background|#1f4e21|#1f4e21
+buttongroup/positive/primary/hover/icon|#ffffff|#25282d
+buttongroup/positive/primary/hover/text|#ffffff|#25282d
+buttongroup/positive/secondary/default/background|#c1dcc3|#1f4e21
+buttongroup/positive/secondary/default/border|#388e3c|#60a563
+buttongroup/positive/secondary/default/icon|#388e3c|#60a563
+buttongroup/positive/secondary/default/text|#1f4e21|#a3cba5
+buttongroup/positive/secondary/disabled/background|#fbfbfb|#1b1d21
+buttongroup/positive/secondary/disabled/border|#e9eaec|#30333a
+buttongroup/positive/secondary/disabled/icon|#6b7280|#606773
+buttongroup/positive/secondary/disabled/text|#6b7280|#606773
+buttongroup/positive/secondary/hover/background|#a3cba5|#28652b
+buttongroup/positive/secondary/hover/border|#388e3c|#60a563
+buttongroup/positive/secondary/hover/icon|#388e3c|#60a563
+buttongroup/positive/secondary/hover/text|#1f4e21|#a3cba5
+buttongroup/positive/tertiary/default/border|#388e3c|#60a563
+buttongroup/positive/tertiary/default/icon|#388e3c|#60a563
+buttongroup/positive/tertiary/default/text|#1f4e21|#a3cba5
+buttongroup/positive/tertiary/disabled/border|#e9eaec|#30333a
+buttongroup/positive/tertiary/disabled/icon|#6b7280|#606773
+buttongroup/positive/tertiary/disabled/text|#6b7280|#606773
+buttongroup/positive/tertiary/hover/background|#ebf4ec|#183c19
+buttongroup/positive/tertiary/hover/border|#388e3c|#60a563
+buttongroup/positive/tertiary/hover/icon|#388e3c|#60a563
+buttongroup/positive/tertiary/hover/text|#1f4e21|#a3cba5
+buttongroup/white/primary/default/background|#ffffff3d|#ffffff3d
+buttongroup/white/primary/default/border|#ffffff3d|#ffffff3d
+buttongroup/white/primary/default/icon|#ffffff|#25282d
+buttongroup/white/primary/default/text|#ffffff|#25282d
+buttongroup/white/primary/disabled/background|#ffffff14|#ffffff14
+buttongroup/white/primary/disabled/border|#ffffff3d|#ffffff3d
+buttongroup/white/primary/disabled/icon|#ffffff66|#ffffff66
+buttongroup/white/primary/disabled/text|#ffffff66|#ffffff66
+buttongroup/white/primary/hover/background|#ffffff3d|#ffffff3d
+buttongroup/white/primary/hover/border|#ffffff3d|#ffffff3d
+buttongroup/white/primary/hover/icon|#ffffff|#25282d
+buttongroup/white/primary/hover/text|#ffffff|#25282d
+buttongroup/white/secondary/default/background|#ffffff14|#ffffff14
+buttongroup/white/secondary/default/border|#ffffff66|#ffffff66
+buttongroup/white/secondary/default/icon|#ffffff|#25282d
+buttongroup/white/secondary/default/text|#ffffff|#25282d
+buttongroup/white/secondary/disabled/background|#ffffff0a|#ffffff0a
+buttongroup/white/secondary/disabled/border|#ffffff29|#ffffff29
+buttongroup/white/secondary/disabled/icon|#ffffff66|#ffffff66
+buttongroup/white/secondary/disabled/text|#ffffff66|#ffffff66
+buttongroup/white/secondary/hover/background|#ffffff29|#ffffff29
+buttongroup/white/secondary/hover/border|#ffffff66|#ffffff66
+buttongroup/white/secondary/hover/icon|#ffffff|#25282d
+buttongroup/white/secondary/hover/text|#ffffff|#25282d
+buttongroup/white/tertiary/default/icon|#ffffff|#25282d
+buttongroup/white/tertiary/default/text|#ffffff|#25282d
+buttongroup/white/tertiary/disabled/icon|#ffffff66|#ffffff66
+buttongroup/white/tertiary/disabled/text|#ffffff66|#ffffff66
+buttongroup/white/tertiary/hover/background|#ffffff14|#ffffff14
+buttongroup/white/tertiary/hover/icon|#ffffff|#25282d
+buttongroup/white/tertiary/hover/text|#ffffff|#25282d
+checkbox/checked/default/background|#2f7d6b|#2f7d6b
+checkbox/checked/default/border|#2f7d6b|#3d9480
+checkbox/checked/default/icon|#ffffff|#ffffff
+checkbox/checked/disabled/background|#f0f1f2|#25282d
+checkbox/checked/disabled/border|#d1d3d8|#30333a
+checkbox/checked/disabled/icon|#6b7280|#606773
+checkbox/checked/hover/background|#164f44|#164f44
+checkbox/checked/hover/border|#164f44|#8ecbba
+checkbox/checked/hover/icon|#ffffff|#ffffff
+checkbox/checked/pressed/background|#0c3830|#5aaf99
+checkbox/checked/pressed/border|#0c3830|#c4e5dc
+checkbox/checked/pressed/icon|#ffffff|#ffffff
+checkbox/intermediate/default/background|#2f7d6b|#2f7d6b
+checkbox/intermediate/default/border|#2f7d6b|#3d9480
+checkbox/intermediate/default/icon|#ffffff|#ffffff
+checkbox/intermediate/disabled/background|#f0f1f2|#25282d
+checkbox/intermediate/disabled/border|#d1d3d8|#30333a
+checkbox/intermediate/disabled/icon|#6b7280|#606773
+checkbox/intermediate/hover/background|#164f44|#164f44
+checkbox/intermediate/hover/border|#164f44|#8ecbba
+checkbox/intermediate/hover/icon|#ffffff|#ffffff
+checkbox/intermediate/pressed/background|#0c3830|#5aaf99
+checkbox/intermediate/pressed/border|#0c3830|#c4e5dc
+checkbox/intermediate/pressed/icon|#ffffff|#ffffff
+checkbox/unchecked/default/background|#ffffff|#202227
+checkbox/unchecked/default/border|#25282d|#f0f1f2
+checkbox/unchecked/default/icon|#25282d|#fbfbfb
+checkbox/unchecked/disabled/background|#f0f1f2|#25282d
+checkbox/unchecked/disabled/border|#d1d3d8|#30333a
+checkbox/unchecked/disabled/icon|#6b7280|#606773
+checkbox/unchecked/hover/background|#fafffd|#06231d
+checkbox/unchecked/hover/border|#606773|#7e8490
+checkbox/unchecked/hover/icon|#606773|#7e8490
+checkbox/unchecked/pressed/background|#eaf4f1|#0c3830
+checkbox/unchecked/pressed/border|#565b66|#d1d3d8
+checkbox/unchecked/pressed/icon|#565b66|#d1d3d8
+radio/checked/default/background|#2f7d6b|#2f7d6b
+radio/checked/default/border|#2f7d6b|#3d9480
+radio/checked/default/icon|#ffffff|#ffffff
+radio/checked/disabled/background|#f0f1f2|#25282d
+radio/checked/disabled/border|#d1d3d8|#30333a
+radio/checked/disabled/icon|#6b7280|#606773
+radio/checked/hover/background|#164f44|#164f44
+radio/checked/hover/border|#164f44|#8ecbba
+radio/checked/hover/icon|#ffffff|#ffffff
+radio/checked/pressed/background|#0c3830|#5aaf99
+radio/checked/pressed/border|#0c3830|#c4e5dc
+radio/checked/pressed/icon|#ffffff|#ffffff
+radio/unchecked/default/background|#ffffff|#202227
+radio/unchecked/default/border|#25282d|#f0f1f2
+radio/unchecked/default/icon|#25282d|#fbfbfb
+radio/unchecked/disabled/background|#f0f1f2|#25282d
+radio/unchecked/disabled/border|#d1d3d8|#30333a
+radio/unchecked/disabled/icon|#6b7280|#606773
+radio/unchecked/hover/background|#fafffd|#06231d
+radio/unchecked/hover/border|#606773|#7e8490
+radio/unchecked/hover/icon|#606773|#7e8490
+radio/unchecked/pressed/background|#eaf4f1|#0c3830
+radio/unchecked/pressed/border|#565b66|#d1d3d8
+radio/unchecked/pressed/icon|#565b66|#d1d3d8
+dropdown/astric|#2f7d6b|#3d9480
+dropdown/avatar/default/background|#ffffff|#202227
+dropdown/avatar/default/border|#7e8490|#7e8490
+dropdown/avatar/default/context text|#606773|#7e8490
+dropdown/avatar/default/leading icon|#d1d3d8|#40444d
+dropdown/avatar/default/trailing icon|#565b66|#9196a1
+dropdown/avatar/disabled/background|#f0f1f2|#25282d
+dropdown/avatar/disabled/border|#d1d3d8|#30333a
+dropdown/avatar/disabled/content text|#6b7280|#606773
+dropdown/avatar/disabled/context text|#6b7280|#606773
+dropdown/avatar/disabled/leading icon|#6b7280|#606773
+dropdown/avatar/disabled/trailing icon|#565b66|#9196a1
+dropdown/avatar/focused/background|#ffffff|#202227
+dropdown/avatar/focused/border|#2f7d6b|#3d9480
+dropdown/avatar/focused/context text|#25282d|#fbfbfb
+dropdown/avatar/focused/support text|#565b66|#a7acb4
+dropdown/avatar/focused/trailing icon|#565b66|#9196a1
+dropdown/avatar/open/background|#ffffff|#202227
+dropdown/avatar/open/border|#2f7d6b|#3d9480
+dropdown/avatar/open/context text|#25282d|#fbfbfb
+dropdown/avatar/open/menu bg|#ffffff|#202227
+dropdown/avatar/open/menu border|#d1d3d8|#40444d
+dropdown/avatar/open/menu selected bg|#f0f1f2|#25282d
+dropdown/avatar/open/selected icon|#2f7d6b|#3d9480
+dropdown/avatar/open/support text|#565b66|#a7acb4
+dropdown/avatar/open/trailing icon|#565b66|#9196a1
+dropdown/avatar/selected/background|#ffffff|#202227
+dropdown/avatar/selected/border|#7e8490|#7e8490
+dropdown/avatar/selected/context text|#25282d|#fbfbfb
+dropdown/avatar/selected/support text|#565b66|#a7acb4
+dropdown/avatar/selected/trailing icon|#565b66|#9196a1
+dropdown/grouped/default/background|#ffffff|#202227
+dropdown/grouped/default/border|#7e8490|#7e8490
+dropdown/grouped/default/context text|#606773|#7e8490
+dropdown/grouped/default/leading icon|#ffffff|#ffffff
+dropdown/grouped/default/shortcut key|#ffffff|#ffffff
+dropdown/grouped/disabled/background|#f0f1f2|#25282d
+dropdown/grouped/disabled/border|#d1d3d8|#30333a
+dropdown/grouped/disabled/content text|#6b7280|#606773
+dropdown/grouped/disabled/context text|#6b7280|#606773
+dropdown/grouped/disabled/trailing icon|#565b66|#9196a1
+dropdown/grouped/focused/background|#ffffff|#202227
+dropdown/grouped/focused/border|#2f7d6b|#3d9480
+dropdown/grouped/focused/context text|#25282d|#fbfbfb
+dropdown/grouped/focused/leading icon|#ffffff|#ffffff
+dropdown/grouped/focused/support text|#565b66|#a7acb4
+dropdown/grouped/open/background|#ffffff|#202227
+dropdown/grouped/open/border|#2f7d6b|#3d9480
+dropdown/grouped/open/context text|#25282d|#fbfbfb
+dropdown/grouped/open/leading icon|#ffffff|#ffffff
+dropdown/grouped/open/menu bg|#ffffff|#202227
+dropdown/grouped/open/menu border|#d1d3d8|#40444d
+dropdown/grouped/open/menu selected bg|#f0f1f2|#25282d
+dropdown/grouped/open/selected icon|#2f7d6b|#3d9480
+dropdown/grouped/open/shortcut key|#ffffff|#ffffff
+dropdown/grouped/open/support text|#565b66|#a7acb4
+dropdown/grouped/selected/background|#ffffff|#202227
+dropdown/grouped/selected/border|#7e8490|#7e8490
+dropdown/grouped/selected/context text|#25282d|#fbfbfb
+dropdown/grouped/selected/leading icon|#ffffff|#ffffff
+dropdown/grouped/selected/support text|#565b66|#a7acb4
+dropdown/help icon|#606773|#7e8490
+dropdown/hint text|#565b66|#a7acb4
+dropdown/icon leading/default/background|#ffffff|#202227
+dropdown/icon leading/default/border|#7e8490|#7e8490
+dropdown/icon leading/default/context text|#606773|#7e8490
+dropdown/icon leading/default/leading icon|#565b66|#9196a1
+dropdown/icon leading/default/trailing icon|#565b66|#9196a1
+dropdown/icon leading/disabled/background|#f0f1f2|#25282d
+dropdown/icon leading/disabled/border|#d1d3d8|#30333a
+dropdown/icon leading/disabled/content text|#6b7280|#606773
+dropdown/icon leading/disabled/context text|#6b7280|#606773
+dropdown/icon leading/disabled/leading icon|#6b7280|#606773
+dropdown/icon leading/disabled/trailing icon|#565b66|#9196a1
+dropdown/icon leading/focused/background|#ffffff|#202227
+dropdown/icon leading/focused/border|#2f7d6b|#3d9480
+dropdown/icon leading/focused/context text|#25282d|#fbfbfb
+dropdown/icon leading/focused/leading icon|#565b66|#9196a1
+dropdown/icon leading/focused/support text|#565b66|#a7acb4
+dropdown/icon leading/focused/trailing icon|#565b66|#9196a1
+dropdown/icon leading/open/background|#ffffff|#202227
+dropdown/icon leading/open/border|#2f7d6b|#3d9480
+dropdown/icon leading/open/context text|#25282d|#fbfbfb
+dropdown/icon leading/open/leading icon|#565b66|#9196a1
+dropdown/icon leading/open/menu bg|#ffffff|#202227
+dropdown/icon leading/open/menu border|#d1d3d8|#40444d
+dropdown/icon leading/open/menu selected bg|#f0f1f2|#25282d
+dropdown/icon leading/open/selected icon|#2f7d6b|#3d9480
+dropdown/icon leading/open/support text|#565b66|#a7acb4
+dropdown/icon leading/open/trailing icon|#565b66|#9196a1
+dropdown/icon leading/selected/background|#ffffff|#202227
+dropdown/icon leading/selected/border|#7e8490|#7e8490
+dropdown/icon leading/selected/context text|#25282d|#fbfbfb
+dropdown/icon leading/selected/leading icon|#565b66|#9196a1
+dropdown/icon leading/selected/support text|#565b66|#a7acb4
+dropdown/icon leading/selected/trailing icon|#565b66|#9196a1
+dropdown/label text|#40444d|#d1d3d8
+dropdown/multi select/default/background|#ffffff|#202227
+dropdown/multi select/default/border|#7e8490|#7e8490
+dropdown/multi select/default/context text|#606773|#7e8490
+dropdown/multi select/default/leading icon|#ffffff|#ffffff
+dropdown/multi select/default/shortcut key|#ffffff|#ffffff
+dropdown/multi select/disabled/background|#f0f1f2|#25282d
+dropdown/multi select/disabled/border|#d1d3d8|#30333a
+dropdown/multi select/disabled/content text|#6b7280|#606773
+dropdown/multi select/disabled/context text|#6b7280|#606773
+dropdown/multi select/disabled/trailing icon|#565b66|#9196a1
+dropdown/multi select/focused/background|#ffffff|#202227
+dropdown/multi select/focused/border|#2f7d6b|#3d9480
+dropdown/multi select/focused/context text|#25282d|#fbfbfb
+dropdown/multi select/focused/leading icon|#ffffff|#ffffff
+dropdown/multi select/focused/shortcut key|#ffffff|#ffffff
+dropdown/multi select/focused/support text|#565b66|#a7acb4
+dropdown/multi select/open/background|#ffffff|#202227
+dropdown/multi select/open/border|#2f7d6b|#3d9480
+dropdown/multi select/open/context text|#25282d|#fbfbfb
+dropdown/multi select/open/leading icon|#ffffff|#ffffff
+dropdown/multi select/open/menu bg|#ffffff|#202227
+dropdown/multi select/open/menu border|#d1d3d8|#40444d
+dropdown/multi select/open/menu selected bg|#f0f1f2|#25282d
+dropdown/multi select/open/selected icon|#ffffff|#ffffff
+dropdown/multi select/open/shortcut key|#ffffff|#ffffff
+dropdown/multi select/open/support text|#565b66|#a7acb4
+dropdown/multi select/selected/background|#ffffff|#202227
+dropdown/multi select/selected/border|#7e8490|#7e8490
+dropdown/multi select/selected/context text|#25282d|#fbfbfb
+dropdown/multi select/selected/leading icon|#ffffff|#ffffff
+dropdown/multi select/selected/support text|#565b66|#a7acb4
+dropdown/scroll bg|#0000003d|#ffffff3d
+dropdown/search/default/background|#ffffff|#202227
+dropdown/search/default/border|#7e8490|#7e8490
+dropdown/search/default/context text|#606773|#7e8490
+dropdown/search/default/leading icon|#565b66|#9196a1
+dropdown/search/default/shortcut key|#6b7280|#7e8490
+dropdown/search/disabled/background|#f0f1f2|#25282d
+dropdown/search/disabled/border|#d1d3d8|#30333a
+dropdown/search/disabled/content text|#6b7280|#606773
+dropdown/search/disabled/context text|#6b7280|#606773
+dropdown/search/disabled/leading icon|#6b7280|#606773
+dropdown/search/disabled/shortcut key|#6b7280|#606773
+dropdown/search/focused/background|#ffffff|#202227
+dropdown/search/focused/border|#2f7d6b|#3d9480
+dropdown/search/focused/context text|#25282d|#fbfbfb
+dropdown/search/focused/leading icon|#565b66|#9196a1
+dropdown/search/focused/shortcut key|#6b7280|#7e8490
+dropdown/search/focused/support text|#565b66|#a7acb4
+dropdown/search/open/background|#ffffff|#202227
+dropdown/search/open/border|#2f7d6b|#3d9480
+dropdown/search/open/context text|#25282d|#fbfbfb
+dropdown/search/open/leading icon|#565b66|#9196a1
+dropdown/search/open/menu bg|#ffffff|#202227
+dropdown/search/open/menu border|#d1d3d8|#40444d
+dropdown/search/open/menu selected bg|#f0f1f2|#25282d
+dropdown/search/open/selected icon|#2f7d6b|#3d9480
+dropdown/search/open/shortcut key|#6b7280|#7e8490
+dropdown/search/open/support text|#565b66|#a7acb4
+dropdown/search/selected/background|#ffffff|#202227
+dropdown/search/selected/border|#7e8490|#7e8490
+dropdown/search/selected/context text|#25282d|#fbfbfb
+dropdown/search/selected/leading icon|#565b66|#9196a1
+dropdown/search/selected/shortcut key|#6b7280|#7e8490
+dropdown/search/selected/support text|#565b66|#a7acb4
+dropdown/single select/default/background|#ffffff|#202227
+dropdown/single select/default/border|#7e8490|#7e8490
+dropdown/single select/default/context text|#606773|#7e8490
+dropdown/single select/default/trailing icon|#565b66|#9196a1
+dropdown/single select/disabled/background|#f0f1f2|#25282d
+dropdown/single select/disabled/border|#d1d3d8|#30333a
+dropdown/single select/disabled/content text|#6b7280|#606773
+dropdown/single select/disabled/context text|#6b7280|#606773
+dropdown/single select/disabled/trailing icon|#565b66|#9196a1
+dropdown/single select/focused/background|#ffffff|#202227
+dropdown/single select/focused/border|#2f7d6b|#3d9480
+dropdown/single select/focused/context text|#25282d|#fbfbfb
+dropdown/single select/focused/support text|#565b66|#a7acb4
+dropdown/single select/open/background|#ffffff|#202227
+dropdown/single select/open/border|#2f7d6b|#3d9480
+dropdown/single select/open/context text|#25282d|#fbfbfb
+dropdown/single select/open/menu bg|#ffffff|#202227
+dropdown/single select/open/menu border|#d1d3d8|#40444d
+dropdown/single select/open/menu selected bg|#f0f1f2|#25282d
+dropdown/single select/open/selected icon|#2f7d6b|#3d9480
+dropdown/single select/open/support text|#565b66|#a7acb4
+dropdown/single select/open/trailing icon|#565b66|#9196a1
+dropdown/single select/selected/background|#ffffff|#202227
+dropdown/single select/selected/border|#7e8490|#7e8490
+dropdown/single select/selected/context text|#25282d|#fbfbfb
+dropdown/single select/selected/support text|#565b66|#a7acb4
+dropdown/single select/selected/trailing icon|#565b66|#9196a1
+dropdown/tags/default/background|#ffffff|#202227
+dropdown/tags/default/border|#7e8490|#7e8490
+dropdown/tags/default/context text|#606773|#7e8490
+dropdown/tags/default/leading icon|#565b66|#9196a1
+dropdown/tags/default/shortcut key|#6b7280|#7e8490
+dropdown/tags/disabled/background|#f0f1f2|#25282d
+dropdown/tags/disabled/border|#d1d3d8|#30333a
+dropdown/tags/disabled/content text|#6b7280|#606773
+dropdown/tags/disabled/context text|#6b7280|#606773
+dropdown/tags/disabled/leading icon|#6b7280|#606773
+dropdown/tags/disabled/shortcut key|#6b7280|#606773
+dropdown/tags/focused/background|#ffffff|#202227
+dropdown/tags/focused/border|#2f7d6b|#3d9480
+dropdown/tags/focused/context text|#25282d|#fbfbfb
+dropdown/tags/focused/leading icon|#565b66|#9196a1
+dropdown/tags/focused/shortcut key|#6b7280|#7e8490
+dropdown/tags/focused/support text|#565b66|#a7acb4
+dropdown/tags/focused/tag bg|#ffffff|#202227
+dropdown/tags/focused/tag icon|#565b66|#9196a1
+dropdown/tags/focused/tag text|#40444d|#d1d3d8
+dropdown/tags/open/background|#ffffff|#202227
+dropdown/tags/open/border|#2f7d6b|#3d9480
+dropdown/tags/open/context text|#25282d|#fbfbfb
+dropdown/tags/open/leading icon|#565b66|#9196a1
+dropdown/tags/open/menu bg|#ffffff|#202227
+dropdown/tags/open/menu border|#d1d3d8|#40444d
+dropdown/tags/open/menu selected bg|#f0f1f2|#25282d
+dropdown/tags/open/selected icon|#2f7d6b|#3d9480
+dropdown/tags/open/shortcut key|#6b7280|#7e8490
+dropdown/tags/open/support text|#565b66|#a7acb4
+dropdown/tags/open/tag bg|#ffffff|#202227
+dropdown/tags/open/tag icon|#565b66|#9196a1
+dropdown/tags/open/tag text|#40444d|#d1d3d8
+dropdown/tags/selected/background|#ffffff|#202227
+dropdown/tags/selected/border|#7e8490|#7e8490
+dropdown/tags/selected/context text|#25282d|#fbfbfb
+dropdown/tags/selected/leading icon|#565b66|#9196a1
+dropdown/tags/selected/shortcut key|#6b7280|#7e8490
+dropdown/tags/selected/support text|#565b66|#a7acb4
+dropdown/tags/selected/tag bg|#ffffff|#202227
+dropdown/tags/selected/tag border|#25282d|#f0f1f2
+dropdown/tags/selected/tag icon|#565b66|#9196a1
+dropdown/tags/selected/tag text|#40444d|#d1d3d8
+tag/brand/avatar/background|#eaf4f1|#06231d
+tag/brand/avatar/border|#8ecbba|#164f44
+tag/brand/avatar/label|#226657|#5aaf99
+tag/brand/basic/background|#eaf4f1|#06231d
+tag/brand/basic/border|#8ecbba|#164f44
+tag/brand/basic/label|#226657|#5aaf99
+tag/brand/closeable/background|#eaf4f1|#06231d
+tag/brand/closeable/border|#8ecbba|#164f44
+tag/brand/closeable/icon|#2f7d6b|#3d9480
+tag/brand/closeable/label|#226657|#5aaf99
+tag/brand/count/background|#eaf4f1|#06231d
+tag/brand/count/border|#8ecbba|#164f44
+tag/brand/count/label|#226657|#5aaf99
+tag/brand/count/number bg|#ffffff|#202227
+tag/brand/count/number|#226657|#5aaf99
+tag/brand/default/background|#eaf4f1|#06231d
+tag/brand/default/border|#8ecbba|#164f44
+tag/brand/default/label|#226657|#5aaf99
+tag/brand/disabled/background|#f0f1f2|#25282d
+tag/brand/disabled/border|#d1d3d8|#30333a
+tag/brand/disabled/label|#6b7280|#606773
+tag/brand/dot/background|#eaf4f1|#06231d
+tag/brand/dot/border|#8ecbba|#164f44
+tag/brand/dot/dot|#2f7d6b|#3d9480
+tag/brand/dot/label|#226657|#5aaf99
+tag/brand/hover/background|#c4e5dc|#0c3830
+tag/brand/hover/border|#8ecbba|#164f44
+tag/brand/hover/label|#226657|#5aaf99
+tag/brand/icon close/background|#eaf4f1|#06231d
+tag/brand/icon close/border|#8ecbba|#164f44
+tag/brand/icon close/label|#226657|#5aaf99
+tag/brand/icon close/leading icon|#2f7d6b|#3d9480
+tag/brand/icon close/trailing icon|#2f7d6b|#3d9480
+tag/brand/icon/background|#eaf4f1|#06231d
+tag/brand/icon/border|#8ecbba|#164f44
+tag/brand/icon/icon|#2f7d6b|#3d9480
+tag/brand/icon/label|#226657|#5aaf99
+tag/brand/selected/background|#2f7d6b|#2f7d6b
+tag/brand/selected/border|#8ecbba|#164f44
+tag/brand/selected/label|#ffffff|#ffffff
+tag/danger/avatar/background|#fef3f2|#5c1010
+tag/danger/avatar/border|#dc2626|#e35151
+tag/danger/avatar/label|#c82323|#e86e6e
+tag/danger/basic/background|#fef3f2|#5c1010
+tag/danger/basic/border|#dc2626|#e35151
+tag/danger/basic/label|#c82323|#e86e6e
+tag/danger/closeable/background|#fef3f2|#5c1010
+tag/danger/closeable/border|#dc2626|#e35151
+tag/danger/closeable/icon|#dc2626|#e35151
+tag/danger/closeable/label|#c82323|#e86e6e
+tag/danger/count/background|#fef3f2|#5c1010
+tag/danger/count/border|#dc2626|#e35151
+tag/danger/count/label|#c82323|#e86e6e
+tag/danger/count/number bg|#ffffff|#202227
+tag/danger/count/number|#c82323|#e86e6e
+tag/danger/default/background|#fef3f2|#5c1010
+tag/danger/default/border|#dc2626|#e35151
+tag/danger/default/label|#c82323|#e86e6e
+tag/danger/disabled/background|#f0f1f2|#25282d
+tag/danger/disabled/border|#d1d3d8|#30333a
+tag/danger/disabled/label|#6b7280|#606773
+tag/danger/dot/background|#fef3f2|#5c1010
+tag/danger/dot/border|#dc2626|#e35151
+tag/danger/dot/dot|#dc2626|#e35151
+tag/danger/dot/label|#c82323|#e86e6e
+tag/danger/hover/background|#f4bcbc|#791515
+tag/danger/hover/border|#c82323|#e86e6e
+tag/danger/hover/label|#c82323|#e86e6e
+tag/danger/icon close/background|#fef3f2|#5c1010
+tag/danger/icon close/border|#dc2626|#e35151
+tag/danger/icon close/label|#c82323|#e86e6e
+tag/danger/icon close/leading icon|#dc2626|#e35151
+tag/danger/icon close/trailing icon|#dc2626|#e35151
+tag/danger/icon/background|#fef3f2|#5c1010
+tag/danger/icon/border|#dc2626|#e35151
+tag/danger/icon/icon|#dc2626|#e35151
+tag/danger/icon/label|#c82323|#e86e6e
+tag/danger/selected/background|#c82323|#c82323
+tag/danger/selected/border|#dc2626|#e35151
+tag/danger/selected/label|#ffffff|#ffffff
+tag/info/avatar/background|#eff4ff|#002266
+tag/info/avatar/border|#d1e0ff|#00359e
+tag/info/avatar/label|#155eef|#84adff
+tag/info/basic/background|#eff4ff|#002266
+tag/info/basic/border|#d1e0ff|#00359e
+tag/info/basic/label|#155eef|#84adff
+tag/info/closeable/background|#eff4ff|#002266
+tag/info/closeable/border|#d1e0ff|#00359e
+tag/info/closeable/icon|#2970ff|#528bff
+tag/info/closeable/label|#155eef|#84adff
+tag/info/count/background|#eff4ff|#002266
+tag/info/count/border|#d1e0ff|#00359e
+tag/info/count/label|#155eef|#84adff
+tag/info/count/number bg|#ffffff|#202227
+tag/info/count/number|#155eef|#84adff
+tag/info/default/background|#eff4ff|#002266
+tag/info/default/border|#d1e0ff|#00359e
+tag/info/default/label|#155eef|#84adff
+tag/info/disabled/background|#f0f1f2|#25282d
+tag/info/disabled/border|#d1d3d8|#30333a
+tag/info/disabled/label|#6b7280|#606773
+tag/info/dot/background|#eff4ff|#002266
+tag/info/dot/border|#d1e0ff|#00359e
+tag/info/dot/dot|#2970ff|#528bff
+tag/info/dot/label|#155eef|#84adff
+tag/info/hover/background|#d1e0ff|#00359e
+tag/info/hover/border|#d1e0ff|#00359e
+tag/info/hover/label|#155eef|#84adff
+tag/info/icon close/background|#eff4ff|#002266
+tag/info/icon close/border|#d1e0ff|#00359e
+tag/info/icon close/label|#155eef|#84adff
+tag/info/icon close/leading icon|#2970ff|#528bff
+tag/info/icon close/trailing icon|#2970ff|#528bff
+tag/info/icon/background|#eff4ff|#002266
+tag/info/icon/border|#d1e0ff|#00359e
+tag/info/icon/icon|#2970ff|#528bff
+tag/info/icon/label|#155eef|#84adff
+tag/info/selected/background|#0040c1|#0040c1
+tag/info/selected/border|#d1e0ff|#00359e
+tag/info/selected/label|#ffffff|#ffffff
+tag/neutral/avatar/background|#f0f1f2|#25282d
+tag/neutral/avatar/border|#d1d3d8|#40444d
+tag/neutral/avatar/label|#40444d|#d1d3d8
+tag/neutral/basic/background|#f0f1f2|#25282d
+tag/neutral/basic/border|#d1d3d8|#40444d
+tag/neutral/basic/label|#40444d|#d1d3d8
+tag/neutral/closeable/background|#f0f1f2|#25282d
+tag/neutral/closeable/border|#d1d3d8|#40444d
+tag/neutral/closeable/icon|#40444d|#d1d3d8
+tag/neutral/closeable/label|#40444d|#d1d3d8
+tag/neutral/count/background|#f0f1f2|#25282d
+tag/neutral/count/border|#d1d3d8|#40444d
+tag/neutral/count/label|#40444d|#d1d3d8
+tag/neutral/count/number bg|#ffffff|#202227
+tag/neutral/count/number|#40444d|#d1d3d8
+tag/neutral/default/background|#f0f1f2|#25282d
+tag/neutral/default/border|#d1d3d8|#40444d
+tag/neutral/default/label|#40444d|#d1d3d8
+tag/neutral/disabled/background|#f0f1f2|#25282d
+tag/neutral/disabled/border|#d1d3d8|#30333a
+tag/neutral/disabled/label|#6b7280|#606773
+tag/neutral/dot/background|#f0f1f2|#25282d
+tag/neutral/dot/border|#d1d3d8|#40444d
+tag/neutral/dot/dot|#40444d|#d1d3d8
+tag/neutral/dot/label|#40444d|#d1d3d8
+tag/neutral/hover/background|#e9eaec|#30333a
+tag/neutral/hover/border|#d1d3d8|#40444d
+tag/neutral/hover/label|#40444d|#d1d3d8
+tag/neutral/icon close/background|#f0f1f2|#25282d
+tag/neutral/icon close/border|#d1d3d8|#40444d
+tag/neutral/icon close/label|#40444d|#d1d3d8
+tag/neutral/icon close/leading icon|#40444d|#d1d3d8
+tag/neutral/icon close/trailing icon|#40444d|#d1d3d8
+tag/neutral/icon/background|#f0f1f2|#25282d
+tag/neutral/icon/border|#d1d3d8|#40444d
+tag/neutral/icon/icon|#40444d|#d1d3d8
+tag/neutral/icon/label|#40444d|#d1d3d8
+tag/neutral/selected/background|#2f7d6b|#2f7d6b
+tag/neutral/selected/border|#d1d3d8|#40444d
+tag/neutral/selected/label|#ffffff|#ffffff
+tag/success/avatar/background|#ebf4ec|#183c19
+tag/success/avatar/border|#388e3c|#60a563
+tag/success/avatar/label|#28652b|#7ab37c
+tag/success/basic/background|#ebf4ec|#183c19
+tag/success/basic/border|#388e3c|#60a563
+tag/success/basic/label|#28652b|#7ab37c
+tag/success/closeable/background|#ebf4ec|#183c19
+tag/success/closeable/border|#388e3c|#60a563
+tag/success/closeable/icon|#388e3c|#60a563
+tag/success/closeable/label|#28652b|#7ab37c
+tag/success/count/background|#ebf4ec|#183c19
+tag/success/count/border|#388e3c|#60a563
+tag/success/count/label|#28652b|#7ab37c
+tag/success/count/number bg|#ffffff|#202227
+tag/success/count/number|#28652b|#7ab37c
+tag/success/default/background|#ebf4ec|#183c19
+tag/success/default/border|#388e3c|#60a563
+tag/success/default/label|#28652b|#7ab37c
+tag/success/disabled/background|#f0f1f2|#25282d
+tag/success/disabled/border|#d1d3d8|#30333a
+tag/success/disabled/label|#6b7280|#606773
+tag/success/dot/background|#ebf4ec|#183c19
+tag/success/dot/border|#388e3c|#60a563
+tag/success/dot/dot|#388e3c|#60a563
+tag/success/dot/label|#28652b|#7ab37c
+tag/success/hover/background|#c1dcc3|#1f4e21
+tag/success/hover/border|#388e3c|#60a563
+tag/success/hover/label|#28652b|#7ab37c
+tag/success/icon close/background|#ebf4ec|#183c19
+tag/success/icon close/border|#388e3c|#60a563
+tag/success/icon close/label|#28652b|#7ab37c
+tag/success/icon close/leading icon|#388e3c|#60a563
+tag/success/icon close/trailing icon|#388e3c|#60a563
+tag/success/icon/background|#ebf4ec|#183c19
+tag/success/icon/border|#388e3c|#60a563
+tag/success/icon/icon|#388e3c|#60a563
+tag/success/icon/label|#28652b|#7ab37c
+tag/success/selected/background|#28652b|#28652b
+tag/success/selected/border|#388e3c|#60a563
+tag/success/selected/label|#ffffff|#ffffff
+tag/warning/avatar/background|#fbf1e6|#5b3203
+tag/warning/avatar/border|#d97706|#e19238
+tag/warning/avatar/label|#9a5404|#e6a458
+tag/warning/basic/background|#fbf1e6|#5b3203
+tag/warning/basic/border|#d97706|#e19238
+tag/warning/basic/label|#9a5404|#e6a458
+tag/warning/closeable/background|#fbf1e6|#5b3203
+tag/warning/closeable/border|#d97706|#e19238
+tag/warning/closeable/icon|#c56c05|#e6a458
+tag/warning/closeable/label|#9a5404|#e6a458
+tag/warning/count/background|#fbf1e6|#5b3203
+tag/warning/count/border|#d97706|#e19238
+tag/warning/count/label|#9a5404|#e6a458
+tag/warning/count/number bg|#ffffff|#202227
+tag/warning/count/number|#9a5404|#e6a458
+tag/warning/default/background|#fbf1e6|#5b3203
+tag/warning/default/border|#d97706|#e19238
+tag/warning/default/label|#9a5404|#e6a458
+tag/warning/disabled/background|#f0f1f2|#25282d
+tag/warning/disabled/border|#d1d3d8|#30333a
+tag/warning/disabled/label|#6b7280|#606773
+tag/warning/dot/background|#fbf1e6|#5b3203
+tag/warning/dot/border|#d97706|#e19238
+tag/warning/dot/dot|#c56c05|#e6a458
+tag/warning/dot/label|#9a5404|#e6a458
+tag/warning/hover/background|#f3d5b2|#774103
+tag/warning/hover/border|#d97706|#e19238
+tag/warning/hover/label|#9a5404|#e6a458
+tag/warning/icon close/background|#fbf1e6|#5b3203
+tag/warning/icon close/border|#d97706|#e19238
+tag/warning/icon close/label|#9a5404|#e6a458
+tag/warning/icon close/leading icon|#c56c05|#e6a458
+tag/warning/icon close/trailing icon|#c56c05|#e6a458
+tag/warning/icon/background|#fbf1e6|#5b3203
+tag/warning/icon/border|#d97706|#e19238
+tag/warning/icon/icon|#c56c05|#e6a458
+tag/warning/icon/label|#9a5404|#e6a458
+tag/warning/selected/background|#e19238|#e19238
+tag/warning/selected/border|#d97706|#e19238
+tag/warning/selected/label|#25282d|#25282d
+avatar/addbutton/background/default|#ffffff|#202227
+avatar/addbutton/background/disabled|#f0f1f2|#25282d
+avatar/addbutton/background/hover|#f0f1f2|#25282d
+avatar/addbutton/border/default|#d1d3d8|#40444d
+avatar/addbutton/border/disabled|#d1d3d8|#30333a
+avatar/addbutton/cursor/fill|#ffffff|#202227
+avatar/addbutton/cursor/outline|#25282d|#fbfbfb
+avatar/addbutton/cursor/shadow|#0000004d|#00000099
+avatar/addbutton/focus/background|#ffffff|#202227
+avatar/addbutton/focus/ring|#2f7d6b|#3d9480
+avatar/addbutton/icon/disabled|#6b7280|#606773
+avatar/addbutton/icon/hover|#40444d|#d1d3d8
+avatar/addbutton/tooltip/background|#25282d|#f0f1f2
+avatar/addbutton/tooltip/shadow/1|#0000001f|#00000066
+avatar/addbutton/tooltip/shadow/2|#00000014|#0000004d
+avatar/addbutton/tooltip/shadow/3|#0000000a|#00000033
+avatar/addbutton/tooltip/text|#ffffff|#25282d
+avatar/background/default|#e9eaec|#30333a
+avatar/badge/background|#ffffff|#202227
+avatar/border/default|#d1d3d8|#40444d
+avatar/icon/size/md|20|20
+avatar/icon/size/sm|16|16
+avatar/icon/size/xs|16|16
+avatar/image/border|#0000000a|#ffffff0a
+avatar/info/initials/background|#eff4ff|#002266
+avatar/info/initials/border|#e9eaec|#30333a
+avatar/info/initials/text|#0040c1|#b2ccff
+avatar/interactive/background|#e9eaec|#30333a
+avatar/interactive/border|#d1d3d8|#40444d
+avatar/interactive/focus/ring|#2f7d6b|#3d9480
+avatar/interactive/overlay/active|#0000003d|#ffffff3d
+avatar/interactive/overlay/hover|#0000001f|#ffffff1f
+avatar/interactive/silhouette|#606773|#7e8490
+avatar/negative/initials/background|#fef3f2|#5c1010
+avatar/negative/initials/border|#e9eaec|#30333a
+avatar/negative/initials/text|#9c1b1b|#ef9b9b
+avatar/neutral/dot/background|#e9eaec|#30333a
+avatar/neutral/dot/border|#e9eaec|#30333a
+avatar/neutral/dot/text|#6b7280|#7e8490
+avatar/neutral/icon/background|#e9eaec|#30333a
+avatar/neutral/image-dot/border|#0000000a|#ffffff0a
+avatar/neutral/image-tick/border|#0000000a|#ffffff0a
+avatar/neutral/image/border|#0000000a|#ffffff0a
+avatar/neutral/initials/background|#f0f1f2|#25282d
+avatar/neutral/initials/border|#e9eaec|#30333a
+avatar/neutral/initials/text|#40444d|#d1d3d8
+avatar/notice/initials/background|#fbf1e6|#5b3203
+avatar/notice/initials/border|#e9eaec|#30333a
+avatar/notice/initials/text|#9a5404|#e6a458
+avatar/positive/initials/background|#ebf4ec|#183c19
+avatar/positive/initials/border|#e9eaec|#30333a
+avatar/positive/initials/text|#28652b|#7ab37c
+avatar/primary/initials/background|#eaf4f1|#06231d
+avatar/primary/initials/border|#e9eaec|#30333a
+avatar/primary/initials/text|#226657|#5aaf99
+avatar/text/initials|#565b66|#a7acb4
+input/default/affix text|#565b66|#a7acb4
+input/default/context text|#606773|#7e8490
+input/default/help text|#40444d|#d1d3d8
+input/default/label text|#25282d|#fbfbfb
+input/default/leading icon|#565b66|#a7acb4
+input/default/placeholder bg|#ffffff|#202227
+input/default/placeholder border|#7e8490|#7e8490
+input/default/tag text|#40444d|#d1d3d8
+input/default/trailing icon|#565b66|#a7acb4
+input/disabled/affix text|#565b66|#a7acb4
+input/disabled/context text|#6b7280|#606773
+input/disabled/help text|#6b7280|#606773
+input/disabled/label text|#6b7280|#606773
+input/disabled/leading icon|#606773|#7e8490
+input/disabled/placeholder bg|#f0f1f2|#25282d
+input/disabled/placeholder border|#d1d3d8|#30333a
+input/disabled/tag text|#40444d|#d1d3d8
+input/disabled/trailing icon|#606773|#7e8490
+input/error/affix text|#565b66|#a7acb4
+input/error/context text|#25282d|#fbfbfb
+input/error/help text|#c82323|#e86e6e
+input/error/label text|#c82323|#e86e6e
+input/error/leading icon|#dc2626|#e35151
+input/error/placeholder bg|#ffffff|#202227
+input/error/placeholder border|#dc2626|#e35151
+input/error/tag text|#40444d|#d1d3d8
+input/error/trailing icon|#dc2626|#e35151
+input/filled focused/affix text|#565b66|#a7acb4
+input/filled focused/context text|#25282d|#fbfbfb
+input/filled focused/help text|#40444d|#d1d3d8
+input/filled focused/label text|#25282d|#fbfbfb
+input/filled focused/leading icon|#40444d|#d1d3d8
+input/filled focused/placeholder bg|#ffffff|#202227
+input/filled focused/placeholder border|#2f7d6b|#3d9480
+input/filled focused/tag text|#164f44|#8ecbba
+input/filled focused/trailing icon|#40444d|#d1d3d8
+input/filled/affix text|#565b66|#a7acb4
+input/filled/context text|#25282d|#fbfbfb
+input/filled/help text|#40444d|#d1d3d8
+input/filled/label text|#25282d|#fbfbfb
+input/filled/leading icon|#565b66|#a7acb4
+input/filled/placeholder bg|#ffffff|#202227
+input/filled/placeholder border|#7e8490|#7e8490
+input/filled/tag text|#164f44|#8ecbba
+input/filled/trailing icon|#565b66|#a7acb4
+input/focus/affix text|#565b66|#a7acb4
+input/focus/context text|#606773|#7e8490
+input/focus/help text|#40444d|#d1d3d8
+input/focus/label text|#25282d|#fbfbfb
+input/focus/leading icon|#40444d|#d1d3d8
+input/focus/placeholder bg|#ffffff|#202227
+input/focus/placeholder border|#2f7d6b|#3d9480
+input/focus/tag text|#40444d|#d1d3d8
+input/focus/trailing icon|#40444d|#d1d3d8
+input/read only/affix text|#565b66|#a7acb4
+input/read only/context text|#40444d|#d1d3d8
+input/read only/help text|#40444d|#d1d3d8
+input/read only/label text|#25282d|#fbfbfb
+input/read only/leading icon|#565b66|#a7acb4
+input/read only/placeholder bg|#f0f1f2|#25282d
+input/read only/placeholder border|#d1d3d8|#30333a
+input/read only/tag text|#40444d|#d1d3d8
+input/read only/trailing icon|#565b66|#a7acb4
+tabs/focus/ring|#2f7d6b|#3d9480
+tabs/line/indicator/active|#2f7d6b|#3d9480
+tabs/line/indicator/default|#25282d|#f0f1f2
+tabs/line/indicator/hover|#d1d3d8|#7e8490
+tabs/list/background|#f0f1f2|#25282d
+tabs/list/border/default|#25282d|#f0f1f2
+tabs/trigger/background/active|#ffffff|#202227
+tabs/trigger/background/default|#e9eaec|#30333a
+tabs/trigger/background/hover|#fafffd|#06231d
+tabs/trigger/background/pressed|#c4e5dc|#0c3830
+tabs/trigger/border/active|#2f7d6b|#3d9480
+tabs/trigger/border/hover|#d1d3d8|#7e8490
+tabs/trigger/count/background active|#ffffff|#202227
+tabs/trigger/count/background inactive|#f0f1f2|#25282d
+tabs/trigger/count/text|#25282d|#fbfbfb
+tabs/trigger/icon/active|#2f7d6b|#3d9480
+tabs/trigger/icon/default|#40444d|#d1d3d8
+tabs/trigger/icon/disabled|#6b7280|#606773
+tabs/trigger/text/active|#25282d|#fbfbfb
+tabs/trigger/text/default|#6b7280|#7e8490
+tabs/trigger/text/disabled|#6b7280|#606773
+tabs/trigger/text/hover|#25282d|#fbfbfb

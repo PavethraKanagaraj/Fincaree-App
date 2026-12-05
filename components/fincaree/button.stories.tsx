@@ -22,7 +22,7 @@ const iconControl = {
 };
 
 const meta = {
-  title: "Fincaree/Button",
+  title: "Components/Button",
   component: Button,
   parameters: {
     docs: {

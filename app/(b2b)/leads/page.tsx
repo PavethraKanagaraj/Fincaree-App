@@ -19,8 +19,14 @@ import { ScheduleLoopDialog } from "@/components/client-suggestions/ScheduleLoop
 import { MARKETING_CONTENT, marketing, useMarketing } from "@/components/client-suggestions/marketing-store";
 import { isMarketable, loopAudiences, type LoopAudience } from "@/components/client-suggestions/marketing-intelligence";
 import type { NurtureSequence } from "@/components/client-suggestions/delivery-data";
-import { StageOverviewStrip } from "@/components/leads/StageOverviewStrip";
-import { PIPELINE_LEADS, PipelineLead, LeadSource, LEAD_SOURCE_LABEL, leadGoals } from "@/components/leads/pipeline-data";
+import { LeadFunnelCard } from "@/components/leads/LeadFunnelCard";
+import { AttendMeetingDialog } from "@/components/leads/AttendMeetingDialog";
+import type { LeadContent } from "@/components/leads/lead-content";
+import { ContactDialog, formatReminder, type ContactChannel, type ContactResult } from "@/components/leads/ContactDialog";
+import { Tabs, TabsIndicator, TabsList, TabsPanel, TabsTrigger } from "@/components/fincaree/tabs";
+import { PIPELINE_TODAY, meetingsOn } from "@/components/leads/meeting-calendar";
+import { FOCUS_TASKS } from "@/components/leads/todays-focus-data";
+import { PIPELINE_LEADS, PipelineLead, PipelineStageId, LeadSource, LEAD_SOURCE_LABEL, leadGoals } from "@/components/leads/pipeline-data";
 
 /* ============================================================
    Lead Pipeline — /leads
@@ -32,7 +38,7 @@ import { PIPELINE_LEADS, PipelineLead, LeadSource, LEAD_SOURCE_LABEL, leadGoals 
    Leads arrive from the Fincaree platform — suggested matches wait
    in the first column until the advisor accepts — so there is no
    manual "Add Lead". The advisor's own network comes in as an
-   invite (Invite contact), and waits in Invited until the
+   invite (Invite Lead), and waits in Invited until the
    contact joins.
    ============================================================ */
 
@@ -61,10 +67,12 @@ const FILTER_LABEL: Record<FilterOption, string> = {
   "high-intent":     "High Intent",
   "ready-to-plan":   "Ready to Plan",
   "needs-followup":  "Needs Follow-up",
-  "awaiting-client": "Awaiting Client",
+  "awaiting-client": "Awaiting Reply",
   "decision-pending":"Decision Pending",
   stale:             "Stale · 5+ days",
 };
+
+const PAYMENT_STAGES: PipelineStageId[] = ["ready-for-advice", "plan-discussion", "decision-pending"];
 
 export default function LeadPipelinePage() {
   const [search, setSearch] = useState("");
@@ -81,6 +89,8 @@ export default function LeadPipelinePage() {
   const [allLeads, setAllLeads] = useState<PipelineLead[]>(PIPELINE_LEADS);
   const [selectedLead, setSelectedLead] = useState<PipelineLead | null>(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [attendTarget, setAttendTarget] = useState<PipelineLead | null>(null);
+  const [contactTarget, setContactTarget] = useState<{ lead: PipelineLead; channel: ContactChannel; content?: LeadContent } | null>(null);
 
   const leads = useMemo(() => {
     return allLeads.filter((lead) => {
@@ -113,6 +123,62 @@ export default function LeadPipelinePage() {
     setAllLeads((prev) => prev.filter((l) => l.id !== lead.id));
   }
 
+  /* Attending the discovery call ends that stage: the lead now waits on the advisor's first follow-up. */
+  function meetingAttended(lead: PipelineLead) {
+    setAttendTarget(null);
+    setAllLeads((prev) =>
+      prev.map((l) =>
+        l.id === lead.id
+          ? { ...l, stage: "awaiting-details", meetingLabel: undefined, meetingFacts: undefined, completedNote: "Discovery completed · just now", statusTag: "Discovery completed", ctaLabel: "View details →", lastActivitySort: 0, remindersSent: 0 }
+          : l
+      )
+    );
+    setInviteNotice(`Meeting with ${lead.name} marked attended. They're now in Follow-up Required › Contact, ready for your first follow-up.`);
+    window.setTimeout(() => setInviteNotice(null), 8000);
+  }
+
+  /* Sharing content is not a follow-up: the lead keeps its stage, status and counts. */
+  function recordShared(lead: PipelineLead, shared: LeadContent, via: "WhatsApp" | "email") {
+    setAllLeads((prev) =>
+      prev.map((l) => (l.id === lead.id ? { ...l, sharedContent: [...(l.sharedContent ?? []), shared.id], lastActivityNote: `Shared “${shared.title}” by ${via}` } : l))
+    );
+    setInviteNotice(`“${shared.title}” shared with ${lead.name} by ${via}. Nothing was actually sent in this prototype.`);
+    window.setTimeout(() => setInviteNotice(null), 8000);
+  }
+
+  /* A message or email counts as a follow-up, so the lead moves to Contacted and
+     stops looking stale. A call reminder only sets a reminder: no contact has happened. */
+  function contactLead(lead: PipelineLead, result: ContactResult) {
+    setContactTarget(null);
+    if (result.channel === "call") {
+      setAllLeads((prev) => prev.map((l) => (l.id === lead.id ? { ...l, callReminder: result.reminder } : l)));
+      setInviteNotice(`Call reminder set for ${lead.name}, ${formatReminder(result.reminder)}. Nothing alerts you in this prototype.`);
+    } else if (result.shared) {
+      recordShared(lead, result.shared, result.channel === "whatsapp" ? "WhatsApp" : "email");
+    } else {
+      const via = result.channel === "whatsapp" ? "WhatsApp message" : "email";
+      setAllLeads((prev) =>
+        prev.map((l) => {
+          if (l.id !== lead.id) return l;
+          // A lead already past discovery keeps its stage and status: only the activity note changes.
+          if (PAYMENT_STAGES.includes(l.stage)) return { ...l, lastActivitySort: 0, lastActivityNote: `Last activity: today · ${via}` };
+          const awaiting = l.stage === "awaiting-details";
+          const sent = (awaiting ? (l.remindersSent ?? 0) : (l.followUpAttempts ?? 0)) + 1;
+          return {
+            ...l,
+            ...(awaiting ? { remindersSent: sent } : { followUpAttempts: sent }),
+            lastActivitySort: 0,
+            lastActivityNote: `Last activity: today · ${via}`,
+            statusTag: awaiting ? `${sent} reminder${sent === 1 ? "" : "s"} sent` : "Follow-up sent",
+          };
+        })
+      );
+      const where = PAYMENT_STAGES.includes(lead.stage) ? "" : " They're now in Follow-up Required › Contacted.";
+      setInviteNotice(`${via[0].toUpperCase()}${via.slice(1)} to ${lead.name} recorded.${where} Nothing was actually sent in this prototype.`);
+    }
+    window.setTimeout(() => setInviteNotice(null), 8000);
+  }
+
   function inviteContact(invite: ContactInvite) {
     const initials = invite.name.split(/\s+/).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
     const lead: PipelineLead = {
@@ -125,7 +191,6 @@ export default function LeadPipelinePage() {
       stage: "invited",
       source: "own-contact",
       completedNote: "Invite sent · just now",
-      checklist: ["Join Fincaree", "Complete profile", "Share consent"],
       remindersSent: 0,
       statusTag: "Invite sent",
       ctaLabel: "Resend invite →",
@@ -181,24 +246,37 @@ export default function LeadPipelinePage() {
     <AppShell>
       <PageFrame width="full" title="Lead Pipeline" description="Turn conversations into long-term client relationships" actions={
         <Button variant="primary" size="sm" leadingIcon={<UserPlus size={14} strokeWidth={2} />} onClick={() => setInviteOpen(true)}>
-          Invite contact
+          Invite Lead
         </Button>
       }>
-        {/* Upcoming Meetings | Today's Focus | AI Conversion Brief */}
+        {/* Today (meetings and focus, one card) | Lead funnel | AI Conversion Brief */}
         <PageGrid>
-          <div className="col-span-12 lg:col-span-4 *:h-full"><UpcomingMeetingsCard onOpenLead={openLead} /></div>
-          <div className="col-span-12 lg:col-span-4 *:h-full">
-          <TodaysFocus
-            onSelect={(f) => {
-              setFilter(f);
-              document.getElementById("pipeline-toolbar")?.scrollIntoView({ behavior: "smooth", block: "start" });
-            }}
-          />
-          </div>
-          <div className="col-span-12 lg:col-span-4 *:h-full"><AiConversionBrief onOpenLead={openLead} /></div>
+          <section aria-label="Today" className="col-span-12 rounded-[var(--radius-xl)] border border-[var(--border-tertiary)] bg-[var(--bg-primary)] p-4 md:col-span-6 lg:col-span-4">
+            <h2 className="text-base font-semibold text-[var(--text-primary)]">Today</h2>
+            {/* Both panels stay mounted, so ticked tasks and the chosen week survive switching tabs. */}
+            <Tabs defaultValue="meetings" variant="line" size="sm" className="mt-2 !gap-0">
+              <TabsList aria-label="Meetings or tasks" className="w-full border-b border-[var(--border-tertiary)]">
+                <TabsTrigger value="meetings" count={meetingsOn(PIPELINE_TODAY).length}>Meetings</TabsTrigger>
+                <TabsTrigger value="tasks" count={FOCUS_TASKS.length}>Tasks</TabsTrigger>
+                <TabsIndicator />
+              </TabsList>
+              <TabsPanel value="meetings" keepMounted className="pt-3">
+                <UpcomingMeetingsCard bare onOpenLead={openLead} />
+              </TabsPanel>
+              <TabsPanel value="tasks" keepMounted className="pt-3">
+                <TodaysFocus
+                  bare
+                  onSelect={(f) => {
+                    setFilter(f);
+                    document.getElementById("pipeline-toolbar")?.scrollIntoView({ behavior: "smooth", block: "start" });
+                  }}
+                />
+              </TabsPanel>
+            </Tabs>
+          </section>
+          <div className="col-span-12 md:col-span-6 lg:col-span-4 *:h-full"><LeadFunnelCard leads={leads} onSelect={goToColumn} /></div>
+          <div className="col-span-12 lg:col-span-4 *:h-full"><AiConversionBrief onOpenLead={openLead} leads={allLeads} onSendContent={(lead, content, channel) => recordShared(lead, content, channel === "whatsapp" ? "WhatsApp" : "email")} /></div>
         </PageGrid>
-
-        <StageOverviewStrip leads={leads} onSelect={goToColumn} />
 
         {/* Pipeline toolbar — scopes the board below */}
         <div id="pipeline-toolbar" className="flex items-center justify-between gap-2 scroll-mt-4">
@@ -252,9 +330,11 @@ export default function LeadPipelinePage() {
         <p role="status" aria-live="polite" className="text-xs text-[var(--text-secondary)] min-h-0 empty:hidden">{inviteNotice}</p>
 
         {/* Pipeline board */}
-        <PipelineBoard leads={leads} onOpenLead={openLead} onAcceptLead={acceptLead} onDeclineLead={declineLead} newTab={newTab} onNewTabChange={setNewTab} />
+        <PipelineBoard leads={leads} onOpenLead={openLead} onAcceptLead={acceptLead} onDeclineLead={declineLead} onContactLead={(lead, channel) => setContactTarget({ lead, channel })} onAttendLead={setAttendTarget} onShareContent={(lead, content) => setContactTarget({ lead, channel: "whatsapp", content })} newTab={newTab} onNewTabChange={setNewTab} />
       </PageFrame>
 
+      <AttendMeetingDialog lead={attendTarget} onClose={() => setAttendTarget(null)} onAttended={meetingAttended} />
+      <ContactDialog target={contactTarget} onClose={() => setContactTarget(null)} onDone={contactLead} />
       <InviteContactDialog open={inviteOpen} onOpenChange={setInviteOpen} onInvite={inviteContact} />
       <ScheduleLoopDialog
         key={scheduleKey}

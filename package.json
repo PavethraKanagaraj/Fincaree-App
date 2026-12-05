@@ -14,7 +14,8 @@
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "wcag:tokens": "node scripts/wcag/tokens.mjs",
-    "wcag:components": "node scripts/wcag/components.mjs"
+    "wcag:components": "node scripts/wcag/components.mjs",
+    "chromatic": "npx chromatic --storybook-build-dir=storybook-static --project-token=chpt_45da0b5a269a731"
   },
   "dependencies": {
     "@base-ui/react": "^1.6.0",

@@ -1,0 +1,232 @@
+dropdown/astric|color/foreground/brand/primary|color/foreground/brand/primary
+dropdown/avatar/default/background|color/background/surface/primary|color/background/surface/primary
+dropdown/avatar/default/border|color/border/default/control|color/border/default/control
+dropdown/avatar/default/context text|color/text/neutral/placeholder|color/text/neutral/placeholder
+dropdown/avatar/default/leading icon|color/border/default/secondary|color/border/default/secondary
+dropdown/avatar/default/trailing icon|color/icon/default/quaternary|color/icon/default/quaternary
+dropdown/avatar/disabled/background|color/background/surface/disabled|color/background/surface/disabled
+dropdown/avatar/disabled/border|color/border/default/disabled|color/border/default/disabled
+dropdown/avatar/disabled/content text|color/text/neutral/disabled|color/text/neutral/disabled
+dropdown/avatar/disabled/context text|color/text/neutral/disabled|color/text/neutral/disabled
+dropdown/avatar/disabled/leading icon|color/foreground/default/disabled|color/foreground/default/disabled
+dropdown/avatar/disabled/trailing icon|color/icon/default/quaternary|color/icon/default/quaternary
+dropdown/avatar/focused/background|color/background/surface/primary|color/background/surface/primary
+dropdown/avatar/focused/border|color/focus_ring/border/primary|color/focus_ring/border/primary
+dropdown/avatar/focused/context text|color/text/neutral/bold|color/text/neutral/bold
+dropdown/avatar/focused/support text|color/text/neutral/subtle|color/text/neutral/subtle
+dropdown/avatar/focused/trailing icon|color/icon/default/quaternary|color/icon/default/quaternary
+dropdown/avatar/open/background|color/background/surface/primary|color/background/surface/primary
+dropdown/avatar/open/border|color/focus_ring/border/primary|color/focus_ring/border/primary
+dropdown/avatar/open/context text|color/text/neutral/bold|color/text/neutral/bold
+dropdown/avatar/open/menu bg|color/background/surface/primary|color/background/surface/primary
+dropdown/avatar/open/menu border|color/border/default/secondary|color/border/default/secondary
+dropdown/avatar/open/menu selected bg|color/background/surface/secondary|color/background/surface/secondary
+dropdown/avatar/open/selected icon|color/foreground/brand/primary|color/foreground/brand/primary
+dropdown/avatar/open/support text|color/text/neutral/subtle|color/text/neutral/subtle
+dropdown/avatar/open/trailing icon|color/icon/default/quaternary|color/icon/default/quaternary
+dropdown/avatar/selected/background|color/background/surface/primary|color/background/surface/primary
+dropdown/avatar/selected/border|color/border/default/control|color/border/default/control
+dropdown/avatar/selected/context text|color/text/neutral/bold|color/text/neutral/bold
+dropdown/avatar/selected/support text|color/text/neutral/subtle|color/text/neutral/subtle
+dropdown/avatar/selected/trailing icon|color/icon/default/quaternary|color/icon/default/quaternary
+dropdown/grouped/default/background|color/background/surface/primary|color/background/surface/primary
+dropdown/grouped/default/border|color/border/default/control|color/border/default/control
+dropdown/grouped/default/context text|color/text/neutral/placeholder|color/text/neutral/placeholder
+dropdown/grouped/default/leading icon|color/icon/on brand/primary|color/icon/on brand/primary
+dropdown/grouped/default/shortcut key|color/text/on_brand/default|color/text/on_brand/default
+dropdown/grouped/disabled/background|color/background/surface/disabled|color/background/surface/disabled
+dropdown/grouped/disabled/border|color/border/default/disabled|color/border/default/disabled
+dropdown/grouped/disabled/content text|color/text/neutral/disabled|color/text/neutral/disabled
+dropdown/grouped/disabled/context text|color/text/neutral/disabled|color/text/neutral/disabled
+dropdown/grouped/disabled/trailing icon|color/icon/default/quaternary|color/icon/default/quaternary
+dropdown/grouped/focused/background|color/background/surface/primary|color/background/surface/primary
+dropdown/grouped/focused/border|color/focus_ring/border/primary|color/focus_ring/border/primary
+dropdown/grouped/focused/context text|color/text/neutral/bold|color/text/neutral/bold
+dropdown/grouped/focused/leading icon|color/icon/on brand/primary|color/icon/on brand/primary
+dropdown/grouped/focused/support text|color/text/neutral/subtle|color/text/neutral/subtle
+dropdown/grouped/open/background|color/background/surface/primary|color/background/surface/primary
+dropdown/grouped/open/border|color/focus_ring/border/primary|color/focus_ring/border/primary
+dropdown/grouped/open/context text|color/text/neutral/bold|color/text/neutral/bold
+dropdown/grouped/open/leading icon|color/icon/on brand/primary|color/icon/on brand/primary
+dropdown/grouped/open/menu bg|color/background/surface/primary|color/background/surface/primary
+dropdown/grouped/open/menu border|color/border/default/secondary|color/border/default/secondary
+dropdown/grouped/open/menu selected bg|color/background/surface/secondary|color/background/surface/secondary
+dropdown/grouped/open/selected icon|color/foreground/brand/primary|color/foreground/brand/primary
+dropdown/grouped/open/shortcut key|color/text/on_brand/default|color/text/on_brand/default
+dropdown/grouped/open/support text|color/text/neutral/subtle|color/text/neutral/subtle
+dropdown/grouped/selected/background|color/background/surface/primary|color/background/surface/primary
+dropdown/grouped/selected/border|color/border/default/control|color/border/default/control
+dropdown/grouped/selected/context text|color/text/neutral/bold|color/text/neutral/bold
+dropdown/grouped/selected/leading icon|color/icon/on brand/primary|color/icon/on brand/primary
+dropdown/grouped/selected/support text|color/text/neutral/subtle|color/text/neutral/subtle
+dropdown/help icon|color/icon/default/placeholder|color/icon/default/placeholder
+dropdown/hint text|color/text/neutral/subtle|color/text/neutral/subtle
+dropdown/icon leading/default/background|color/background/surface/primary|color/background/surface/primary
+dropdown/icon leading/default/border|color/border/default/control|color/border/default/control
+dropdown/icon leading/default/context text|color/text/neutral/placeholder|color/text/neutral/placeholder
+dropdown/icon leading/default/leading icon|color/icon/default/quaternary|color/icon/default/quaternary
+dropdown/icon leading/default/trailing icon|color/icon/default/quaternary|color/icon/default/quaternary
+dropdown/icon leading/disabled/background|color/background/surface/disabled|color/background/surface/disabled
+dropdown/icon leading/disabled/border|color/border/default/disabled|color/border/default/disabled
+dropdown/icon leading/disabled/content text|color/text/neutral/disabled|color/text/neutral/disabled
+dropdown/icon leading/disabled/context text|color/text/neutral/disabled|color/text/neutral/disabled
+dropdown/icon leading/disabled/leading icon|color/foreground/default/disabled|color/foreground/default/disabled
+dropdown/icon leading/disabled/trailing icon|color/icon/default/quaternary|color/icon/default/quaternary
+dropdown/icon leading/focused/background|color/background/surface/primary|color/background/surface/primary
+dropdown/icon leading/focused/border|color/focus_ring/border/primary|color/focus_ring/border/primary
+dropdown/icon leading/focused/context text|color/text/neutral/bold|color/text/neutral/bold
+dropdown/icon leading/focused/leading icon|color/icon/default/quaternary|color/icon/default/quaternary
+dropdown/icon leading/focused/support text|color/text/neutral/subtle|color/text/neutral/subtle
+dropdown/icon leading/focused/trailing icon|color/icon/default/quaternary|color/icon/default/quaternary
+dropdown/icon leading/open/background|color/background/surface/primary|color/background/surface/primary
+dropdown/icon leading/open/border|color/focus_ring/border/primary|color/focus_ring/border/primary
+dropdown/icon leading/open/context text|color/text/neutral/bold|color/text/neutral/bold
+dropdown/icon leading/open/leading icon|color/icon/default/quaternary|color/icon/default/quaternary
+dropdown/icon leading/open/menu bg|color/background/surface/primary|color/background/surface/primary
+dropdown/icon leading/open/menu border|color/border/default/secondary|color/border/default/secondary
+dropdown/icon leading/open/menu selected bg|color/background/surface/secondary|color/background/surface/secondary
+dropdown/icon leading/open/selected icon|color/foreground/brand/primary|color/foreground/brand/primary
+dropdown/icon leading/open/support text|color/text/neutral/subtle|color/text/neutral/subtle
+dropdown/icon leading/open/trailing icon|color/icon/default/quaternary|color/icon/default/quaternary
+dropdown/icon leading/selected/background|color/background/surface/primary|color/background/surface/primary
+dropdown/icon leading/selected/border|color/border/default/control|color/border/default/control
+dropdown/icon leading/selected/context text|color/text/neutral/bold|color/text/neutral/bold
+dropdown/icon leading/selected/leading icon|color/icon/default/quaternary|color/icon/default/quaternary
+dropdown/icon leading/selected/support text|color/text/neutral/subtle|color/text/neutral/subtle
+dropdown/icon leading/selected/trailing icon|color/icon/default/quaternary|color/icon/default/quaternary
+dropdown/label text|color/text/neutral/medium|color/text/neutral/medium
+dropdown/multi select/default/background|color/background/surface/primary|color/background/surface/primary
+dropdown/multi select/default/border|color/border/default/control|color/border/default/control
+dropdown/multi select/default/context text|color/text/neutral/placeholder|color/text/neutral/placeholder
+dropdown/multi select/default/leading icon|color/icon/on brand/primary|color/icon/on brand/primary
+dropdown/multi select/default/shortcut key|color/text/on_brand/default|color/text/on_brand/default
+dropdown/multi select/disabled/background|color/background/surface/disabled|color/background/surface/disabled
+dropdown/multi select/disabled/border|color/border/default/disabled|color/border/default/disabled
+dropdown/multi select/disabled/content text|color/text/neutral/disabled|color/text/neutral/disabled
+dropdown/multi select/disabled/context text|color/text/neutral/disabled|color/text/neutral/disabled
+dropdown/multi select/disabled/trailing icon|color/icon/default/quaternary|color/icon/default/quaternary
+dropdown/multi select/focused/background|color/background/surface/primary|color/background/surface/primary
+dropdown/multi select/focused/border|color/focus_ring/border/primary|color/focus_ring/border/primary
+dropdown/multi select/focused/context text|color/text/neutral/bold|color/text/neutral/bold
+dropdown/multi select/focused/leading icon|color/icon/on brand/primary|color/icon/on brand/primary
+dropdown/multi select/focused/shortcut key|color/text/on_brand/default|color/text/on_brand/default
+dropdown/multi select/focused/support text|color/text/neutral/subtle|color/text/neutral/subtle
+dropdown/multi select/open/background|color/background/surface/primary|color/background/surface/primary
+dropdown/multi select/open/border|color/focus_ring/border/primary|color/focus_ring/border/primary
+dropdown/multi select/open/context text|color/text/neutral/bold|color/text/neutral/bold
+dropdown/multi select/open/leading icon|color/icon/on brand/primary|color/icon/on brand/primary
+dropdown/multi select/open/menu bg|color/background/surface/primary|color/background/surface/primary
+dropdown/multi select/open/menu border|color/border/default/secondary|color/border/default/secondary
+dropdown/multi select/open/menu selected bg|color/background/surface/secondary|color/background/surface/secondary
+dropdown/multi select/open/selected icon|color/icon/on brand/primary|color/icon/on brand/primary
+dropdown/multi select/open/shortcut key|color/text/on_brand/default|color/text/on_brand/default
+dropdown/multi select/open/support text|color/text/neutral/subtle|color/text/neutral/subtle
+dropdown/multi select/selected/background|color/background/surface/primary|color/background/surface/primary
+dropdown/multi select/selected/border|color/border/default/control|color/border/default/control
+dropdown/multi select/selected/context text|color/text/neutral/bold|color/text/neutral/bold
+dropdown/multi select/selected/leading icon|color/icon/on brand/primary|color/icon/on brand/primary
+dropdown/multi select/selected/support text|color/text/neutral/subtle|color/text/neutral/subtle
+dropdown/scroll bg|color/overlay/strong|color/overlay/strong
+dropdown/search/default/background|color/background/surface/primary|color/background/surface/primary
+dropdown/search/default/border|color/border/default/control|color/border/default/control
+dropdown/search/default/context text|color/text/neutral/placeholder|color/text/neutral/placeholder
+dropdown/search/default/leading icon|color/icon/default/quaternary|color/icon/default/quaternary
+dropdown/search/default/shortcut key|color/text/neutral/very_light|color/text/neutral/very_light
+dropdown/search/disabled/background|color/background/surface/disabled|color/background/surface/disabled
+dropdown/search/disabled/border|color/border/default/disabled|color/border/default/disabled
+dropdown/search/disabled/content text|color/text/neutral/disabled|color/text/neutral/disabled
+dropdown/search/disabled/context text|color/text/neutral/disabled|color/text/neutral/disabled
+dropdown/search/disabled/leading icon|color/foreground/default/disabled|color/foreground/default/disabled
+dropdown/search/disabled/shortcut key|color/text/neutral/disabled|color/text/neutral/disabled
+dropdown/search/focused/background|color/background/surface/primary|color/background/surface/primary
+dropdown/search/focused/border|color/focus_ring/border/primary|color/focus_ring/border/primary
+dropdown/search/focused/context text|color/text/neutral/bold|color/text/neutral/bold
+dropdown/search/focused/leading icon|color/icon/default/quaternary|color/icon/default/quaternary
+dropdown/search/focused/shortcut key|color/text/neutral/very_light|color/text/neutral/very_light
+dropdown/search/focused/support text|color/text/neutral/subtle|color/text/neutral/subtle
+dropdown/search/open/background|color/background/surface/primary|color/background/surface/primary
+dropdown/search/open/border|color/focus_ring/border/primary|color/focus_ring/border/primary
+dropdown/search/open/context text|color/text/neutral/bold|color/text/neutral/bold
+dropdown/search/open/leading icon|color/icon/default/quaternary|color/icon/default/quaternary
+dropdown/search/open/menu bg|color/background/surface/primary|color/background/surface/primary
+dropdown/search/open/menu border|color/border/default/secondary|color/border/default/secondary
+dropdown/search/open/menu selected bg|color/background/surface/secondary|color/background/surface/secondary
+dropdown/search/open/selected icon|color/foreground/brand/primary|color/foreground/brand/primary
+dropdown/search/open/shortcut key|color/text/neutral/very_light|color/text/neutral/very_light
+dropdown/search/open/support text|color/text/neutral/subtle|color/text/neutral/subtle
+dropdown/search/selected/background|color/background/surface/primary|color/background/surface/primary
+dropdown/search/selected/border|color/border/default/control|color/border/default/control
+dropdown/search/selected/context text|color/text/neutral/bold|color/text/neutral/bold
+dropdown/search/selected/leading icon|color/icon/default/quaternary|color/icon/default/quaternary
+dropdown/search/selected/shortcut key|color/text/neutral/very_light|color/text/neutral/very_light
+dropdown/search/selected/support text|color/text/neutral/subtle|color/text/neutral/subtle
+dropdown/single select/default/background|color/background/surface/primary|color/background/surface/primary
+dropdown/single select/default/border|color/border/default/control|color/border/default/control
+dropdown/single select/default/context text|color/text/neutral/placeholder|color/text/neutral/placeholder
+dropdown/single select/default/trailing icon|color/icon/default/quaternary|color/icon/default/quaternary
+dropdown/single select/disabled/background|color/background/surface/disabled|color/background/surface/disabled
+dropdown/single select/disabled/border|color/border/default/disabled|color/border/default/disabled
+dropdown/single select/disabled/content text|color/text/neutral/disabled|color/text/neutral/disabled
+dropdown/single select/disabled/context text|color/text/neutral/disabled|color/text/neutral/disabled
+dropdown/single select/disabled/trailing icon|color/icon/default/quaternary|color/icon/default/quaternary
+dropdown/single select/focused/background|color/background/surface/primary|color/background/surface/primary
+dropdown/single select/focused/border|color/focus_ring/border/primary|color/focus_ring/border/primary
+dropdown/single select/focused/context text|color/text/neutral/bold|color/text/neutral/bold
+dropdown/single select/focused/support text|color/text/neutral/subtle|color/text/neutral/subtle
+dropdown/single select/open/background|color/background/surface/primary|color/background/surface/primary
+dropdown/single select/open/border|color/focus_ring/border/primary|color/focus_ring/border/primary
+dropdown/single select/open/context text|color/text/neutral/bold|color/text/neutral/bold
+dropdown/single select/open/menu bg|color/background/surface/primary|color/background/surface/primary
+dropdown/single select/open/menu border|color/border/default/secondary|color/border/default/secondary
+dropdown/single select/open/menu selected bg|color/background/surface/secondary|color/background/surface/secondary
+dropdown/single select/open/selected icon|color/foreground/brand/primary|color/foreground/brand/primary
+dropdown/single select/open/support text|color/text/neutral/subtle|color/text/neutral/subtle
+dropdown/single select/open/trailing icon|color/icon/default/quaternary|color/icon/default/quaternary
+dropdown/single select/selected/background|color/background/surface/primary|color/background/surface/primary
+dropdown/single select/selected/border|color/border/default/control|color/border/default/control
+dropdown/single select/selected/context text|color/text/neutral/bold|color/text/neutral/bold
+dropdown/single select/selected/support text|color/text/neutral/subtle|color/text/neutral/subtle
+dropdown/single select/selected/trailing icon|color/icon/default/quaternary|color/icon/default/quaternary
+dropdown/tags/default/background|color/background/surface/primary|color/background/surface/primary
+dropdown/tags/default/border|color/border/default/control|color/border/default/control
+dropdown/tags/default/context text|color/text/neutral/placeholder|color/text/neutral/placeholder
+dropdown/tags/default/leading icon|color/icon/default/quaternary|color/icon/default/quaternary
+dropdown/tags/default/shortcut key|color/text/neutral/very_light|color/text/neutral/very_light
+dropdown/tags/disabled/background|color/background/surface/disabled|color/background/surface/disabled
+dropdown/tags/disabled/border|color/border/default/disabled|color/border/default/disabled
+dropdown/tags/disabled/content text|color/text/neutral/disabled|color/text/neutral/disabled
+dropdown/tags/disabled/context text|color/text/neutral/disabled|color/text/neutral/disabled
+dropdown/tags/disabled/leading icon|color/foreground/default/disabled|color/foreground/default/disabled
+dropdown/tags/disabled/shortcut key|color/text/neutral/disabled|color/text/neutral/disabled
+dropdown/tags/focused/background|color/background/surface/primary|color/background/surface/primary
+dropdown/tags/focused/border|color/focus_ring/border/primary|color/focus_ring/border/primary
+dropdown/tags/focused/context text|color/text/neutral/bold|color/text/neutral/bold
+dropdown/tags/focused/leading icon|color/icon/default/quaternary|color/icon/default/quaternary
+dropdown/tags/focused/shortcut key|color/text/neutral/very_light|color/text/neutral/very_light
+dropdown/tags/focused/support text|color/text/neutral/subtle|color/text/neutral/subtle
+dropdown/tags/focused/tag bg|color/background/surface/primary|color/background/surface/primary
+dropdown/tags/focused/tag icon|color/icon/default/quaternary|color/icon/default/quaternary
+dropdown/tags/focused/tag text|color/text/neutral/medium|color/text/neutral/medium
+dropdown/tags/open/background|color/background/surface/primary|color/background/surface/primary
+dropdown/tags/open/border|color/focus_ring/border/primary|color/focus_ring/border/primary
+dropdown/tags/open/context text|color/text/neutral/bold|color/text/neutral/bold
+dropdown/tags/open/leading icon|color/icon/default/quaternary|color/icon/default/quaternary
+dropdown/tags/open/menu bg|color/background/surface/primary|color/background/surface/primary
+dropdown/tags/open/menu border|color/border/default/secondary|color/border/default/secondary
+dropdown/tags/open/menu selected bg|color/background/surface/secondary|color/background/surface/secondary
+dropdown/tags/open/selected icon|color/foreground/brand/primary|color/foreground/brand/primary
+dropdown/tags/open/shortcut key|color/text/neutral/very_light|color/text/neutral/very_light
+dropdown/tags/open/support text|color/text/neutral/subtle|color/text/neutral/subtle
+dropdown/tags/open/tag bg|color/background/surface/primary|color/background/surface/primary
+dropdown/tags/open/tag icon|color/icon/default/quaternary|color/icon/default/quaternary
+dropdown/tags/open/tag text|color/text/neutral/medium|color/text/neutral/medium
+dropdown/tags/selected/background|color/background/surface/primary|color/background/surface/primary
+dropdown/tags/selected/border|color/border/default/control|color/border/default/control
+dropdown/tags/selected/context text|color/text/neutral/bold|color/text/neutral/bold
+dropdown/tags/selected/leading icon|color/icon/default/quaternary|color/icon/default/quaternary
+dropdown/tags/selected/shortcut key|color/text/neutral/very_light|color/text/neutral/very_light
+dropdown/tags/selected/support text|color/text/neutral/subtle|color/text/neutral/subtle
+dropdown/tags/selected/tag bg|color/background/surface/primary|color/background/surface/primary
+dropdown/tags/selected/tag border|color/border/default/primary|color/border/default/primary
+dropdown/tags/selected/tag icon|color/icon/default/quaternary|color/icon/default/quaternary
+dropdown/tags/selected/tag text|color/text/neutral/medium|color/text/neutral/medium

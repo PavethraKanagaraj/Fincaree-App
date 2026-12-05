@@ -1,0 +1,232 @@
+dropdown/astric|#2f7d6b|#3d9480
+dropdown/avatar/default/background|#ffffff|#202227
+dropdown/avatar/default/border|#7e8490|#7e8490
+dropdown/avatar/default/context text|#606773|#7e8490
+dropdown/avatar/default/leading icon|#d1d3d8|#40444d
+dropdown/avatar/default/trailing icon|#565b66|#9196a1
+dropdown/avatar/disabled/background|#f0f1f2|#25282d
+dropdown/avatar/disabled/border|#d1d3d8|#30333a
+dropdown/avatar/disabled/content text|#6b7280|#606773
+dropdown/avatar/disabled/context text|#6b7280|#606773
+dropdown/avatar/disabled/leading icon|#6b7280|#606773
+dropdown/avatar/disabled/trailing icon|#565b66|#9196a1
+dropdown/avatar/focused/background|#ffffff|#202227
+dropdown/avatar/focused/border|#2f7d6b|#3d9480
+dropdown/avatar/focused/context text|#25282d|#fbfbfb
+dropdown/avatar/focused/support text|#565b66|#a7acb4
+dropdown/avatar/focused/trailing icon|#565b66|#9196a1
+dropdown/avatar/open/background|#ffffff|#202227
+dropdown/avatar/open/border|#2f7d6b|#3d9480
+dropdown/avatar/open/context text|#25282d|#fbfbfb
+dropdown/avatar/open/menu bg|#ffffff|#202227
+dropdown/avatar/open/menu border|#d1d3d8|#40444d
+dropdown/avatar/open/menu selected bg|#f0f1f2|#25282d
+dropdown/avatar/open/selected icon|#2f7d6b|#3d9480
+dropdown/avatar/open/support text|#565b66|#a7acb4
+dropdown/avatar/open/trailing icon|#565b66|#9196a1
+dropdown/avatar/selected/background|#ffffff|#202227
+dropdown/avatar/selected/border|#7e8490|#7e8490
+dropdown/avatar/selected/context text|#25282d|#fbfbfb
+dropdown/avatar/selected/support text|#565b66|#a7acb4
+dropdown/avatar/selected/trailing icon|#565b66|#9196a1
+dropdown/grouped/default/background|#ffffff|#202227
+dropdown/grouped/default/border|#7e8490|#7e8490
+dropdown/grouped/default/context text|#606773|#7e8490
+dropdown/grouped/default/leading icon|#ffffff|#ffffff
+dropdown/grouped/default/shortcut key|#ffffff|#ffffff
+dropdown/grouped/disabled/background|#f0f1f2|#25282d
+dropdown/grouped/disabled/border|#d1d3d8|#30333a
+dropdown/grouped/disabled/content text|#6b7280|#606773
+dropdown/grouped/disabled/context text|#6b7280|#606773
+dropdown/grouped/disabled/trailing icon|#565b66|#9196a1
+dropdown/grouped/focused/background|#ffffff|#202227
+dropdown/grouped/focused/border|#2f7d6b|#3d9480
+dropdown/grouped/focused/context text|#25282d|#fbfbfb
+dropdown/grouped/focused/leading icon|#ffffff|#ffffff
+dropdown/grouped/focused/support text|#565b66|#a7acb4
+dropdown/grouped/open/background|#ffffff|#202227
+dropdown/grouped/open/border|#2f7d6b|#3d9480
+dropdown/grouped/open/context text|#25282d|#fbfbfb
+dropdown/grouped/open/leading icon|#ffffff|#ffffff
+dropdown/grouped/open/menu bg|#ffffff|#202227
+dropdown/grouped/open/menu border|#d1d3d8|#40444d
+dropdown/grouped/open/menu selected bg|#f0f1f2|#25282d
+dropdown/grouped/open/selected icon|#2f7d6b|#3d9480
+dropdown/grouped/open/shortcut key|#ffffff|#ffffff
+dropdown/grouped/open/support text|#565b66|#a7acb4
+dropdown/grouped/selected/background|#ffffff|#202227
+dropdown/grouped/selected/border|#7e8490|#7e8490
+dropdown/grouped/selected/context text|#25282d|#fbfbfb
+dropdown/grouped/selected/leading icon|#ffffff|#ffffff
+dropdown/grouped/selected/support text|#565b66|#a7acb4
+dropdown/help icon|#606773|#7e8490
+dropdown/hint text|#565b66|#a7acb4
+dropdown/icon leading/default/background|#ffffff|#202227
+dropdown/icon leading/default/border|#7e8490|#7e8490
+dropdown/icon leading/default/context text|#606773|#7e8490
+dropdown/icon leading/default/leading icon|#565b66|#9196a1
+dropdown/icon leading/default/trailing icon|#565b66|#9196a1
+dropdown/icon leading/disabled/background|#f0f1f2|#25282d
+dropdown/icon leading/disabled/border|#d1d3d8|#30333a
+dropdown/icon leading/disabled/content text|#6b7280|#606773
+dropdown/icon leading/disabled/context text|#6b7280|#606773
+dropdown/icon leading/disabled/leading icon|#6b7280|#606773
+dropdown/icon leading/disabled/trailing icon|#565b66|#9196a1
+dropdown/icon leading/focused/background|#ffffff|#202227
+dropdown/icon leading/focused/border|#2f7d6b|#3d9480
+dropdown/icon leading/focused/context text|#25282d|#fbfbfb
+dropdown/icon leading/focused/leading icon|#565b66|#9196a1
+dropdown/icon leading/focused/support text|#565b66|#a7acb4
+dropdown/icon leading/focused/trailing icon|#565b66|#9196a1
+dropdown/icon leading/open/background|#ffffff|#202227
+dropdown/icon leading/open/border|#2f7d6b|#3d9480
+dropdown/icon leading/open/context text|#25282d|#fbfbfb
+dropdown/icon leading/open/leading icon|#565b66|#9196a1
+dropdown/icon leading/open/menu bg|#ffffff|#202227
+dropdown/icon leading/open/menu border|#d1d3d8|#40444d
+dropdown/icon leading/open/menu selected bg|#f0f1f2|#25282d
+dropdown/icon leading/open/selected icon|#2f7d6b|#3d9480
+dropdown/icon leading/open/support text|#565b66|#a7acb4
+dropdown/icon leading/open/trailing icon|#565b66|#9196a1
+dropdown/icon leading/selected/background|#ffffff|#202227
+dropdown/icon leading/selected/border|#7e8490|#7e8490
+dropdown/icon leading/selected/context text|#25282d|#fbfbfb
+dropdown/icon leading/selected/leading icon|#565b66|#9196a1
+dropdown/icon leading/selected/support text|#565b66|#a7acb4
+dropdown/icon leading/selected/trailing icon|#565b66|#9196a1
+dropdown/label text|#40444d|#d1d3d8
+dropdown/multi select/default/background|#ffffff|#202227
+dropdown/multi select/default/border|#7e8490|#7e8490
+dropdown/multi select/default/context text|#606773|#7e8490
+dropdown/multi select/default/leading icon|#ffffff|#ffffff
+dropdown/multi select/default/shortcut key|#ffffff|#ffffff
+dropdown/multi select/disabled/background|#f0f1f2|#25282d
+dropdown/multi select/disabled/border|#d1d3d8|#30333a
+dropdown/multi select/disabled/content text|#6b7280|#606773
+dropdown/multi select/disabled/context text|#6b7280|#606773
+dropdown/multi select/disabled/trailing icon|#565b66|#9196a1
+dropdown/multi select/focused/background|#ffffff|#202227
+dropdown/multi select/focused/border|#2f7d6b|#3d9480
+dropdown/multi select/focused/context text|#25282d|#fbfbfb
+dropdown/multi select/focused/leading icon|#ffffff|#ffffff
+dropdown/multi select/focused/shortcut key|#ffffff|#ffffff
+dropdown/multi select/focused/support text|#565b66|#a7acb4
+dropdown/multi select/open/background|#ffffff|#202227
+dropdown/multi select/open/border|#2f7d6b|#3d9480
+dropdown/multi select/open/context text|#25282d|#fbfbfb
+dropdown/multi select/open/leading icon|#ffffff|#ffffff
+dropdown/multi select/open/menu bg|#ffffff|#202227
+dropdown/multi select/open/menu border|#d1d3d8|#40444d
+dropdown/multi select/open/menu selected bg|#f0f1f2|#25282d
+dropdown/multi select/open/selected icon|#ffffff|#ffffff
+dropdown/multi select/open/shortcut key|#ffffff|#ffffff
+dropdown/multi select/open/support text|#565b66|#a7acb4
+dropdown/multi select/selected/background|#ffffff|#202227
+dropdown/multi select/selected/border|#7e8490|#7e8490
+dropdown/multi select/selected/context text|#25282d|#fbfbfb
+dropdown/multi select/selected/leading icon|#ffffff|#ffffff
+dropdown/multi select/selected/support text|#565b66|#a7acb4
+dropdown/scroll bg|#0000003d|#ffffff3d
+dropdown/search/default/background|#ffffff|#202227
+dropdown/search/default/border|#7e8490|#7e8490
+dropdown/search/default/context text|#606773|#7e8490
+dropdown/search/default/leading icon|#565b66|#9196a1
+dropdown/search/default/shortcut key|#6b7280|#7e8490
+dropdown/search/disabled/background|#f0f1f2|#25282d
+dropdown/search/disabled/border|#d1d3d8|#30333a
+dropdown/search/disabled/content text|#6b7280|#606773
+dropdown/search/disabled/context text|#6b7280|#606773
+dropdown/search/disabled/leading icon|#6b7280|#606773
+dropdown/search/disabled/shortcut key|#6b7280|#606773
+dropdown/search/focused/background|#ffffff|#202227
+dropdown/search/focused/border|#2f7d6b|#3d9480
+dropdown/search/focused/context text|#25282d|#fbfbfb
+dropdown/search/focused/leading icon|#565b66|#9196a1
+dropdown/search/focused/shortcut key|#6b7280|#7e8490
+dropdown/search/focused/support text|#565b66|#a7acb4
+dropdown/search/open/background|#ffffff|#202227
+dropdown/search/open/border|#2f7d6b|#3d9480
+dropdown/search/open/context text|#25282d|#fbfbfb
+dropdown/search/open/leading icon|#565b66|#9196a1
+dropdown/search/open/menu bg|#ffffff|#202227
+dropdown/search/open/menu border|#d1d3d8|#40444d
+dropdown/search/open/menu selected bg|#f0f1f2|#25282d
+dropdown/search/open/selected icon|#2f7d6b|#3d9480
+dropdown/search/open/shortcut key|#6b7280|#7e8490
+dropdown/search/open/support text|#565b66|#a7acb4
+dropdown/search/selected/background|#ffffff|#202227
+dropdown/search/selected/border|#7e8490|#7e8490
+dropdown/search/selected/context text|#25282d|#fbfbfb
+dropdown/search/selected/leading icon|#565b66|#9196a1
+dropdown/search/selected/shortcut key|#6b7280|#7e8490
+dropdown/search/selected/support text|#565b66|#a7acb4
+dropdown/single select/default/background|#ffffff|#202227
+dropdown/single select/default/border|#7e8490|#7e8490
+dropdown/single select/default/context text|#606773|#7e8490
+dropdown/single select/default/trailing icon|#565b66|#9196a1
+dropdown/single select/disabled/background|#f0f1f2|#25282d
+dropdown/single select/disabled/border|#d1d3d8|#30333a
+dropdown/single select/disabled/content text|#6b7280|#606773
+dropdown/single select/disabled/context text|#6b7280|#606773
+dropdown/single select/disabled/trailing icon|#565b66|#9196a1
+dropdown/single select/focused/background|#ffffff|#202227
+dropdown/single select/focused/border|#2f7d6b|#3d9480
+dropdown/single select/focused/context text|#25282d|#fbfbfb
+dropdown/single select/focused/support text|#565b66|#a7acb4
+dropdown/single select/open/background|#ffffff|#202227
+dropdown/single select/open/border|#2f7d6b|#3d9480
+dropdown/single select/open/context text|#25282d|#fbfbfb
+dropdown/single select/open/menu bg|#ffffff|#202227
+dropdown/single select/open/menu border|#d1d3d8|#40444d
+dropdown/single select/open/menu selected bg|#f0f1f2|#25282d
+dropdown/single select/open/selected icon|#2f7d6b|#3d9480
+dropdown/single select/open/support text|#565b66|#a7acb4
+dropdown/single select/open/trailing icon|#565b66|#9196a1
+dropdown/single select/selected/background|#ffffff|#202227
+dropdown/single select/selected/border|#7e8490|#7e8490
+dropdown/single select/selected/context text|#25282d|#fbfbfb
+dropdown/single select/selected/support text|#565b66|#a7acb4
+dropdown/single select/selected/trailing icon|#565b66|#9196a1
+dropdown/tags/default/background|#ffffff|#202227
+dropdown/tags/default/border|#7e8490|#7e8490
+dropdown/tags/default/context text|#606773|#7e8490
+dropdown/tags/default/leading icon|#565b66|#9196a1
+dropdown/tags/default/shortcut key|#6b7280|#7e8490
+dropdown/tags/disabled/background|#f0f1f2|#25282d
+dropdown/tags/disabled/border|#d1d3d8|#30333a
+dropdown/tags/disabled/content text|#6b7280|#606773
+dropdown/tags/disabled/context text|#6b7280|#606773
+dropdown/tags/disabled/leading icon|#6b7280|#606773
+dropdown/tags/disabled/shortcut key|#6b7280|#606773
+dropdown/tags/focused/background|#ffffff|#202227
+dropdown/tags/focused/border|#2f7d6b|#3d9480
+dropdown/tags/focused/context text|#25282d|#fbfbfb
+dropdown/tags/focused/leading icon|#565b66|#9196a1
+dropdown/tags/focused/shortcut key|#6b7280|#7e8490
+dropdown/tags/focused/support text|#565b66|#a7acb4
+dropdown/tags/focused/tag bg|#ffffff|#202227
+dropdown/tags/focused/tag icon|#565b66|#9196a1
+dropdown/tags/focused/tag text|#40444d|#d1d3d8
+dropdown/tags/open/background|#ffffff|#202227
+dropdown/tags/open/border|#2f7d6b|#3d9480
+dropdown/tags/open/context text|#25282d|#fbfbfb
+dropdown/tags/open/leading icon|#565b66|#9196a1
+dropdown/tags/open/menu bg|#ffffff|#202227
+dropdown/tags/open/menu border|#d1d3d8|#40444d
+dropdown/tags/open/menu selected bg|#f0f1f2|#25282d
+dropdown/tags/open/selected icon|#2f7d6b|#3d9480
+dropdown/tags/open/shortcut key|#6b7280|#7e8490
+dropdown/tags/open/support text|#565b66|#a7acb4
+dropdown/tags/open/tag bg|#ffffff|#202227
+dropdown/tags/open/tag icon|#565b66|#9196a1
+dropdown/tags/open/tag text|#40444d|#d1d3d8
+dropdown/tags/selected/background|#ffffff|#202227
+dropdown/tags/selected/border|#7e8490|#7e8490
+dropdown/tags/selected/context text|#25282d|#fbfbfb
+dropdown/tags/selected/leading icon|#565b66|#9196a1
+dropdown/tags/selected/shortcut key|#6b7280|#7e8490
+dropdown/tags/selected/support text|#565b66|#a7acb4
+dropdown/tags/selected/tag bg|#ffffff|#202227
+dropdown/tags/selected/tag border|#25282d|#f0f1f2
+dropdown/tags/selected/tag icon|#565b66|#9196a1
+dropdown/tags/selected/tag text|#40444d|#d1d3d8

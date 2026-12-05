@@ -13,15 +13,9 @@ import { cn } from "@/lib/utils";
 import { Avatar } from "@/components/fincaree/avatar";
 import { Badge } from "@/components/fincaree/badge";
 import { buttonVariants } from "@/components/fincaree/button";
-import { ChevronRight, Video, Phone, Users } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import { TODAYS_MEETINGS } from "./home-data";
 import { STATUS_COLORS, STATUS_LABELS, type MeetingRecord } from "@/components/meeting-desk/data";
-
-const MODE_ICON: Record<MeetingRecord["mode"], React.ReactNode> = {
-  Video: <Video size={13} strokeWidth={1.75} className="text-[var(--icon-tertiary)] shrink-0" />,
-  "In-person": <Users size={13} strokeWidth={1.75} className="text-[var(--icon-tertiary)] shrink-0" />,
-  Phone: <Phone size={13} strokeWidth={1.75} className="text-[var(--icon-tertiary)] shrink-0" />,
-};
 
 function initials(name: string): string {
   return name.split(" ").slice(0, 2).map((w) => w[0]).join("").toUpperCase();
@@ -36,7 +30,7 @@ function minutesOfDay(clock: string, period: string): number | null {
   return h * 60 + Number(m[2]);
 }
 
-/** How far off a meeting is, in a few characters: "in 2h 15m", "in 45m", "Now", "Done". */
+/** How far off a meeting is, in a few characters: "in 2h 15m", "in 45m", "Now", "Upcoming". */
 function timeLeft(startMin: number | null, durationMin: number, nowMin: number): { text: string; soon: boolean } | null {
   if (startMin === null) return null;
   const until = startMin - nowMin;
@@ -46,7 +40,7 @@ function timeLeft(startMin: number | null, durationMin: number, nowMin: number):
     return { text: `in ${h > 0 ? `${h}h ` : ""}${m > 0 || h === 0 ? `${m}m` : ""}`.trim(), soon: until <= 60 };
   }
   if (nowMin < startMin + durationMin) return { text: "Now", soon: true };
-  return { text: "Done", soon: false };
+  return { text: "Upcoming", soon: false };
 }
 
 export function TodaysMeetingsList() {
@@ -81,7 +75,7 @@ export function TodaysMeetingsList() {
           {TODAYS_MEETINGS.map((m) => {
             const [clock = "", period = ""] = m.dateLabel.replace("Today ", "").split(" ");
             const left = nowMin === null ? null : timeLeft(minutesOfDay(clock, period), parseInt(m.duration, 10) || 30, nowMin);
-            const done = left?.text === "Done";
+            const done = m.status === "completed";
             return (
               <li key={m.id}>
                 <Link
@@ -122,7 +116,6 @@ export function TodaysMeetingsList() {
                       <span className="text-sm font-semibold text-[var(--text-primary)] truncate">{m.client.name}</span>
                     </div>
                     <div className="mt-1 flex items-center gap-1.5 text-xs text-[var(--text-secondary)]">
-                      {MODE_ICON[m.mode]}
                       <span className="truncate">
                         {m.meetingType} · {m.duration}
                       </span>

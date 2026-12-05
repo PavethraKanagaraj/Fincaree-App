@@ -170,6 +170,16 @@ export const CONTENT_TYPE_KEYS = CONTENT_TYPE_GROUPS.flatMap((g) => g.types);
 export const contentTypeKey = (item: ContentItem): ContentTypeKey =>
   item.category === "learning" ? item.format : item.category;
 
+/* The Content library's type tabs, in order. The meeting room's content panel
+   reads the same list. No "All" tab: the advisor picks the kind of content first. */
+export const LIBRARY_TYPE_ORDER: ContentTypeKey[] = ["learning-path", "pdf", "video", "image-post", "message", "simulation", "workshop", "presentation"];
+
+/** The tab an item sits under. Courses are listed under Workshop. */
+export const libraryTypeOf = (item: ContentItem): ContentTypeKey => {
+  const key = contentTypeKey(item);
+  return key === "course" ? "workshop" : key;
+};
+
 /** Types that don't apply to the chosen audience are shown disabled, with the reason. */
 export function typeDisabledReason(type: ContentTypeKey, audience: ContentAudience): string | null {
   if (type === "simulation" && audience !== "clients") return "Subscribed clients only";
@@ -261,7 +271,7 @@ export function assuredReturnLanguage(text: string): string | null {
 /* ---- Seed data for the prototype ---- */
 
 const LEADS_ITEMS = ["ct-001", "ct-006", "ct-007", "ct-013"];
-const PUBLIC_ITEMS = ["ct-014"];
+const PUBLIC_ITEMS = ["ct-014", "ct-116", "ct-117", "ct-118"];
 /** Emergency Fund Essentials was approved a while ago and is now past its review-by date. */
 const REVIEW_BY_OVERRIDES: Record<string, string> = { "ct-008": "01 Sep 2026" };
 

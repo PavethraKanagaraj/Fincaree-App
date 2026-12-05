@@ -3,11 +3,12 @@
 /**
  * Fincaree Badge Component
  *
- * Figma source: E3iIKwdE2far5TdrPYla2z  node: 9971:2598
+ * Figma source: optimized-DS-Master-File (E5zafpV6OaItL3sqbbHjSP)  node: 9971:2598 ("Badges/Badge")
  * Page: Badges
  *
  * Size   (Figma: Size)  : sm | md | lg
- * Color  (Figma: Color) : gray | brand | error | warning | success | gray-blue
+ * Color  (Figma: Color) : gray | brand | error | warning | success | blue (Figma "Blue")
+ *          gray-blue is kept as an alias of blue for existing callers
  * Icon   (Figma: Icon)  :
  *   false   → no leadingIcon prop
  *   dot     → leadingIcon="dot"
@@ -21,7 +22,7 @@ import { cn } from '@/lib/utils'
 // ── Types ─────────────────────────────────────────────────────────────────────
 
 export type BadgeSize  = 'sm' | 'md' | 'lg'
-export type BadgeColor = 'gray' | 'brand' | 'error' | 'warning' | 'success' | 'gray-blue'
+export type BadgeColor = 'gray' | 'brand' | 'error' | 'warning' | 'success' | 'blue' | 'gray-blue'
 
 export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
   /** Maps to Figma Size property */
@@ -46,7 +47,7 @@ export const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(
         className={cn(
           'fc-badge',
           `fc-badge-${size}`,
-          `fc-badge-${color}`,
+          `fc-badge-${color === 'blue' ? 'gray-blue' : color}`,
           className
         )}
         {...props}

@@ -1,9 +1,9 @@
 "use client";
 
 /* ============================================================
-   PipelineSummaryCards — Home's 6-card KPI row: Active Clients,
-   New Leads, Today's Meetings, Client Queries, Work Due Today,
-   Finny Insights. Content and ordering as specified; see
+   PipelineSummaryCards — Home's top row: four KPI cards (Active
+   Clients, New Leads, Today's Meetings, Client Queries) and the
+   News & Community card, two columns wide. See
    home-data.ts (HOME_KPI_CARDS) for exactly which numbers are
    wired to real data on this page and which are advisor-specified
    figures with no computed source yet.
@@ -12,17 +12,16 @@
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/fincaree/button";
-import { Users, UserPlus, CalendarClock, MessageCircleQuestion, ListChecks, Sparkles, ArrowRight } from "lucide-react";
+import { Users, UserPlus, CalendarClock, MessageCircleQuestion, ArrowRight } from "lucide-react";
 import { CountUp } from "@/components/ui/count-up";
 import { HOME_KPI_CARDS, type HomeKpiCard } from "./home-data";
+import { NewsEventsCard } from "./NewsEventsCard";
 
 const ICON: Record<HomeKpiCard["id"], React.ReactNode> = {
   "active-clients": <Users size={16} strokeWidth={1.75} />,
   "new-leads": <UserPlus size={16} strokeWidth={1.75} />,
   "todays-meetings": <CalendarClock size={16} strokeWidth={1.75} />,
   "client-queries": <MessageCircleQuestion size={16} strokeWidth={1.75} />,
-  "work-due-today": <ListChecks size={16} strokeWidth={1.75} />,
-  "finny-insights": <Sparkles size={16} strokeWidth={1.75} />,
 };
 
 /* Card framing stays neutral for every card — color is reserved for the
@@ -45,12 +44,6 @@ const emphasisConfig = {
     icon: "bg-[var(--bg-brand-subtle)] text-[var(--icon-brand-primary)]",
     count: "text-[var(--text-brand-primary)]",
     detail: "text-[var(--text-brand-primary)]",
-  },
-  ai: {
-    card: "bg-[var(--bg-primary)] border border-[var(--border-tertiary)]",
-    icon: "bg-[var(--bg-brand-subtle)] text-[var(--icon-brand-primary)]",
-    count: "text-[var(--text-primary)]",
-    detail: "text-[var(--text-tertiary)]",
   },
 };
 
@@ -88,6 +81,7 @@ export function PipelineSummaryCards() {
       {HOME_KPI_CARDS.map((card, i) => (
         <SummaryCard key={card.id} {...card} index={i} />
       ))}
+      <NewsEventsCard index={HOME_KPI_CARDS.length} className="sm:col-span-2 md:col-span-2 xl:col-span-2" />
     </div>
   );
 }

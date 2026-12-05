@@ -1,0 +1,141 @@
+avatar/addbutton/background/default|color/background/surface/primary|color/background/surface/primary
+avatar/addbutton/background/disabled|color/background/surface/disabled|color/background/surface/disabled
+avatar/addbutton/background/hover|color/background/surface/secondary|color/background/surface/secondary
+avatar/addbutton/border/default|color/border/default/secondary|color/border/default/secondary
+avatar/addbutton/border/disabled|color/border/default/disabled|color/border/default/disabled
+avatar/addbutton/cursor/fill|color/background/surface/primary|color/background/surface/primary
+avatar/addbutton/cursor/outline|color/foreground/default/primary|color/foreground/default/primary
+avatar/addbutton/cursor/shadow|color/shadow/heavy|color/shadow/heavy
+avatar/addbutton/focus/background|color/background/surface/primary|color/background/surface/primary
+avatar/addbutton/focus/ring|color/focus_ring/border/primary|color/focus_ring/border/primary
+avatar/addbutton/icon/disabled|color/foreground/default/disabled|color/foreground/default/disabled
+avatar/addbutton/icon/hover|color/icon/default/secondary|color/icon/default/secondary
+avatar/addbutton/tooltip/background|color/background/inverse/primary|color/background/inverse/primary
+avatar/addbutton/tooltip/shadow/1|color/shadow/strong|color/shadow/strong
+avatar/addbutton/tooltip/shadow/2|color/shadow/medium|color/shadow/medium
+avatar/addbutton/tooltip/shadow/3|color/shadow/subtle|color/shadow/subtle
+avatar/addbutton/tooltip/text|color/text/inverse/default|color/text/inverse/default
+avatar/background/default|color/background/surface/tertiary|color/background/surface/tertiary
+avatar/badge/background|color/background/surface/primary|color/background/surface/primary
+avatar/border/default|color/border/default/secondary|color/border/default/secondary
+avatar/icon/size/md|numbers/20|numbers/20
+avatar/icon/size/sm|numbers/16|numbers/16
+avatar/icon/size/xs|numbers/16|numbers/16
+avatar/image/border|color/overlay/subtle|color/overlay/subtle
+avatar/info/initials/background|color/background/status/info/very_light|color/background/status/info/very_light
+avatar/info/initials/border|color/border/default/tertiary|color/border/default/tertiary
+avatar/info/initials/text|color/text/status/info/bold|color/text/status/info/bold
+avatar/interactive/background|color/background/surface/tertiary|color/background/surface/tertiary
+avatar/interactive/border|color/border/default/secondary|color/border/default/secondary
+avatar/interactive/focus/ring|color/focus_ring/border/primary|color/focus_ring/border/primary
+avatar/interactive/overlay/active|color/overlay/strong|color/overlay/strong
+avatar/interactive/overlay/hover|color/overlay/medium|color/overlay/medium
+avatar/interactive/silhouette|color/icon/default/placeholder|color/icon/default/placeholder
+avatar/negative/initials/background|color/background/status/error/very_light|color/background/status/error/very_light
+avatar/negative/initials/border|color/border/default/tertiary|color/border/default/tertiary
+avatar/negative/initials/text|color/text/status/error/bold|color/text/status/error/bold
+avatar/neutral/dot/background|color/background/surface/tertiary|color/background/surface/tertiary
+avatar/neutral/dot/border|color/border/default/tertiary|color/border/default/tertiary
+avatar/neutral/dot/text|color/text/neutral/very_light|color/text/neutral/very_light
+avatar/neutral/icon/background|color/background/surface/tertiary|color/background/surface/tertiary
+avatar/neutral/image-dot/border|color/overlay/subtle|color/overlay/subtle
+avatar/neutral/image-tick/border|color/overlay/subtle|color/overlay/subtle
+avatar/neutral/image/border|color/overlay/subtle|color/overlay/subtle
+avatar/neutral/initials/background|color/background/surface/secondary|color/background/surface/secondary
+avatar/neutral/initials/border|color/border/default/tertiary|color/border/default/tertiary
+avatar/neutral/initials/text|color/text/neutral/medium|color/text/neutral/medium
+avatar/notice/initials/background|color/background/status/warning/very_light|color/background/status/warning/very_light
+avatar/notice/initials/border|color/border/default/tertiary|color/border/default/tertiary
+avatar/notice/initials/text|color/text/status/warning/medium|color/text/status/warning/medium
+avatar/positive/initials/background|color/background/status/success/very_light|color/background/status/success/very_light
+avatar/positive/initials/border|color/border/default/tertiary|color/border/default/tertiary
+avatar/positive/initials/text|color/text/status/success/medium|color/text/status/success/medium
+avatar/primary/initials/background|color/background/brand/subtle|color/background/brand/subtle
+avatar/primary/initials/border|color/border/default/tertiary|color/border/default/tertiary
+avatar/primary/initials/text|color/text/brand/semi_bold|color/text/brand/semi_bold
+avatar/text/initials|color/text/neutral/subtle|color/text/neutral/subtle
+input/default/affix text|color/text/neutral/subtle|color/text/neutral/subtle
+input/default/context text|color/text/neutral/placeholder|color/text/neutral/placeholder
+input/default/help text|color/text/neutral/medium|color/text/neutral/medium
+input/default/label text|color/text/neutral/bold|color/text/neutral/bold
+input/default/leading icon|color/icon/default/tertiary|color/icon/default/tertiary
+input/default/placeholder bg|color/background/surface/primary|color/background/surface/primary
+input/default/placeholder border|color/border/default/control|color/border/default/control
+input/default/tag text|color/text/neutral/medium|color/text/neutral/medium
+input/default/trailing icon|color/icon/default/tertiary|color/icon/default/tertiary
+input/disabled/affix text|color/text/neutral/subtle|color/text/neutral/subtle
+input/disabled/context text|color/text/neutral/disabled|color/text/neutral/disabled
+input/disabled/help text|color/text/neutral/disabled|color/text/neutral/disabled
+input/disabled/label text|color/text/neutral/disabled|color/text/neutral/disabled
+input/disabled/leading icon|color/icon/default/placeholder|color/icon/default/placeholder
+input/disabled/placeholder bg|color/background/surface/disabled|color/background/surface/disabled
+input/disabled/placeholder border|color/border/default/disabled|color/border/default/disabled
+input/disabled/tag text|color/text/neutral/medium|color/text/neutral/medium
+input/disabled/trailing icon|color/icon/default/placeholder|color/icon/default/placeholder
+input/error/affix text|color/text/neutral/subtle|color/text/neutral/subtle
+input/error/context text|color/text/neutral/bold|color/text/neutral/bold
+input/error/help text|color/text/status/error/medium|color/text/status/error/medium
+input/error/label text|color/text/status/error/medium|color/text/status/error/medium
+input/error/leading icon|color/icon/status/error|color/icon/status/error
+input/error/placeholder bg|color/background/surface/primary|color/background/surface/primary
+input/error/placeholder border|color/border/status/error|color/border/status/error
+input/error/tag text|color/text/neutral/medium|color/text/neutral/medium
+input/error/trailing icon|color/icon/status/error|color/icon/status/error
+input/filled focused/affix text|color/text/neutral/subtle|color/text/neutral/subtle
+input/filled focused/context text|color/text/neutral/bold|color/text/neutral/bold
+input/filled focused/help text|color/text/neutral/medium|color/text/neutral/medium
+input/filled focused/label text|color/text/neutral/bold|color/text/neutral/bold
+input/filled focused/leading icon|color/icon/default/secondary|color/icon/default/secondary
+input/filled focused/placeholder bg|color/background/surface/primary|color/background/surface/primary
+input/filled focused/placeholder border|color/border/brand/primary|color/border/brand/primary
+input/filled focused/tag text|color/text/brand/bold|color/text/brand/bold
+input/filled focused/trailing icon|color/icon/default/secondary|color/icon/default/secondary
+input/filled/affix text|color/text/neutral/subtle|color/text/neutral/subtle
+input/filled/context text|color/text/neutral/bold|color/text/neutral/bold
+input/filled/help text|color/text/neutral/medium|color/text/neutral/medium
+input/filled/label text|color/text/neutral/bold|color/text/neutral/bold
+input/filled/leading icon|color/icon/default/tertiary|color/icon/default/tertiary
+input/filled/placeholder bg|color/background/surface/primary|color/background/surface/primary
+input/filled/placeholder border|color/border/default/control|color/border/default/control
+input/filled/tag text|color/text/brand/bold|color/text/brand/bold
+input/filled/trailing icon|color/icon/default/tertiary|color/icon/default/tertiary
+input/focus/affix text|color/text/neutral/subtle|color/text/neutral/subtle
+input/focus/context text|color/text/neutral/placeholder|color/text/neutral/placeholder
+input/focus/help text|color/text/neutral/medium|color/text/neutral/medium
+input/focus/label text|color/text/neutral/bold|color/text/neutral/bold
+input/focus/leading icon|color/icon/default/secondary|color/icon/default/secondary
+input/focus/placeholder bg|color/background/surface/primary|color/background/surface/primary
+input/focus/placeholder border|color/border/brand/primary|color/border/brand/primary
+input/focus/tag text|color/text/neutral/medium|color/text/neutral/medium
+input/focus/trailing icon|color/icon/default/secondary|color/icon/default/secondary
+input/read only/affix text|color/text/neutral/subtle|color/text/neutral/subtle
+input/read only/context text|color/text/neutral/medium|color/text/neutral/medium
+input/read only/help text|color/text/neutral/medium|color/text/neutral/medium
+input/read only/label text|color/text/neutral/bold|color/text/neutral/bold
+input/read only/leading icon|color/icon/default/tertiary|color/icon/default/tertiary
+input/read only/placeholder bg|color/background/surface/secondary|color/background/surface/secondary
+input/read only/placeholder border|color/border/default/disabled|color/border/default/disabled
+input/read only/tag text|color/text/neutral/medium|color/text/neutral/medium
+input/read only/trailing icon|color/icon/default/tertiary|color/icon/default/tertiary
+tabs/focus/ring|color/focus_ring/border/primary|color/focus_ring/border/primary
+tabs/line/indicator/active|color/border/brand/primary|color/border/brand/primary
+tabs/line/indicator/default|color/border/default/primary|color/border/default/primary
+tabs/line/indicator/hover|color/border/interactive/hover subtle|color/border/interactive/hover subtle
+tabs/list/background|color/background/surface/secondary|color/background/surface/secondary
+tabs/list/border/default|color/border/default/primary|color/border/default/primary
+tabs/trigger/background/active|color/background/surface/primary|color/background/surface/primary
+tabs/trigger/background/default|color/background/surface/tertiary|color/background/surface/tertiary
+tabs/trigger/background/hover|color/background/interactive/hover|color/background/interactive/hover
+tabs/trigger/background/pressed|color/background/brand/secondary|color/background/brand/secondary
+tabs/trigger/border/active|color/border/brand/primary|color/border/brand/primary
+tabs/trigger/border/hover|color/border/interactive/hover subtle|color/border/interactive/hover subtle
+tabs/trigger/count/background active|color/background/surface/primary|color/background/surface/primary
+tabs/trigger/count/background inactive|color/background/surface/secondary|color/background/surface/secondary
+tabs/trigger/count/text|color/text/neutral/bold|color/text/neutral/bold
+tabs/trigger/icon/active|color/icon/brand/primary|color/icon/brand/primary
+tabs/trigger/icon/default|color/icon/default/secondary|color/icon/default/secondary
+tabs/trigger/icon/disabled|color/foreground/default/disabled|color/foreground/default/disabled
+tabs/trigger/text/active|color/text/neutral/bold|color/text/neutral/bold
+tabs/trigger/text/default|color/text/neutral/very_light|color/text/neutral/very_light
+tabs/trigger/text/disabled|color/text/neutral/disabled|color/text/neutral/disabled
+tabs/trigger/text/hover|color/text/neutral/bold|color/text/neutral/bold

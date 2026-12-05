@@ -6,13 +6,15 @@ import { Avatar } from "@/components/fincaree/avatar";
 import { Badge } from "@/components/fincaree/badge";
 import { Tag } from "@/components/fincaree/tag";
 import {
+  type BoardView,
+  stageNote,
   MeetingRecord,
   MeetingStatus,
   StatusBadgeColor,
   STATUS_COLORS,
   STATUS_LABELS,
 } from "./data";
-import { Video, Phone, Users, Calendar, AlertTriangle, ArrowRight, Sparkles } from "lucide-react";
+import { Calendar, AlertTriangle, ArrowRight, Sparkles } from "lucide-react";
 
 /* ============================================================
    Meeting Card — board column card. Same card anatomy as the
@@ -42,12 +44,6 @@ const ACCENTS: Record<StatusBadgeColor, { glow: string }> = {
   "gray-blue": { glow: "rgba(0, 0, 0, 0.12)" },
 };
 
-const MODE_ICON: Record<MeetingRecord["mode"], React.ReactNode> = {
-  Video: <Video size={13} strokeWidth={1.75} className="text-[var(--icon-tertiary)] shrink-0" />,
-  "In-person": <Users size={13} strokeWidth={1.75} className="text-[var(--icon-tertiary)] shrink-0" />,
-  Phone: <Phone size={13} strokeWidth={1.75} className="text-[var(--icon-tertiary)] shrink-0" />,
-};
-
 function dueLabel(urgency: MeetingRecord["urgency"], status: MeetingStatus): { text: string; urgent: boolean } | null {
   if (urgency === "urgent") return { text: "Today / Tomorrow", urgent: true };
   if (urgency === "soon") return { text: "Due Soon", urgent: false };
@@ -55,8 +51,10 @@ function dueLabel(urgency: MeetingRecord["urgency"], status: MeetingStatus): { t
   return null;
 }
 
-export function MeetingCard({ meeting, onClick }: { meeting: MeetingRecord; onClick: (m: MeetingRecord) => void }) {
-  const due = dueLabel(meeting.urgency, meeting.status);
+export function MeetingCard({ meeting, view, onClick }: { meeting: MeetingRecord; view: BoardView; onClick: (m: MeetingRecord) => void }) {
+  // "Due today" only means something while the meeting is still ahead.
+  const due = view === "pipeline" ? dueLabel(meeting.urgency, meeting.status) : null;
+  const note = stageNote(meeting, view);
   const accent = ACCENTS[statusColor(meeting.status)];
   const pendingActions = meeting.actionItems.filter((a) => a.status !== "completed").length;
 
@@ -101,39 +99,38 @@ export function MeetingCard({ meeting, onClick }: { meeting: MeetingRecord; onCl
       <div className="h-px bg-[var(--border-tertiary)]" />
 
       {/* Body */}
-      <div className="px-4 pt-3 pb-3 flex flex-col gap-2.5 flex-1">
-        <div className="flex items-center gap-2 text-[13px] text-[var(--text-secondary)]">
-          {MODE_ICON[meeting.mode]}
-          <span className="font-medium">{meeting.mode}</span>
-          <span className="text-[var(--text-tertiary)]">·</span>
-          <Calendar size={13} strokeWidth={1.75} className="text-[var(--icon-tertiary)] shrink-0" />
-          <span>{meeting.dateLabel}</span>
+      <div className="px-4 py-3 flex flex-col gap-2.5 flex-1">
+        {/* When, and where it stands */}
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2 text-[13px] text-[var(--text-secondary)] min-w-0">
+            <Calendar size={14} strokeWidth={1.75} className="text-[var(--icon-tertiary)] shrink-0" />
+            <span className="truncate">{meeting.dateLabel}</span>
+          </div>
+          <Badge color={statusColor(meeting.status)} leadingIcon="dot" size="sm" className="shrink-0">
+            {STATUS_LABELS[meeting.status]}
+          </Badge>
         </div>
 
-        {meeting.alerts.length > 0 && (
+        {note && <p className="text-xs leading-snug text-[var(--text-tertiary)]">{note}</p>}
+
+        {(meeting.alerts.length > 0 || pendingActions > 0) && (
           <div className="flex items-center gap-1.5 flex-wrap">
             {meeting.alerts.slice(0, 2).map((alert, i) => (
               <Tag key={i} color="error" size="sm" icon={<AlertTriangle size={10} strokeWidth={2} />}>
                 <span className="truncate max-w-[110px]">{alert}</span>
               </Tag>
             ))}
+            {pendingActions > 0 && (
+              <Tag color="brand" size="sm">
+                {pendingActions} open action{pendingActions > 1 ? "s" : ""}
+              </Tag>
+            )}
           </div>
         )}
 
-        <div className="flex items-center justify-between gap-2">
-          <Badge color={statusColor(meeting.status)} leadingIcon="dot" size="sm">
-            {STATUS_LABELS[meeting.status]}
-          </Badge>
-          {pendingActions > 0 && (
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold text-[var(--text-brand-primary)] bg-[var(--bg-brand-subtle)]">
-              {pendingActions} open action{pendingActions > 1 ? "s" : ""}
-            </span>
-          )}
-        </div>
-
         {meeting.briefPoints.length > 0 && (
-          <div className="inline-flex items-start gap-1.5 px-2.5 py-1.5 rounded-[6px] bg-[var(--bg-secondary)] w-fit max-w-full">
-            <Sparkles size={11} strokeWidth={2} className="text-[var(--icon-brand-primary)] shrink-0 mt-0.5" />
+          <div className="flex items-start gap-1.5 px-2.5 py-2 rounded-[8px] bg-[var(--bg-secondary)]">
+            <Sparkles size={12} strokeWidth={2} className="text-[var(--icon-brand-primary)] shrink-0 mt-0.5" />
             <span className="text-[12px] text-[var(--text-secondary)] leading-snug line-clamp-2">
               {meeting.briefPoints[0]}
             </span>

@@ -1,0 +1,214 @@
+badge/blue/background|color/background/status/info/very_light|color/background/status/info/very_light
+badge/blue/border|color/border/status/info subtle|color/border/status/info subtle
+badge/blue/dot|color/icon/status/info|color/icon/status/info
+badge/blue/icon|color/text/status/info/bold|color/text/status/info/bold
+badge/blue/text|color/text/status/info/bold|color/text/status/info/bold
+badge/brand/background|color/background/brand/subtle|color/background/brand/subtle
+badge/brand/border|color/border/brand/tint|color/border/brand/tint
+badge/brand/dot|color/icon/brand/primary|color/icon/brand/primary
+badge/brand/icon|color/text/brand/semi_bold|color/text/brand/semi_bold
+badge/brand/text|color/text/brand/semi_bold|color/text/brand/semi_bold
+badge/error/background|color/background/status/error/very_light|color/background/status/error/very_light
+badge/error/border|color/border/status/error subtle|color/border/status/error subtle
+badge/error/dot|color/icon/status/error|color/icon/status/error
+badge/error/icon|color/text/status/error/bold|color/text/status/error/bold
+badge/error/text|color/text/status/error/bold|color/text/status/error/bold
+badge/grey/background|color/background/surface/secondary|color/background/surface/secondary
+badge/grey/border|color/border/default/secondary|color/border/default/secondary
+badge/grey/dot|color/icon/default/tertiary|color/icon/default/tertiary
+badge/grey/icon|color/text/neutral/medium|color/text/neutral/medium
+badge/grey/text|color/text/neutral/medium|color/text/neutral/medium
+badge/success/background|color/background/status/success/very_light|color/background/status/success/very_light
+badge/success/border|color/border/status/success subtle|color/border/status/success subtle
+badge/success/dot|color/icon/status/success|color/icon/status/success
+badge/success/icon|color/text/status/success/medium|color/text/status/success/medium
+badge/success/text|color/text/status/success/medium|color/text/status/success/medium
+badge/warning/background|color/background/status/warning/very_light|color/background/status/warning/very_light
+badge/warning/border|color/border/status/warning subtle|color/border/status/warning subtle
+badge/warning/dot|color/icon/status/warning strong|color/icon/status/warning strong
+badge/warning/icon|color/text/status/warning/medium|color/text/status/warning/medium
+badge/warning/text|color/text/status/warning/medium|color/text/status/warning/medium
+buttongroup/brand/primary/default/background|color/background/brand/primary|color/background/brand/primary
+buttongroup/brand/primary/default/icon|color/icon/on brand/primary|color/icon/on brand/primary
+buttongroup/brand/primary/default/text|color/text/on_brand/default|color/text/on_brand/default
+buttongroup/brand/primary/disabled/background|color/background/surface/disabled|color/background/surface/disabled
+buttongroup/brand/primary/disabled/icon|color/icon/default/disabled|color/icon/default/disabled
+buttongroup/brand/primary/disabled/text|color/text/neutral/disabled|color/text/neutral/disabled
+buttongroup/brand/primary/hover/background|color/background/brand/hover|color/background/brand/hover
+buttongroup/brand/primary/hover/icon|color/icon/on brand/primary|color/icon/on brand/primary
+buttongroup/brand/primary/hover/text|color/text/on_brand/default|color/text/on_brand/default
+buttongroup/brand/secondary/default/background|color/background/surface/primary|color/background/surface/primary
+buttongroup/brand/secondary/default/border|color/border/default/secondary|color/border/default/secondary
+buttongroup/brand/secondary/default/icon|color/icon/default/tertiary|color/icon/default/tertiary
+buttongroup/brand/secondary/default/text|color/text/neutral/subtle|color/text/neutral/subtle
+buttongroup/brand/secondary/disabled/background|color/background/surface/canvas|color/background/surface/canvas
+buttongroup/brand/secondary/disabled/border|color/border/default/tertiary|color/border/default/tertiary
+buttongroup/brand/secondary/disabled/icon|color/icon/default/disabled|color/icon/default/disabled
+buttongroup/brand/secondary/disabled/text|color/text/neutral/disabled|color/text/neutral/disabled
+buttongroup/brand/secondary/hover/background|color/background/surface/secondary|color/background/surface/secondary
+buttongroup/brand/secondary/hover/border|color/border/interactive/hover|color/border/interactive/hover
+buttongroup/brand/secondary/hover/icon|color/icon/default/secondary|color/icon/default/secondary
+buttongroup/brand/secondary/hover/text|color/text/neutral/bold|color/text/neutral/bold
+buttongroup/brand/tertiary/default/border|color/border/default/secondary|color/border/default/secondary
+buttongroup/brand/tertiary/default/icon|color/icon/default/tertiary|color/icon/default/tertiary
+buttongroup/brand/tertiary/default/text|color/text/neutral/subtle|color/text/neutral/subtle
+buttongroup/brand/tertiary/disabled/border|color/border/default/tertiary|color/border/default/tertiary
+buttongroup/brand/tertiary/disabled/icon|color/icon/default/disabled|color/icon/default/disabled
+buttongroup/brand/tertiary/disabled/text|color/text/neutral/disabled|color/text/neutral/disabled
+buttongroup/brand/tertiary/hover/background|color/background/surface/canvas|color/background/surface/canvas
+buttongroup/brand/tertiary/hover/border|color/border/interactive/hover|color/border/interactive/hover
+buttongroup/brand/tertiary/hover/icon|color/icon/default/primary|color/icon/default/primary
+buttongroup/brand/tertiary/hover/text|color/text/neutral/semi_bold|color/text/neutral/semi_bold
+buttongroup/destructive/primary/default/background|color/background/status/error/medium|color/background/status/error/medium
+buttongroup/destructive/primary/default/icon|color/icon/on status/error|color/icon/on status/error
+buttongroup/destructive/primary/default/text|color/text/on_brand/default|color/text/on_brand/default
+buttongroup/destructive/primary/disabled/background|color/background/status/error/subtle|color/background/status/error/subtle
+buttongroup/destructive/primary/disabled/icon|color/text/status/error/bold|color/text/status/error/bold
+buttongroup/destructive/primary/disabled/text|color/text/status/error/bold|color/text/status/error/bold
+buttongroup/destructive/primary/hover/background|color/background/status/error/bold|color/background/status/error/bold
+buttongroup/destructive/primary/hover/icon|color/icon/on status/error|color/icon/on status/error
+buttongroup/destructive/primary/hover/text|color/text/on_brand/default|color/text/on_brand/default
+buttongroup/destructive/secondary/default/background|color/background/status/error/light|color/background/status/error/light
+buttongroup/destructive/secondary/default/border|color/border/status/error|color/border/status/error
+buttongroup/destructive/secondary/default/icon|color/icon/status/error|color/icon/status/error
+buttongroup/destructive/secondary/default/text|color/text/status/error/medium|color/text/status/error/medium
+buttongroup/destructive/secondary/disabled/background|color/background/surface/canvas|color/background/surface/canvas
+buttongroup/destructive/secondary/disabled/border|color/border/default/tertiary|color/border/default/tertiary
+buttongroup/destructive/secondary/disabled/icon|color/icon/default/disabled|color/icon/default/disabled
+buttongroup/destructive/secondary/disabled/text|color/text/neutral/disabled|color/text/neutral/disabled
+buttongroup/destructive/secondary/hover/background|color/background/status/error/subtle|color/background/status/error/subtle
+buttongroup/destructive/secondary/hover/border|color/border/status/error|color/border/status/error
+buttongroup/destructive/secondary/hover/icon|color/icon/status/error hover|color/icon/status/error hover
+buttongroup/destructive/secondary/hover/text|color/text/status/error/medium|color/text/status/error/medium
+buttongroup/destructive/tertiary/default/border|color/border/status/error|color/border/status/error
+buttongroup/destructive/tertiary/default/icon|color/icon/status/error|color/icon/status/error
+buttongroup/destructive/tertiary/default/text|color/text/status/error/medium|color/text/status/error/medium
+buttongroup/destructive/tertiary/disabled/border|color/border/default/tertiary|color/border/default/tertiary
+buttongroup/destructive/tertiary/disabled/icon|color/icon/default/disabled|color/icon/default/disabled
+buttongroup/destructive/tertiary/disabled/text|color/text/neutral/disabled|color/text/neutral/disabled
+buttongroup/destructive/tertiary/hover/background|color/background/status/error/very_light|color/background/status/error/very_light
+buttongroup/destructive/tertiary/hover/border|color/border/status/error|color/border/status/error
+buttongroup/destructive/tertiary/hover/icon|color/icon/status/error hover|color/icon/status/error hover
+buttongroup/destructive/tertiary/hover/text|color/text/status/error/medium|color/text/status/error/medium
+buttongroup/positive/primary/default/background|color/background/status/success/bold|color/background/status/success/bold
+buttongroup/positive/primary/default/icon|color/icon/inverse/primary|color/icon/inverse/primary
+buttongroup/positive/primary/default/text|color/text/inverse/default|color/text/inverse/default
+buttongroup/positive/primary/disabled/background|color/background/status/success/subtle|color/background/status/success/subtle
+buttongroup/positive/primary/disabled/icon|color/text/status/success/bold|color/text/status/success/bold
+buttongroup/positive/primary/disabled/text|color/text/status/success/bold|color/text/status/success/bold
+buttongroup/positive/primary/hover/background|color/background/status/success/extra_bold|color/background/status/success/extra_bold
+buttongroup/positive/primary/hover/icon|color/icon/inverse/primary|color/icon/inverse/primary
+buttongroup/positive/primary/hover/text|color/text/inverse/default|color/text/inverse/default
+buttongroup/positive/secondary/default/background|color/background/status/success/light|color/background/status/success/light
+buttongroup/positive/secondary/default/border|color/border/status/success|color/border/status/success
+buttongroup/positive/secondary/default/icon|color/icon/status/success|color/icon/status/success
+buttongroup/positive/secondary/default/text|color/text/status/success/bold|color/text/status/success/bold
+buttongroup/positive/secondary/disabled/background|color/background/surface/canvas|color/background/surface/canvas
+buttongroup/positive/secondary/disabled/border|color/border/default/tertiary|color/border/default/tertiary
+buttongroup/positive/secondary/disabled/icon|color/icon/default/disabled|color/icon/default/disabled
+buttongroup/positive/secondary/disabled/text|color/text/neutral/disabled|color/text/neutral/disabled
+buttongroup/positive/secondary/hover/background|color/background/status/success/subtle|color/background/status/success/subtle
+buttongroup/positive/secondary/hover/border|color/border/status/success|color/border/status/success
+buttongroup/positive/secondary/hover/icon|color/icon/status/success|color/icon/status/success
+buttongroup/positive/secondary/hover/text|color/text/status/success/bold|color/text/status/success/bold
+buttongroup/positive/tertiary/default/border|color/border/status/success|color/border/status/success
+buttongroup/positive/tertiary/default/icon|color/icon/status/success|color/icon/status/success
+buttongroup/positive/tertiary/default/text|color/text/status/success/bold|color/text/status/success/bold
+buttongroup/positive/tertiary/disabled/border|color/border/default/tertiary|color/border/default/tertiary
+buttongroup/positive/tertiary/disabled/icon|color/icon/default/disabled|color/icon/default/disabled
+buttongroup/positive/tertiary/disabled/text|color/text/neutral/disabled|color/text/neutral/disabled
+buttongroup/positive/tertiary/hover/background|color/background/status/success/very_light|color/background/status/success/very_light
+buttongroup/positive/tertiary/hover/border|color/border/status/success|color/border/status/success
+buttongroup/positive/tertiary/hover/icon|color/icon/status/success|color/icon/status/success
+buttongroup/positive/tertiary/hover/text|color/text/status/success/bold|color/text/status/success/bold
+buttongroup/white/primary/default/background|color/overlay/white/24|color/overlay/white/24
+buttongroup/white/primary/default/border|color/overlay/white/24|color/overlay/white/24
+buttongroup/white/primary/default/icon|color/icon/inverse/primary|color/icon/inverse/primary
+buttongroup/white/primary/default/text|color/text/inverse/default|color/text/inverse/default
+buttongroup/white/primary/disabled/background|color/overlay/white/8|color/overlay/white/8
+buttongroup/white/primary/disabled/border|color/overlay/white/24|color/overlay/white/24
+buttongroup/white/primary/disabled/icon|color/overlay/white/40|color/overlay/white/40
+buttongroup/white/primary/disabled/text|color/overlay/white/40|color/overlay/white/40
+buttongroup/white/primary/hover/background|color/overlay/white/24|color/overlay/white/24
+buttongroup/white/primary/hover/border|color/overlay/white/24|color/overlay/white/24
+buttongroup/white/primary/hover/icon|color/icon/inverse/primary|color/icon/inverse/primary
+buttongroup/white/primary/hover/text|color/text/inverse/default|color/text/inverse/default
+buttongroup/white/secondary/default/background|color/overlay/white/8|color/overlay/white/8
+buttongroup/white/secondary/default/border|color/overlay/white/40|color/overlay/white/40
+buttongroup/white/secondary/default/icon|color/icon/inverse/primary|color/icon/inverse/primary
+buttongroup/white/secondary/default/text|color/text/inverse/default|color/text/inverse/default
+buttongroup/white/secondary/disabled/background|color/overlay/white/4|color/overlay/white/4
+buttongroup/white/secondary/disabled/border|color/overlay/white/16|color/overlay/white/16
+buttongroup/white/secondary/disabled/icon|color/overlay/white/40|color/overlay/white/40
+buttongroup/white/secondary/disabled/text|color/overlay/white/40|color/overlay/white/40
+buttongroup/white/secondary/hover/background|color/overlay/white/16|color/overlay/white/16
+buttongroup/white/secondary/hover/border|color/overlay/white/40|color/overlay/white/40
+buttongroup/white/secondary/hover/icon|color/icon/inverse/primary|color/icon/inverse/primary
+buttongroup/white/secondary/hover/text|color/text/inverse/default|color/text/inverse/default
+buttongroup/white/tertiary/default/icon|color/icon/inverse/primary|color/icon/inverse/primary
+buttongroup/white/tertiary/default/text|color/text/inverse/default|color/text/inverse/default
+buttongroup/white/tertiary/disabled/icon|color/overlay/white/40|color/overlay/white/40
+buttongroup/white/tertiary/disabled/text|color/overlay/white/40|color/overlay/white/40
+buttongroup/white/tertiary/hover/background|color/overlay/white/8|color/overlay/white/8
+buttongroup/white/tertiary/hover/icon|color/icon/inverse/primary|color/icon/inverse/primary
+buttongroup/white/tertiary/hover/text|color/text/inverse/default|color/text/inverse/default
+checkbox/checked/default/background|color/background/brand/primary|color/background/brand/primary
+checkbox/checked/default/border|color/border/brand/primary|color/border/brand/primary
+checkbox/checked/default/icon|color/icon/on brand/primary|color/icon/on brand/primary
+checkbox/checked/disabled/background|color/background/surface/disabled|color/background/surface/disabled
+checkbox/checked/disabled/border|color/border/default/disabled|color/border/default/disabled
+checkbox/checked/disabled/icon|color/icon/default/disabled|color/icon/default/disabled
+checkbox/checked/hover/background|color/background/brand/active|color/background/brand/active
+checkbox/checked/hover/border|color/border/brand/active|color/border/brand/active
+checkbox/checked/hover/icon|color/icon/on brand/primary|color/icon/on brand/primary
+checkbox/checked/pressed/background|color/background/brand/pressed|color/background/brand/pressed
+checkbox/checked/pressed/border|color/border/brand/pressed|color/border/brand/pressed
+checkbox/checked/pressed/icon|color/icon/on brand/primary|color/icon/on brand/primary
+checkbox/intermediate/default/background|color/background/brand/primary|color/background/brand/primary
+checkbox/intermediate/default/border|color/border/brand/primary|color/border/brand/primary
+checkbox/intermediate/default/icon|color/icon/on brand/primary|color/icon/on brand/primary
+checkbox/intermediate/disabled/background|color/background/surface/disabled|color/background/surface/disabled
+checkbox/intermediate/disabled/border|color/border/default/disabled|color/border/default/disabled
+checkbox/intermediate/disabled/icon|color/icon/default/disabled|color/icon/default/disabled
+checkbox/intermediate/hover/background|color/background/brand/active|color/background/brand/active
+checkbox/intermediate/hover/border|color/border/brand/active|color/border/brand/active
+checkbox/intermediate/hover/icon|color/icon/on brand/primary|color/icon/on brand/primary
+checkbox/intermediate/pressed/background|color/background/brand/pressed|color/background/brand/pressed
+checkbox/intermediate/pressed/border|color/border/brand/pressed|color/border/brand/pressed
+checkbox/intermediate/pressed/icon|color/icon/on brand/primary|color/icon/on brand/primary
+checkbox/unchecked/default/background|color/background/surface/primary|color/background/surface/primary
+checkbox/unchecked/default/border|color/border/default/primary|color/border/default/primary
+checkbox/unchecked/default/icon|color/icon/default/primary|color/icon/default/primary
+checkbox/unchecked/disabled/background|color/background/surface/disabled|color/background/surface/disabled
+checkbox/unchecked/disabled/border|color/border/default/disabled|color/border/default/disabled
+checkbox/unchecked/disabled/icon|color/icon/default/disabled|color/icon/default/disabled
+checkbox/unchecked/hover/background|color/background/interactive/hover|color/background/interactive/hover
+checkbox/unchecked/hover/border|color/border/interactive/hover|color/border/interactive/hover
+checkbox/unchecked/hover/icon|color/icon/default/placeholder|color/icon/default/placeholder
+checkbox/unchecked/pressed/background|color/background/interactive/active|color/background/interactive/active
+checkbox/unchecked/pressed/border|color/border/interactive/active|color/border/interactive/active
+checkbox/unchecked/pressed/icon|color/border/interactive/active|color/border/interactive/active
+radio/checked/default/background|color/background/brand/primary|color/background/brand/primary
+radio/checked/default/border|color/border/brand/primary|color/border/brand/primary
+radio/checked/default/icon|color/icon/on brand/primary|color/icon/on brand/primary
+radio/checked/disabled/background|color/background/surface/disabled|color/background/surface/disabled
+radio/checked/disabled/border|color/border/default/disabled|color/border/default/disabled
+radio/checked/disabled/icon|color/icon/default/disabled|color/icon/default/disabled
+radio/checked/hover/background|color/background/brand/active|color/background/brand/active
+radio/checked/hover/border|color/border/brand/active|color/border/brand/active
+radio/checked/hover/icon|color/icon/on brand/primary|color/icon/on brand/primary
+radio/checked/pressed/background|color/background/brand/pressed|color/background/brand/pressed
+radio/checked/pressed/border|color/border/brand/pressed|color/border/brand/pressed
+radio/checked/pressed/icon|color/icon/on brand/primary|color/icon/on brand/primary
+radio/unchecked/default/background|color/background/surface/primary|color/background/surface/primary
+radio/unchecked/default/border|color/border/default/primary|color/border/default/primary
+radio/unchecked/default/icon|color/icon/default/primary|color/icon/default/primary
+radio/unchecked/disabled/background|color/background/surface/disabled|color/background/surface/disabled
+radio/unchecked/disabled/border|color/border/default/disabled|color/border/default/disabled
+radio/unchecked/disabled/icon|color/icon/default/disabled|color/icon/default/disabled
+radio/unchecked/hover/background|color/background/interactive/hover|color/background/interactive/hover
+radio/unchecked/hover/border|color/border/interactive/hover|color/border/interactive/hover
+radio/unchecked/hover/icon|color/icon/default/placeholder|color/icon/default/placeholder
+radio/unchecked/pressed/background|color/background/interactive/active|color/background/interactive/active
+radio/unchecked/pressed/border|color/border/interactive/active|color/border/interactive/active
+radio/unchecked/pressed/icon|color/border/interactive/active|color/border/interactive/active

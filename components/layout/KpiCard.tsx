@@ -41,7 +41,8 @@ const EMPHASIS = {
 interface KpiCardProps {
   icon: React.ReactNode;
   label: string;
-  value: string;
+  /** The big number. A node, so a page can animate it (CountUp). */
+  value: React.ReactNode;
   /** One line under the value: what it's out of, or what's next. */
   detail?: string;
   cta?: string;

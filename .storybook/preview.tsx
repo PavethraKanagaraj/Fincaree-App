@@ -75,6 +75,10 @@ const preview: Preview = {
       },
     },
     layout: 'centered',
+    options: {
+      // Sidebar order; anything not listed follows in its default order.
+      storySort: { order: ['Introduction', 'Tokens', ['Primitives', 'Semantics', 'Components'], 'Components'] },
+    },
   },
 };
 

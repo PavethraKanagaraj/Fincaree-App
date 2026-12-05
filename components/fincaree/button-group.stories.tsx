@@ -1,8 +1,7 @@
 import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { ArrowLeft, ArrowRight, Columns3, LayoutGrid, List, Plus } from "lucide-react";
-import { ButtonGroup, type ButtonGroupOption } from "./button-group";
-import { ButtonGroupItem, type ButtonGroupItemIconType } from "./button-group-item";
+import { ButtonGroup, type ButtonGroupColor, type ButtonGroupHierarchy, type ButtonGroupOption } from "./button-group";
 
 /* Icons follow the icon system: MD (20px) at Regular (1.5), as in Figma. */
 const ICON = (C: typeof Plus) => <C size={20} strokeWidth={1.5} />;
@@ -14,84 +13,81 @@ const TEXT: ButtonGroupOption[] = [
 ];
 
 const meta = {
-  title: "Fincaree/Button Group",
+  title: "Components/Button Group",
   component: ButtonGroup,
   parameters: {
     docs: {
       description: {
         component:
-          "Figma: Button group (9971:2358), built from _Button group base (Current × Icon × State). A single-select segmented control — each item is a toggle button (`aria-pressed`). Pass `value` + `onChange` to control it, or `defaultValue` to let it manage itself. Colours come from the `--btn-group-*` tokens.",
+          "Figma: optimized-DS-Master-File, page button Group (9971:2269). Variant (hierarchy × colour), State (disabled, loading) and Category (label, leading icon, icon only) per the ButtonGroup set; segment Position (left, middle, right, single) comes from the order. Selected segments use the colour's Primary style. Colours come from the buttongroup/* tokens.",
       },
     },
   },
   args: {
     options: TEXT,
     defaultValue: "week",
+    hierarchy: "secondary",
+    color: "brand",
     disabled: false,
-    "aria-label": "Date range",
+    loading: false,
+    "aria-label": "Period",
   },
   argTypes: {
-    value: { control: false },
-    onChange: { action: "change" },
+    hierarchy: { control: "inline-radio", options: ["primary", "secondary", "tertiary"] },
+    color: { control: "inline-radio", options: ["brand", "destructive", "positive", "white"] },
   },
 } satisfies Meta<typeof ButtonGroup>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/* ── Figma "Icon" variants ── */
-
 export const Text: Story = {};
 
 export const LeadingIcon: Story = {
   args: {
-    "aria-label": "View",
-    defaultValue: "board",
     options: [
-      { value: "board", label: "Board", icon: ICON(Columns3), iconType: "leading" },
-      { value: "list", label: "List", icon: ICON(List), iconType: "leading" },
-      { value: "grid", label: "Grid", icon: ICON(LayoutGrid), iconType: "leading" },
+      { value: "list", label: "List", icon: ICON(List) },
+      { value: "grid", label: "Grid", icon: ICON(LayoutGrid) },
+      { value: "columns", label: "Columns", icon: ICON(Columns3) },
     ],
-  },
-};
-
-/** The dot is a fixed success-green "has activity" marker, not a per-option status colour. */
-export const Dot: Story = {
-  args: {
-    "aria-label": "Activity",
-    defaultValue: "today",
-    options: [
-      { value: "today", label: "Today", iconType: "dot" },
-      { value: "week", label: "This week", iconType: "dot" },
-      { value: "month", label: "This month", iconType: "dot" },
-    ],
+    defaultValue: "grid",
   },
 };
 
 export const IconOnly: Story = {
   args: {
-    "aria-label": "Navigate",
-    defaultValue: undefined,
     options: [
-      { value: "prev", icon: ICON(ArrowLeft), iconType: "only", "aria-label": "Previous" },
-      { value: "add", icon: ICON(Plus), iconType: "only", "aria-label": "Add" },
-      { value: "next", icon: ICON(ArrowRight), iconType: "only", "aria-label": "Next" },
+      { value: "prev", icon: ICON(ArrowLeft), "aria-label": "Previous" },
+      { value: "add", icon: ICON(Plus), "aria-label": "Add" },
+      { value: "next", icon: ICON(ArrowRight), "aria-label": "Next" },
+    ],
+    defaultValue: "add",
+    "aria-label": "Actions",
+  },
+};
+
+export const Primary: Story = { args: { hierarchy: "primary" } };
+export const Tertiary: Story = { args: { hierarchy: "tertiary" } };
+export const Destructive: Story = { args: { color: "destructive", hierarchy: "primary" } };
+export const Positive: Story = { args: { color: "positive", hierarchy: "secondary" } };
+export const White: Story = {
+  args: { color: "white", hierarchy: "secondary" },
+  parameters: { backgrounds: { default: "dark" } },
+};
+
+export const Disabled: Story = { args: { disabled: true } };
+export const Loading: Story = { args: { loading: true } };
+
+export const DisabledOption: Story = {
+  args: {
+    options: [
+      { value: "day", label: "Day" },
+      { value: "week", label: "Week", disabled: true },
+      { value: "month", label: "Month" },
     ],
   },
 };
 
-/* ── States ── */
-
-export const Disabled: Story = { args: { disabled: true } };
-
-export const DisabledOption: Story = {
-  name: "Disabled option",
-  args: {
-    options: [TEXT[0]!, TEXT[1]!, { ...TEXT[2]!, disabled: true }],
-  },
-};
-
-/** Controlled — the parent owns the value, as the pagination in MeetingTable does. */
 export const Controlled: Story = {
   render: function Render(args) {
     const [page, setPage] = useState("2");
@@ -113,54 +109,36 @@ export const Controlled: Story = {
   },
 };
 
-/* ── Matrix (visual regression coverage for Chromatic) ──
-   Hover and focus need a pointer or keyboard, so they're tested by
-   interaction; the static states are all here. */
+/* ── Matrix: hierarchy × colour, with the static states ── */
 
-const ICON_TYPES: { type: ButtonGroupItemIconType; label: string }[] = [
-  { type: "none", label: "Text" },
-  { type: "leading", label: "Leading icon" },
-  { type: "dot", label: "Dot" },
-  { type: "only", label: "Icon only" },
-];
-const STATES = [
-  { label: "Default", current: false, disabled: false },
-  { label: "Current", current: true, disabled: false },
-  { label: "Disabled", current: false, disabled: true },
-  { label: "Current + disabled", current: true, disabled: true },
-];
+const HIERARCHIES: ButtonGroupHierarchy[] = ["primary", "secondary", "tertiary"];
+const COLORS: ButtonGroupColor[] = ["brand", "destructive", "positive", "white"];
 const cell = { padding: "8px 24px 8px 0", fontSize: 12, color: "var(--text-tertiary)", textAlign: "left" } as const;
 
 export const Matrix: Story = {
-  name: "Matrix · Items",
-  parameters: { layout: "padded" },
   render: () => (
     <table style={{ borderCollapse: "collapse" }}>
       <thead>
         <tr>
-          <th scope="col" style={{ ...cell, fontWeight: 600 }}>Icon</th>
-          {STATES.map((s) => (
-            <th key={s.label} scope="col" style={{ ...cell, fontWeight: 600 }}>{s.label}</th>
+          <th style={cell}>Hierarchy · colour</th>
+          {COLORS.map((c) => (
+            <th key={c} style={cell}>{c}</th>
           ))}
         </tr>
       </thead>
       <tbody>
-        {ICON_TYPES.map(({ type, label }) => (
-          <tr key={type}>
-            <th scope="row" style={{ ...cell, fontWeight: 600 }}>{label}</th>
-            {STATES.map((s) => (
-              <td key={s.label} style={cell}>
-                {/* One item in its own group frame, as Figma shows the base */}
-                <div className="fc-btn-group">
-                  <ButtonGroupItem
-                    iconType={type}
-                    label="Text"
-                    icon={type === "leading" || type === "only" ? ICON(Plus) : undefined}
-                    aria-label={type === "only" ? "Add" : undefined}
-                    isCurrent={s.current}
-                    disabled={s.disabled}
-                  />
-                </div>
+        {HIERARCHIES.map((h) => (
+          <tr key={h}>
+            <td style={cell}>{h}</td>
+            {COLORS.map((c) => (
+              <td key={c} style={{ padding: "8px 24px 8px 0" }}>
+                <ButtonGroup
+                  hierarchy={h}
+                  color={c}
+                  defaultValue="week"
+                  aria-label={`${h} ${c}`}
+                  options={TEXT}
+                />
               </td>
             ))}
           </tr>
@@ -168,17 +146,15 @@ export const Matrix: Story = {
       </tbody>
     </table>
   ),
+  parameters: { layout: "padded" },
 };
 
-export const AllGroups: Story = {
-  name: "Matrix · Groups",
-  parameters: { layout: "padded" },
+export const AllStates: Story = {
   render: () => (
     <div style={{ display: "flex", flexDirection: "column", gap: 16, alignItems: "flex-start" }}>
-      <ButtonGroup aria-label="Date range" options={TEXT} defaultValue="day" />
-      <ButtonGroup aria-label="View" options={LeadingIcon.args!.options!} defaultValue="list" />
-      <ButtonGroup aria-label="Status" options={Dot.args!.options!} defaultValue="scheduled" />
-      <ButtonGroup aria-label="Navigate" options={IconOnly.args!.options!} />
+      <ButtonGroup aria-label="Default" defaultValue="week" options={TEXT} />
+      <ButtonGroup aria-label="Disabled" disabled defaultValue="week" options={TEXT} />
+      <ButtonGroup aria-label="Loading" loading defaultValue="week" options={TEXT} />
     </div>
   ),
 };

@@ -3,7 +3,7 @@
 /**
  * Fincaree Radio Component
  *
- * Figma source: E3iIKwdE2far5TdrPYla2z  node: 10066:970
+ * Figma source: E5zafpV6OaItL3sqbbHjSP  node: 13621:3595 ("Radio base", page checkbox & radio button)
  * Variants: size (sm / md), checked, disabled
  * States are handled via CSS data attributes — no inline styles.
  *
@@ -16,32 +16,32 @@ import { cn } from '@/lib/utils'
 export interface RadioProps
   extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'size' | 'type'> {
   size?: 'sm' | 'md'
+  /** Optional label content, rendered after the control inside its <label> */
+  children?: React.ReactNode
 }
 
 export const Radio = React.forwardRef<HTMLInputElement, RadioProps>(
-  ({ className, size = 'md', checked, disabled, ...props }, ref) => {
-    const state = checked ? 'checked' : 'unchecked'
-
+  ({ className, size = 'md', disabled, children, ...props }, ref) => {
+    // The native input drives every visual state through CSS (:checked, :disabled,
+    // :focus-visible), so clicks, keyboard arrows and other radios in the same
+    // `name` group all update the drawing without any React state.
     return (
       <label className={cn('fc-checkbox-root', className)}>
         <input
           type="radio"
           ref={ref}
-          checked={checked}
           disabled={disabled}
-          className="sr-only"
+          className="fc-radio-input sr-only"
           {...props}
         />
         <span
           className={cn('fc-radio-control', `fc-radio-${size}`)}
-          data-state={state}
           data-disabled={disabled || undefined}
           aria-hidden="true"
         >
-          {state === 'checked' && (
-            <span className={cn('fc-radio-indicator', `fc-radio-${size}`)} />
-          )}
+          <span className={cn('fc-radio-indicator', `fc-radio-${size}`)} />
         </span>
+        {children}
       </label>
     )
   }

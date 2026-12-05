@@ -3,7 +3,7 @@
 import { useMemo, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/fincaree/button";
-import { ButtonGroup } from "@/components/fincaree/button-group";
+import { SegmentControl } from "@/components/fincaree/segment-control";
 import {
   Report,
   AIFlagType,
@@ -233,7 +233,7 @@ export function WorkPlan({
       <div className="flex items-center justify-between mb-3">
         <h2 className="text-sm font-semibold text-[var(--text-primary)]">My Work Plan</h2>
         <div className="flex items-center gap-2">
-          <ButtonGroup
+          <SegmentControl size="sm"
             options={[
               { value: "today", label: "Today" },
               { value: "week", label: "This Week" },

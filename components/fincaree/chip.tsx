@@ -3,7 +3,7 @@
 /**
  * Fincaree Chip Component
  *
- * Figma source: E3iIKwdE2far5TdrPYla2z  node: 10259:8318
+ * Figma source: E5zafpV6OaItL3sqbbHjSP  node: 10259:8318
  * Page: Chips
  *
  * Variant    : Filter | Input | Assist — semantic; the rendered element follows

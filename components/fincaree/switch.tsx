@@ -1,5 +1,5 @@
 'use client'
-// Figma: E3iIKwdE2far5TdrPYla2z  node: 9420:4201 (frame 9971:7786)
+// Figma: E5zafpV6OaItL3sqbbHjSP  node: 9420:4201 (frame 9971:7786)
 // Page: Switch
 // Type: Default | Slim   ×   Size: sm | md   ×   State (Default / Hover / Focus / Disabled) × Pressed
 //

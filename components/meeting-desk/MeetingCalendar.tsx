@@ -6,10 +6,11 @@ import { cn } from "@/lib/utils";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import {
   MeetingRecord,
-  MEETING_STAGES,
+  type BoardView,
+  stagesFor,
+  stageOf,
   MEETINGS_TODAY,
   STATUS_LABELS,
-  stageForStatus,
 } from "./data";
 
 /* ============================================================
@@ -22,6 +23,7 @@ import {
    ============================================================ */
 
 interface MeetingCalendarProps {
+  view: BoardView;
   meetings: MeetingRecord[];
   onMeetingClick: (meeting: MeetingRecord) => void;
 }
@@ -67,7 +69,7 @@ function monthGrid(year: number, month: number): Date[][] {
   return weeks;
 }
 
-export function MeetingCalendar({ meetings, onMeetingClick }: MeetingCalendarProps) {
+export function MeetingCalendar({ meetings, onMeetingClick, view }: MeetingCalendarProps) {
   const today = useMemo(() => new Date(`${MEETINGS_TODAY}T00:00:00`), []);
   const [cursor, setCursor] = useState({ year: today.getFullYear(), month: today.getMonth() });
   const [expanded, setExpanded] = useState<Set<string>>(new Set());
@@ -92,9 +94,9 @@ export function MeetingCalendar({ meetings, onMeetingClick }: MeetingCalendarPro
     const d = new Date(m.date);
     return d.getFullYear() === cursor.year && d.getMonth() === cursor.month;
   });
-  const stageCounts = MEETING_STAGES.map((s) => ({
+  const stageCounts = stagesFor(view).map((s) => ({
     ...s,
-    count: inMonth.filter((m) => stageForStatus(m.status) === s.id).length,
+    count: inMonth.filter((m) => stageOf(m, view) === s.id).length,
   }));
 
   const step = (delta: number) => {
@@ -236,7 +238,7 @@ export function MeetingCalendar({ meetings, onMeetingClick }: MeetingCalendarPro
 
                       <ul className="flex flex-col gap-1">
                         {shown.map((m) => {
-                          const stage = MEETING_STAGES.find((s) => s.id === stageForStatus(m.status))!;
+                          const stage = stagesFor(view).find((s) => s.id === stageOf(m, view))!;
                           const time = timeOf(m.date);
                           const cancelled = m.status === "cancelled";
                           return (

@@ -404,30 +404,27 @@ export const WEALTH_OPPORTUNITY_FUNNEL_BY_PERIOD: Record<EngagementPeriod, Funne
 };
 
 /* ---- Home KPI row ----
-   Six advisor-facing summary cards. Where a number already has a real
+   Four advisor-facing summary cards. Where a number already has a real
    source elsewhere on this page, it's wired to that same source so it
    can't drift out of sync:
      - Today's Meetings:  count + "needs prep" from the real MEETINGS set
      - Client Queries:    count + unanswered from the real CLIENT_QUERIES set
-     - Work Due Today:    the "reports" half from the real TODAYS_WORK_PLAN
-     - Finny Insights:    CTA target from the real top-ranked HOME_INSIGHTS
-   The rest (Active Clients, New Leads, and the headline Finny/Work-due
-   counts) are advisor-specified figures with no computed source yet —
-   kept exactly as given rather than silently reconciled to the smaller
-   real numbers shown elsewhere (e.g. the 14-client roster below). */
+   Active Clients and New Leads are advisor-specified figures with no
+   computed source yet — kept exactly as given rather than silently
+   reconciled to the smaller real numbers shown elsewhere (e.g. the
+   14-client roster below). */
 
 const todaysMeetingsNeedingPrep = MEETINGS.filter((m) => m.dateLabel.startsWith("Today") && m.status === "needs-prep").length;
 const queriesUnanswered = CLIENT_QUERIES.filter((q) => q.status === "pending").length;
-const topInsightHref = HOME_INSIGHTS[0] ? HOME_INSIGHT_HREF[HOME_INSIGHTS[0].id as HomeInsightId] : "/reports";
 
 export interface HomeKpiCard {
-  id: "active-clients" | "new-leads" | "todays-meetings" | "client-queries" | "work-due-today" | "finny-insights";
+  id: "active-clients" | "new-leads" | "todays-meetings" | "client-queries";
   label: string;
   count: number;
   detail: string;
   cta: string;
   href: string;
-  emphasis: "default" | "warning" | "ai";
+  emphasis: "default" | "warning";
 }
 
 export const HOME_KPI_CARDS: HomeKpiCard[] = [
@@ -467,24 +464,32 @@ export const HOME_KPI_CARDS: HomeKpiCard[] = [
     href: "#client-queries",
     emphasis: queriesUnanswered > 0 ? "warning" : "default",
   },
-  {
-    id: "work-due-today",
-    label: "Work Due Today",
-    count: 10,
-    detail: `${TODAYS_WORK_PLAN.length} reports · 6 actions`,
-    cta: "View Work Plan",
-    href: "#todays-work-plan",
-    emphasis: "warning",
-  },
-  {
-    id: "finny-insights",
-    label: "Finny Insights",
-    count: 8,
-    detail: "3 attention · 5 opportunities",
-    cta: "Review",
-    href: topInsightHref,
-    emphasis: "ai",
-  },
+];
+
+/* ---- News and community events for RIAs ----
+   SAMPLE items, written for the prototype. No news or events source is
+   connected, so none of these reports a real circular, rule or event.
+   The News & Community page says so. Replace with a real feed before release. */
+
+export interface RiaUpdate {
+  id: string;
+  title: string;
+  /** News: the topic. Event: where it is held. */
+  tag: string;
+  date: string;
+  summary: string;
+}
+
+export const RIA_NEWS: RiaUpdate[] = [
+  { id: "n1", title: "Check how you record client risk profiles", tag: "Compliance", date: "18 May", summary: "A reminder to confirm that each active client has a current, dated risk profile on file." },
+  { id: "n2", title: "A checklist for keeping advice agreements current", tag: "Practice", date: "16 May", summary: "Steps for finding agreements that are due for renewal and following them up." },
+  { id: "n3", title: "Explaining market swings to worried clients", tag: "Client conversations", date: "14 May", summary: "Ways to bring a discussion back to the client's goals and time horizon." },
+];
+
+export const RIA_EVENTS: RiaUpdate[] = [
+  { id: "e1", title: "RIA peer circle: client onboarding", tag: "Bengaluru", date: "24 May", summary: "A small-group discussion for advisors on the first ninety days with a client." },
+  { id: "e2", title: "Webinar: fee models for advisory practices", tag: "Online", date: "29 May", summary: "A walkthrough of common ways advisors structure and explain their fees." },
+  { id: "e3", title: "Investor education drive for first-time investors", tag: "Chennai", date: "7 Jun", summary: "A community session where advisors volunteer to answer basic money questions." },
 ];
 
 /* ---- Today's work plan ----
@@ -493,7 +498,7 @@ export const HOME_KPI_CARDS: HomeKpiCard[] = [
    Finny's suggested sends to approve, and leads to follow up. Minutes for everything but reports are
    placeholder estimates per item until the app tracks real effort. */
 
-export type WorkKind = "report" | "queries" | "compliance" | "send" | "leads";
+export type WorkKind = "report" | "queries" | "compliance" | "send" | "leads" | "onboarding";
 
 export interface WorkItem {
   id: string;

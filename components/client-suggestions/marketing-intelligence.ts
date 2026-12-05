@@ -24,7 +24,7 @@ const MARKETABLE_STAGES: PipelineStageId[] = ["awaiting-details", "needs-followu
 export const isMarketable = (lead: PipelineLead) => MARKETABLE_STAGES.includes(lead.stage);
 
 const STAGE_GROUP_LABEL: Partial<Record<PipelineStageId, string>> = {
-  "awaiting-details": "Awaiting details",
+  "awaiting-details": "Awaiting reply",
   "needs-followup": "Needs follow-up",
   "decision-pending": "Decision pending",
 };

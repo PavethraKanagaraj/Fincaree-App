@@ -2,7 +2,7 @@
 
 Technical rules for working with the Fincaree Figma file via the MCP plugin.
 
-**File key:** `E3iIKwdE2far5TdrPYla2z`
+**File key:** `E5zafpV6OaItL3sqbbHjSP` (`optimized-DS-Master-File`). The previous file `E3iIKwdE2far5TdrPYla2z` is kept for reference only; see `old_version/04-Figma MCP Rules.md`.
 
 ---
 
@@ -38,10 +38,10 @@ const allVars     = await figma.variables.getLocalVariablesAsync();
 | Collection | Mode(s) |
 |---|---|
 | `x_Primitives` | `Light/Dark Mode` (single) |
-| `1.Semantic color modes` | `Light Mode`, `Dark Mode` |
-| `2.Radius` → `6.Z Index` | `Mode 1` (single) |
-| `5.Typography` | `Mode 1` (single) |
-| `7.Components` | `Light Mode`, `Dark Mode` |
+| `Semantic` | `Light Mode`, `Dark Mode` |
+| `Components` | `Light Mode` (single) — dark values come from `Semantic` |
+
+The Optimized DS file has three collections. The numbered collections (`1.Semantic color modes` … `8.Icons`) are from the previous file.
 
 ---
 
@@ -80,11 +80,11 @@ node.effects = node.effects.map((e, i) => i === idx ? newEffect : e);
 All 5 properties must be bound:
 
 ```js
-style.setBoundVariable('fontSize',      fontSizeVar);      // Font Size/100–1700
-style.setBoundVariable('lineHeight',    lineHeightVar);    // Line Height/100–1500
-style.setBoundVariable('letterSpacing', letterSpacingVar); // Letter Spacing/100–700
-style.setBoundVariable('fontFamily',    fontFamilyVar);    // Font Family/Base = "Geist"
-style.setBoundVariable('fontStyle',     fontStyleVar);     // Font Style/Bold|Semi Bold|Medium|Regular
+style.setBoundVariable('fontSize',      fontSizeVar);      // Semantic: font/<style>/<size>/size
+style.setBoundVariable('lineHeight',    lineHeightVar);    // Semantic: font/<style>/<size>/line_height
+style.setBoundVariable('letterSpacing', letterSpacingVar); // Semantic: font/<style>/<size>/letter_spacing
+style.setBoundVariable('fontFamily',    fontFamilyVar);    // x_Primitives: Font/family/primary (currently spelled "Giest" — see 01 Known Issues)
+style.setBoundVariable('fontStyle',     fontStyleVar);     // Semantic: font/<style>/<size>/weight (bold|semibold|medium|regular)
 ```
 
 Font style strings that work: `'Regular'` · `'Medium'` · `'Semi Bold'` (space required) · `'Bold'`
@@ -116,7 +116,7 @@ figma.combineAsVariants(comps)  ← requires COMPONENT nodes, not frames
 
 ## Effect Styles
 
-- Every shadow color must be bound to a `Colors/Overlay/Black/*` or `Colors/Overlay/White/*` primitive.
+- Every shadow color must be bound to a `colors/overlay/black/*` or `colors/overlay/white/*` primitive.
 - Focus ring styles have two layers: inner (spread 2px, white) + outer (spread 4px, halo color). Both must be bound.
 - X/Y/blur/spread are hardcoded geometry values — this is expected and correct.
 
@@ -127,7 +127,7 @@ figma.combineAsVariants(comps)  ← requires COMPONENT nodes, not frames
 `GridStyle.grids` cannot be set programmatically — the MCP plugin API blocks this (`Reflect.set` returns false).
 
 - Create grid styles **manually** through the Figma Styles panel (Styles → Grid → +).
-- After creating manually: document the specs in `figma/grids.json` and `docs/Foundations/Grid.md`.
+- After creating manually: document the specs in `figma/grids.json` and in a Grid page under `collections/` (there is no `Grid.md` page yet).
 
 ---
 

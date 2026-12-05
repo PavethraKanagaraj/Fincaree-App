@@ -8,6 +8,7 @@ import {
   TabsList,
   TabsPanel,
   TabsTrigger,
+  type TabsSize,
   type TabsVariant,
 } from "./tabs";
 
@@ -93,7 +94,7 @@ function Demo({ variant, orientation, icons, disableLast }: Args) {
 }
 
 const meta = {
-  title: "Fincaree/Tabs",
+  title: "Components/Tabs",
   component: Tabs,
   parameters: {
     layout: "padded",
@@ -249,4 +250,54 @@ export const HoverState: Story = {
       </div>
     </div>
   ),
+};
+
+/* ── Sizes × states (Figma Tabs/Trigger: Style × State × Size) ──
+   Each row is one list: Default, Hover (forced preview), Active, Disabled. */
+
+const SIZES: TabsSize[] = ["sm", "md", "lg"];
+
+export const SizesAndStates: Story = {
+  name: "Sizes × states",
+  parameters: { controls: { disable: true } },
+  render: () => (
+    <div style={{ display: "flex", flexDirection: "column", gap: 32 }}>
+      {(["pill", "line"] as const).map((variant) => (
+        <div key={variant} style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+          <span style={{ fontSize: 12, fontWeight: 600, color: "var(--text-tertiary)" }}>
+            Style {variant}: Default · Hover · Active · Disabled
+          </span>
+          {SIZES.map((size) => (
+            <Tabs key={size} variant={variant} size={size} defaultValue="active">
+              <TabsList aria-label={`${variant} ${size}`}>
+                <TabsTrigger value="default">Account</TabsTrigger>
+                <TabsTrigger value="hover" data-hover-preview="">Password</TabsTrigger>
+                <TabsTrigger value="active">Settings</TabsTrigger>
+                <TabsTrigger value="disabled" disabled>Billing</TabsTrigger>
+                {variant === "line" && <TabsIndicator />}
+              </TabsList>
+            </Tabs>
+          ))}
+        </div>
+      ))}
+    </div>
+  ),
+};
+
+export const WithCount: Story = {
+  name: "With count",
+  args: { variant: "line" },
+  render: (args) => {
+    const [value, setValue] = useState("clients");
+    return (
+      <Tabs variant={args.variant} value={value} onValueChange={(v) => setValue(v as string)}>
+        <TabsList aria-label="Clients">
+          <TabsTrigger value="clients" count={128}>Clients</TabsTrigger>
+          <TabsTrigger value="pending" count={12}>Pending</TabsTrigger>
+          <TabsTrigger value="completed" count={46}>Completed</TabsTrigger>
+          {args.variant === "line" && <TabsIndicator />}
+        </TabsList>
+      </Tabs>
+    );
+  },
 };

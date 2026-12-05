@@ -92,11 +92,13 @@ function nextDetail(matches: Report[]): string | undefined {
 interface QueueKpiCardsProps {
   reports: Report[];
   onSelect: (view: SavedView) => void;
+  /** Overrides the grid, so the cards can sit beside another block. */
+  className?: string;
 }
 
-export function QueueKpiCards({ reports, onSelect }: QueueKpiCardsProps) {
+export function QueueKpiCards({ reports, onSelect, className }: QueueKpiCardsProps) {
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div className={cn("grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4", className)}>
       {CARDS.map((card) => {
         const matches = reports.filter((r) => matchesSavedView(r, card.id));
         const cfg = emphasisConfig[card.emphasis];

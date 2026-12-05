@@ -29,9 +29,9 @@ export interface SelectFieldProps
   error?: string
   /** Placeholder shown when no value is selected */
   placeholder?: string
-  /** Leading slot type — 'dot' | 'icon' | 'avatar' */
-  leadingType?: 'dot' | 'icon' | 'avatar'
-  /** Content for the leading slot (ReactNode for icon/avatar; omit for dot) */
+  /** Leading slot type — 'icon' | 'avatar' (Figma Type: Icon leading | Avatar leading) */
+  leadingType?: 'icon' | 'avatar'
+  /** Content for the leading slot (icon or avatar) */
   leadingContent?: React.ReactNode
   /** Figma Type = Tags: selected values show as chips inside the field (multiple only) */
   tags?: boolean
@@ -121,9 +121,6 @@ export function SelectField({
           {...(ariaLabelledBy ? { 'aria-labelledby': ariaLabelledBy } : {})}
         >
           {/* Leading slot */}
-          {leadingType === 'dot' && (
-            <span className="fc-select-dot" aria-hidden="true" />
-          )}
           {leadingType === 'icon' && leadingContent && (
             <span className="fc-select-leading" aria-hidden="true">
               {leadingContent}
@@ -205,8 +202,8 @@ export interface SelectItemProps
   size?: SelectSize
   /** Secondary/supporting text shown below the primary label */
   secondaryText?: string
-  /** Leading slot type — 'dot' | 'icon' | 'avatar' */
-  leadingType?: 'dot' | 'icon' | 'avatar'
+  /** Leading slot type — 'icon' | 'avatar' (Figma Type: Icon leading | Avatar leading) */
+  leadingType?: 'icon' | 'avatar'
   /** Content for the leading slot */
   leadingContent?: React.ReactNode
   /** Figma Type = Multi Select: show a checkbox instead of a check mark */
@@ -239,9 +236,6 @@ export const SelectItem = React.forwardRef<HTMLDivElement, SelectItemProps>(
       {...props}
     >
       {/* Leading */}
-      {leadingType === 'dot' && (
-        <span className="fc-select-item-dot" aria-hidden="true" />
-      )}
       {leadingType === 'icon' && leadingContent && (
         <span className="fc-select-item-leading" aria-hidden="true">
           {leadingContent}
