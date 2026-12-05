@@ -2,7 +2,7 @@
 
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/fincaree/button";
-import { MEETING_ATTENTION_STATS } from "./data";
+import { type MeetingRecord, attentionStats } from "./data";
 import { ArrowRight, CalendarClock, AlertTriangle, Clock, Sparkles } from "lucide-react";
 
 /* ============================================================
@@ -27,7 +27,7 @@ const cards: AttentionCard[] = [
     id: "today",
     icon: <CalendarClock size={18} strokeWidth={1.75} />,
     label: "Today's Meetings",
-    count: MEETING_ATTENTION_STATS.today,
+    count: 0,
     supporting: "Meetings scheduled for today",
     cta: "View schedule",
     emphasis: "default",
@@ -37,7 +37,7 @@ const cards: AttentionCard[] = [
     id: "needs-prep",
     icon: <AlertTriangle size={18} strokeWidth={1.75} />,
     label: "Needs Prep",
-    count: MEETING_ATTENTION_STATS.needsPrep,
+    count: 0,
     supporting: "Meetings without a ready pre-meeting brief",
     cta: "Prepare now",
     emphasis: "warning",
@@ -47,7 +47,7 @@ const cards: AttentionCard[] = [
     id: "follow-up-pending",
     icon: <Clock size={18} strokeWidth={1.75} />,
     label: "Follow-ups Pending",
-    count: MEETING_ATTENTION_STATS.followUpsPending,
+    count: 0,
     supporting: "Completed meetings with open action items",
     cta: "Follow up",
     emphasis: "warning",
@@ -57,7 +57,7 @@ const cards: AttentionCard[] = [
     id: "ai-assistance",
     icon: <Sparkles size={18} strokeWidth={1.75} />,
     label: "Finny Ready",
-    count: MEETING_ATTENTION_STATS.aiAssistance,
+    count: 0,
     supporting: "Briefs with alerts or material suggestions ready",
     cta: "View",
     emphasis: "ai",
@@ -94,10 +94,18 @@ const emphasisConfig = {
 };
 
 interface MeetingAttentionRowProps {
+  meetings: MeetingRecord[];
   onCardClick?: (id: string) => void;
 }
 
-export function MeetingAttentionRow({ onCardClick }: MeetingAttentionRowProps) {
+export function MeetingAttentionRow({ meetings, onCardClick }: MeetingAttentionRowProps) {
+  const stats = attentionStats(meetings);
+  const live: Record<string, number> = {
+    today: stats.today,
+    "needs-prep": stats.needsPrep,
+    "follow-up-pending": stats.followUpsPending,
+    "ai-assistance": stats.aiAssistance,
+  };
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
       {cards.map((card) => {
@@ -117,7 +125,7 @@ export function MeetingAttentionRow({ onCardClick }: MeetingAttentionRowProps) {
 
             {/* Value + supporting context */}
             <span className={cn("block text-3xl font-bold leading-none tabular-nums", cfg.count)}>
-              {card.count}
+              {live[card.id] ?? card.count}
             </span>
 
             {card.detail && (

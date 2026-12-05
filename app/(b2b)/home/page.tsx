@@ -4,11 +4,9 @@ import { PageFrame, PageGrid } from "@/components/layout/PageFrame";
 import { PipelineSummaryCards } from "@/components/home/PipelineSummaryCards";
 import { TodaysMeetingsList } from "@/components/home/TodaysMeetingsList";
 import { TodaysWorkPlanPreview } from "@/components/home/TodaysWorkPlanPreview";
-import { ClientEngagementChart } from "@/components/home/ClientEngagementChart";
-import { OpportunityFunnel } from "@/components/home/OpportunityFunnel";
+import { ClientEngagementHealth } from "@/components/home/ClientEngagementHealth";
 import { ClientQueriesPanel } from "@/components/home/ClientQueriesPanel";
 import { UpcomingWorkshops } from "@/components/home/UpcomingWorkshops";
-import { OpportunityInsights } from "@/components/home/OpportunityInsights";
 import { PracticePerformance } from "@/components/home/PracticePerformance";
 import { HOME_TODAY_LABEL } from "@/components/home/home-data";
 
@@ -17,7 +15,7 @@ import { HOME_TODAY_LABEL } from "@/components/home/home-data";
    The advisor's "where do I start today" cockpit, not a 4th
    pipeline: a summary card per pipeline to jump in — plus a 4th
    Finny card carrying the top cross-pipeline signal — today's
-   schedule and work plan, engagement/funnel analytics, client
+   schedule and work plan, practice performance, engagement/funnel analytics, client
    queries, upcoming workshops, and quick links to the rest of the
    workspace. Each pipeline keeps its own full board/queue — Home
    only ever launches into them.
@@ -34,29 +32,23 @@ export default function HomePage() {
         {/* ── Pipeline summary cards + Finny ── */}
         <PipelineSummaryCards />
 
-        {/* ── Practice performance ── */}
-        <Reveal index={4}><PracticePerformance /></Reveal>
-
         {/* ── Today: schedule + work plan ── */}
         <PageGrid>
           <Reveal className="col-span-12 lg:col-span-6 *:h-full"><TodaysMeetingsList /></Reveal>
           <Reveal index={1} className="col-span-12 lg:col-span-6 *:h-full"><TodaysWorkPlanPreview /></Reveal>
         </PageGrid>
 
-        {/* ── Client engagement + client queries ── */}
+        {/* ── Client queries + upcoming workshops ── */}
         <PageGrid>
-          <Reveal className="col-span-12 lg:col-span-6 *:h-full"><ClientEngagementChart /></Reveal>
-          <Reveal index={1} className="col-span-12 lg:col-span-6 *:h-full"><ClientQueriesPanel /></Reveal>
-        </PageGrid>
-
-        {/* ── Opportunity funnel + upcoming workshops ── */}
-        <PageGrid>
-          <Reveal className="col-span-12 lg:col-span-6 *:h-full"><OpportunityFunnel /></Reveal>
+          <Reveal className="col-span-12 lg:col-span-6 *:h-full"><ClientQueriesPanel /></Reveal>
           <Reveal index={1} className="col-span-12 lg:col-span-6 *:h-full"><UpcomingWorkshops /></Reveal>
         </PageGrid>
 
-        {/* ── Opportunity insights: life events + client signals ── */}
-        <Reveal><OpportunityInsights /></Reveal>
+        {/* ── Practice performance ── */}
+        <Reveal><PracticePerformance /></Reveal>
+
+        {/* ── Client engagement health, full row ── */}
+        <Reveal><ClientEngagementHealth /></Reveal>
       </PageFrame>
     </AppShell>
   );

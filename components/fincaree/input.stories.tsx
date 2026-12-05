@@ -137,7 +137,7 @@ const TAG_SETS = {
 };
 
 const meta = {
-  title: "Fincaree/Input",
+  title: "Components/Input",
   component: Input,
   decorators: [
     (Story, ctx) =>
@@ -266,7 +266,7 @@ export const Tags: Story = {
     const [tags, setTags] = useState(args.tags ?? []);
     useEffect(() => setTags(args.tags ?? []), [args.tags]);
     return (
-      <Frame width={400}>
+      <Frame width={360}>
         <Input
           {...args}
           tags={tags}

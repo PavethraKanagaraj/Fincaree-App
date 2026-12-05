@@ -16,11 +16,12 @@
  */
 
 import * as React from 'react'
-import { ChevronLeft, ChevronRight, Search, X } from 'lucide-react'
+import { ArrowDown, ArrowUp, Check, ChevronLeft, ChevronRight, ListFilter, Search, X } from 'lucide-react'
 import { Button } from '@/components/fincaree/button'
 import { Input } from '@/components/fincaree/input'
 import { SelectField, SelectItem } from '@/components/fincaree/select'
 import { Tabs, TabsList, TabsTrigger } from '@/components/fincaree/tabs'
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { cn } from '@/lib/utils'
 
@@ -34,6 +35,12 @@ export interface DataTableColumn<T> {
   width?: string
   /** Extra classes for the body cells, e.g. "whitespace-nowrap". */
   className?: string
+  /** Puts a filter in this column's header. Same rules as `filters`: starts at "all", each option keeps some rows. */
+  filter?: Omit<DataTableFilter<T>, 'id' | 'kind' | 'width'>
+  /** Lets the header sort the rows. `compare` orders ascending; labels describe the two directions, e.g. "A to Z" / "Z to A". */
+  sort?: { compare: (a: T, b: T) => number; labels?: [string, string] }
+  /** Puts a search box in this column's header menu, looking only at this column's text. */
+  search?: { placeholder: string; getText: (row: T) => string[] }
 }
 
 export interface DataTableFilter<T> {
@@ -65,6 +72,9 @@ export interface DataTableProps<T> {
   columns: DataTableColumn<T>[]
   getRowId: (row: T) => string
   search?: DataTableSearch<T>
+  /** Controlled search text. Pass it (with `onQueryChange`) to draw the search box yourself, elsewhere on the page. The toolbar then leaves it out. */
+  query?: string
+  onQueryChange?: (query: string) => void
   filters?: DataTableFilter<T>[]
   pageSize?: number
   /** What the rows are, plural, for the footer and empty state: "leads", "entries". */
@@ -88,6 +98,8 @@ export function DataTable<T>({
   columns,
   getRowId,
   search,
+  query: controlledQuery,
+  onQueryChange,
   filters = [],
   pageSize = 15,
   noun = 'rows',
@@ -99,19 +111,35 @@ export function DataTable<T>({
   className,
   ...rest
 }: DataTableProps<T>) {
-  const [query, setQuery] = React.useState('')
+  const [ownQuery, setOwnQuery] = React.useState('')
+  const external = controlledQuery !== undefined
+  const query = external ? controlledQuery : ownQuery
+  const setQuery = (v: string) => (external ? onQueryChange?.(v) : setOwnQuery(v))
   const [values, setValues] = React.useState<Record<string, string>>({})
   const [page, setPage] = React.useState(0)
 
+  const [colQueries, setColQueries] = React.useState<Record<string, string>>({})
+  const [sort, setSort] = React.useState<{ id: string; dir: 'asc' | 'desc' } | null>(null)
   const valueOf = (id: string) => values[id] ?? ALL
   const q = query.trim().toLowerCase()
 
-  const filtered = rows.filter(
+  const allFilters = [
+    ...filters,
+    ...columns.flatMap((c) => (c.filter ? [{ ...c.filter, id: c.id }] : [])),
+  ]
+  const colSearches = columns.filter((c) => c.search && (colQueries[c.id] ?? '').trim())
+  const matched = rows.filter(
     (row) =>
       (!q || !search || search.getText(row).some((t) => t.toLowerCase().includes(q))) &&
-      filters.every((f) => valueOf(f.id) === ALL || f.match(row, valueOf(f.id)))
+      colSearches.every((c) => c.search!.getText(row).some((t) => t.toLowerCase().includes(colQueries[c.id].trim().toLowerCase()))) &&
+      allFilters.every((f) => valueOf(f.id) === ALL || f.match(row, valueOf(f.id)))
   )
-  const isFiltered = Boolean(q) || filters.some((f) => valueOf(f.id) !== ALL)
+  const sortCol = sort ? columns.find((c) => c.id === sort.id) : undefined
+  const filtered =
+    sort && sortCol?.sort
+      ? [...matched].sort((a, b) => (sort.dir === 'asc' ? 1 : -1) * sortCol.sort!.compare(a, b))
+      : matched
+  const isFiltered = Boolean(q) || colSearches.length > 0 || allFilters.some((f) => valueOf(f.id) !== ALL)
 
   const pageCount = Math.max(1, Math.ceil(filtered.length / pageSize))
   const safePage = Math.min(page, pageCount - 1)
@@ -125,10 +153,11 @@ export function DataTable<T>({
   const clear = () => {
     setQuery('')
     setValues({})
+    setColQueries({})
     setPage(0)
   }
 
-  const hasToolbar = Boolean(search) || filters.length > 0 || Boolean(toolbarEnd)
+  const hasToolbar = (Boolean(search) && !external) || filters.length > 0 || Boolean(toolbarEnd) || isFiltered
   const edge = (i: number) =>
     cn('px-3 py-3', i === 0 && 'px-5', i === columns.length - 1 && 'pr-5')
 
@@ -136,7 +165,7 @@ export function DataTable<T>({
     <div className={cn(!bare && 'space-y-4', className)}>
       {hasToolbar && (
         <div className={cn('flex flex-wrap items-end gap-3', bare && 'px-5 pb-3')}>
-          {search && (
+          {search && !external && (
             <div className={search.width ?? 'w-[240px]'}>
               <Input
                 size="sm"
@@ -206,7 +235,28 @@ export function DataTable<T>({
             <TableRow>
               {columns.map((c, i) => (
                 <TableHead key={c.id} className={cn(edge(i), 'text-xs font-medium text-[var(--text-tertiary)]', c.width)}>
-                  {c.header}
+                  {c.filter || c.sort || c.search ? (
+                    <div className="flex items-center gap-1.5">
+                      {c.header}
+                      <ColumnMenu
+                        column={c}
+                        filterValue={valueOf(c.id)}
+                        onFilter={(v) => setFilter(c.id, v)}
+                        query={colQueries[c.id] ?? ''}
+                        onQuery={(v) => {
+                          setColQueries((m) => ({ ...m, [c.id]: v }))
+                          setPage(0)
+                        }}
+                        dir={sort?.id === c.id ? sort.dir : null}
+                        onSort={(dir) => {
+                          setSort(dir ? { id: c.id, dir } : null)
+                          setPage(0)
+                        }}
+                      />
+                    </div>
+                  ) : (
+                    c.header
+                  )}
                 </TableHead>
               ))}
             </TableRow>
@@ -282,5 +332,91 @@ export function DataTable<T>({
         </div>
       </div>
     </div>
+  )
+}
+
+/* The menu icon in a column header: sort, search and filter for that column. A dot says the column is filtering; an arrow says it is sorted. */
+function ColumnMenu<T>({
+  column,
+  filterValue,
+  onFilter,
+  query,
+  onQuery,
+  dir,
+  onSort,
+}: {
+  column: DataTableColumn<T>
+  filterValue: string
+  onFilter: (value: string) => void
+  query: string
+  onQuery: (value: string) => void
+  dir: 'asc' | 'desc' | null
+  onSort: (dir: 'asc' | 'desc' | null) => void
+}) {
+  const [open, setOpen] = React.useState(false)
+  const { filter, sort, search } = column
+  const name = typeof column.header === 'string' ? column.header : filter?.label ?? column.id
+  const filtering = (filter ? filterValue !== ALL : false) || query.trim() !== ''
+  const active = filtering || dir !== null
+  const Icon = dir === 'asc' ? ArrowUp : dir === 'desc' ? ArrowDown : ListFilter
+  const options = filter ? [{ value: ALL, label: filter.allLabel ?? 'All' }, ...filter.options] : []
+  const row =
+    'flex w-full items-center justify-between gap-2 rounded-[var(--radius-md)] px-2 py-1.5 text-left text-sm text-[var(--text-primary)] hover:bg-[var(--bg-secondary)] focus-visible:outline-none focus-visible:bg-[var(--bg-secondary)]'
+  const tick = <Check size={16} strokeWidth={1.5} aria-hidden="true" className="text-[var(--icon-brand-primary)]" />
+  const heading = 'px-2 pb-1 pt-1.5 text-xs font-medium text-[var(--text-tertiary)]'
+  return (
+    <Popover open={open} onOpenChange={setOpen}>
+      <PopoverTrigger
+        aria-label={`${name}: ${[sort && 'sort', search && 'search', filter && 'filter'].filter(Boolean).join(', ')}${active ? ' (active)' : ''}`}
+        className={cn(
+          'relative inline-flex h-6 w-6 items-center justify-center rounded-[var(--radius-md)] transition-colors hover:bg-[var(--bg-secondary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-brand-secondary)]',
+          active ? 'text-[var(--icon-brand-primary)]' : 'text-[var(--icon-tertiary)]'
+        )}
+        onClick={(e) => e.stopPropagation()}
+      >
+        <Icon size={16} strokeWidth={1.5} aria-hidden="true" />
+        {filtering && <span aria-hidden="true" className="absolute right-0 top-0 h-1.5 w-1.5 rounded-full bg-[var(--icon-brand-primary)]" />}
+      </PopoverTrigger>
+      <PopoverContent side="bottom" align="start" className="w-56 p-1.5">
+        {sort && (
+          <div>
+            <p className={heading}>Sort</p>
+            {(['asc', 'desc'] as const).map((d, i) => (
+              <button key={d} type="button" className={row} onClick={() => { onSort(dir === d ? null : d); setOpen(false) }}>
+                <span className="inline-flex items-center gap-2">
+                  {d === 'asc' ? <ArrowUp size={16} strokeWidth={1.5} aria-hidden="true" className="text-[var(--icon-tertiary)]" /> : <ArrowDown size={16} strokeWidth={1.5} aria-hidden="true" className="text-[var(--icon-tertiary)]" />}
+                  {sort.labels?.[i] ?? (d === 'asc' ? 'Low to high' : 'High to low')}
+                </span>
+                {dir === d && tick}
+              </button>
+            ))}
+          </div>
+        )}
+        {search && (
+          <div className="px-0.5 pb-1">
+            <p className={heading}>Search</p>
+            <Input
+              size="sm"
+              aria-label={`Search ${name}`}
+              placeholder={search.placeholder}
+              value={query}
+              onChange={(e) => onQuery(e.target.value)}
+              leadingIcon={<Search size={14} strokeWidth={1.5} />}
+            />
+          </div>
+        )}
+        {filter && (
+          <div>
+            <p className={heading}>{filter.label}</p>
+            {options.map((o) => (
+              <button key={o.value} type="button" className={row} onClick={() => { onFilter(o.value); setOpen(false) }}>
+                {o.label}
+                {o.value === filterValue && tick}
+              </button>
+            ))}
+          </div>
+        )}
+      </PopoverContent>
+    </Popover>
   )
 }

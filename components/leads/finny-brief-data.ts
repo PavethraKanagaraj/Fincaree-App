@@ -116,9 +116,9 @@ export function leadReason(lead: PipelineLead): string {
 
 const FOLLOW_UP_DRAFTS: Record<string, string> = {
   "vivek-malhotra":
-    "Hi Vivek, just checking in on the details we discussed. Once we have the remaining information, we can continue with the next step.",
+    "Hi Vivek, just checking in after our conversation. If you have any questions, I'm happy to help or find a time to talk.",
   "neha-joshi":
-    "Hi Neha, following up on the information needed to continue your advisory process. Let me know if you need any clarification.",
+    "Hi Neha, following up after we spoke. Let me know if there is anything I can clarify, or if a quick call would be easier.",
   "rahul-verma":
     "Hi Rahul, following up after our recent discussion. I wanted to check if you had any questions before we continue.",
   "sneha-kulkarni":
@@ -132,7 +132,7 @@ const FOLLOW_UP_DRAFTS: Record<string, string> = {
 function fallbackDraft(lead: PipelineLead): string {
   const first = lead.name.split(" ")[0];
   return lead.stage === "awaiting-details"
-    ? `Hi ${first}, just checking in on the details we discussed. Once we have them, we can continue with the next step.`
+    ? `Hi ${first}, just checking in after our conversation. If you have any questions, I am happy to help or find a time to talk.`
     : `Hi ${first}, following up on our recent conversation. Let me know if you have any questions before we continue.`;
 }
 

@@ -62,12 +62,12 @@ function buildTasks(): FocusTask[] {
   }
 
   const ready = inStage("ready-for-advice");
-  const fullest = most(ready, (l) => l.completeness ?? 0);
-  if (fullest) {
+  const hot = ready.filter((l) => l.highIntent);
+  if (ready.length > 0) {
     tasks.push({
       id: "ready-to-plan",
       title: `Review ${plural(ready.length, "lead")} ready for advice`,
-      context: `Most complete: ${fullest.name} · ${fullest.completeness}%`,
+      context: hot.length > 0 ? `${plural(hot.length, "lead")} high intent · ${hot[0].name}` : `Longest ready: ${ready[0].name}`,
       count: ready.length,
     });
   }

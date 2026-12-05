@@ -4,7 +4,7 @@ import { FlaskConical, Presentation, Video } from "lucide-react";
 import { ListItem } from "./list-item";
 
 const meta: Meta<typeof ListItem> = {
-  title: "Fincaree/List Item",
+  title: "Components/List Item",
   component: ListItem,
   parameters: { layout: "centered" },
 };

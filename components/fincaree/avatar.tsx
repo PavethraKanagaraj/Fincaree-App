@@ -1,5 +1,5 @@
 'use client'
-// Figma: E3iIKwdE2far5TdrPYla2z  node: 9971:35607
+// Figma: E5zafpV6OaItL3sqbbHjSP  node: 9971:35607
 // Page: Avatar
 //
 // Components:
@@ -24,6 +24,8 @@ import { Tooltip, TooltipTrigger, TooltipContent } from './tooltip'
 
 export type AvatarSize   = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'
 export type AvatarStatus = 'online' | 'offline' | 'away' | 'busy'
+/** Figma Color — tints the initials (neutral is the default) */
+export type AvatarColor = 'neutral' | 'primary' | 'positive' | 'negative' | 'notice' | 'info'
 
 // ── Internal helpers ──────────────────────────────────────────────────────────
 
@@ -71,6 +73,8 @@ export interface AvatarProps extends React.HTMLAttributes<HTMLElement> {
   alt?: string
   /** Initials to display when no src (e.g. "OR") */
   initials?: string
+  /** Figma Color for the initials (neutral by default) */
+  color?: AvatarColor
   /** Online indicator at bottom-right */
   status?: AvatarStatus
   /** Verified tick at bottom-right (ignored when `status` is set) */
@@ -84,7 +88,7 @@ export interface AvatarProps extends React.HTMLAttributes<HTMLElement> {
 
 export const Avatar = React.forwardRef<HTMLElement, AvatarProps>(
   (
-    { size = 'md', src, alt, initials, status, verified, interactive, disabled, className, children, ...props },
+    { size = 'md', src, alt, initials, color = 'neutral', status, verified, interactive, disabled, className, children, ...props },
     ref,
   ) => {
     const showVerified = Boolean(verified && !status)
@@ -105,7 +109,13 @@ export const Avatar = React.forwardRef<HTMLElement, AvatarProps>(
       </span>
     )
 
-    const circleClass = cn('fc-avatar', sizeClass[size], interactive && 'fc-avatar-interactive', className)
+    const circleClass = cn(
+      'fc-avatar',
+      sizeClass[size],
+      initials && !src && color !== 'neutral' && `fc-avatar-color-${color}`,
+      interactive && 'fc-avatar-interactive',
+      className
+    )
 
     const circle = interactive ? (
       <button
@@ -240,13 +250,15 @@ export interface AvatarAddButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   /** Figma defines xs, sm and md */
   size?: 'xs' | 'sm' | 'md'
-  /** Accessible name, also shown as a tooltip on hover/focus */
+  /** Accessible name, also shown as a tooltip on hover/focus (Figma: "Add user") */
   tooltip?: string
+  /** Hold the tooltip open (used by the Storybook hover state) */
+  tooltipOpen?: boolean
   className?: string
 }
 
 export const AvatarAddButton = React.forwardRef<HTMLButtonElement, AvatarAddButtonProps>(
-  ({ size = 'md', tooltip, className, ...props }, ref) => {
+  ({ size = 'md', tooltip, tooltipOpen, className, ...props }, ref) => {
     const button = (
       <button
         ref={ref}
@@ -262,9 +274,9 @@ export const AvatarAddButton = React.forwardRef<HTMLButtonElement, AvatarAddButt
     if (!tooltip) return button
 
     return (
-      <Tooltip>
+      <Tooltip open={tooltipOpen}>
         <TooltipTrigger render={button} />
-        <TooltipContent>{tooltip}</TooltipContent>
+        <TooltipContent side="top">{tooltip}</TooltipContent>
       </Tooltip>
     )
   },

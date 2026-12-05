@@ -29,17 +29,17 @@ function aiNextAction(lead: PipelineLead): string {
     case "invited":
       return lead.lastActivitySort >= 5
         ? `Invite is ${lead.lastActivitySort} days old and unanswered — a short personal message from you usually gets it opened.`
-        : `${lead.name.split(" ")[0]} hasn't joined Fincaree yet — once they complete their profile you can schedule the discovery call.`;
+        : `${lead.name.split(" ")[0]} hasn't joined Fincaree yet — once they join you can schedule the discovery call.`;
     case "discovery-call":
       return `Review ${lead.name.split(" ")[0]}'s stated goals before the call — tailor your opening questions to ${lead.goal.toLowerCase()}.`;
     case "awaiting-details":
       return lead.remindersSent && lead.remindersSent > 0
         ? `${lead.remindersSent} reminder(s) already sent with no response — consider a call instead of another message.`
-        : `Discovery just completed — send the data request now while the conversation is fresh.`;
+        : `Discovery just completed — a short follow-up now, while the conversation is fresh, usually works best.`;
     case "needs-followup":
       return `${lead.followUpAttempts} attempt(s) so far — try a different channel (call instead of email) before writing this lead off.`;
     case "ready-for-advice":
-      return `Data is complete at ${lead.completeness}% — this lead is ready for you to start building the plan.`;
+      return `This lead is ready for you to start building the plan.`;
     case "plan-discussion":
       return `Meeting is scheduled — prepare the plan comparison and goal-gap numbers before you walk in.`;
     case "decision-pending":
@@ -86,33 +86,6 @@ export function LeadDrawer({ lead, open, onOpenChange, onScheduleContent }: Lead
           <div>
             <p className="text-[12px] font-semibold text-[var(--text-tertiary)] uppercase tracking-wider mb-1.5">Last Activity</p>
             <p className="text-sm text-[var(--text-primary)]">{lastActivityLabel(lead.lastActivitySort)}</p>
-          </div>
-
-          <div>
-            <p className="text-[12px] font-semibold text-[var(--text-tertiary)] uppercase tracking-wider mb-1.5">Financial Snapshot</p>
-            {lead.meetingFacts || lead.checklist || lead.readyChecklist ? (
-              <ul className="space-y-1">
-                {(lead.meetingFacts ?? lead.checklist ?? lead.readyChecklist ?? []).map((f) => (
-                  <li key={f} className="text-sm text-[var(--text-secondary)]">· {f}</li>
-                ))}
-              </ul>
-            ) : (
-              <p className="text-sm text-[var(--text-tertiary)]">Collected during discovery — not yet on file.</p>
-            )}
-          </div>
-
-          <div>
-            <p className="text-[12px] font-semibold text-[var(--text-tertiary)] uppercase tracking-wider mb-1.5">Data Completeness</p>
-            {lead.completeness !== undefined ? (
-              <div>
-                <div className="h-1.5 rounded-full bg-[var(--bg-secondary)] overflow-hidden mb-1">
-                  <div className="h-full rounded-full bg-[var(--color-success-500)]" style={{ width: `${lead.completeness}%` }} />
-                </div>
-                <span className="text-xs text-[var(--text-secondary)]">{lead.completeness}%</span>
-              </div>
-            ) : (
-              <p className="text-sm text-[var(--text-tertiary)]">Not yet available</p>
-            )}
           </div>
 
           <div>

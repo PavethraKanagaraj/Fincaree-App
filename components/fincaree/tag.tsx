@@ -3,7 +3,7 @@
 /**
  * Fincaree Tag Component
  *
- * Figma source: E3iIKwdE2far5TdrPYla2z
+ * Figma source: E5zafpV6OaItL3sqbbHjSP
  *   Tag            node 10193:8649 — Size × Color × State × Action (Label | Dot | Dismiss)
  *   _Tag checkbox  node 9971:7298
  *   _Tag count     node 9971:7289
@@ -22,7 +22,8 @@
  * ("Remove Retirement"), so a list of tags is distinguishable to screen
  * readers.
  *
- * Color  : grey | brand | error | success | warning
+ * Color  : grey | brand | error | success | warning | info (Figma "Info")
+ *   selected → Figma State=Selected (solid fill)
  * Size   : sm (22px) | md (24px) | lg (28px)
  */
 
@@ -32,12 +33,14 @@ import { cn } from '@/lib/utils'
 
 // ── Types ──────────────────────────────────────────────────────────────────────
 
-export type TagColor = 'grey' | 'brand' | 'error' | 'success' | 'warning'
+export type TagColor = 'grey' | 'brand' | 'error' | 'success' | 'warning' | 'info'
 export type TagSize = 'sm' | 'md' | 'lg'
 
 export interface TagProps extends React.HTMLAttributes<HTMLSpanElement> {
   /** Color variant — maps to Figma Color property */
   color?: TagColor
+  /** Figma State=Selected: solid fill in the colour's selected tokens */
+  selected?: boolean
   /** Size variant — maps to Figma Size property */
   size?: TagSize
   /** Figma Action=Dot — a status dot in the colour's icon token */
@@ -65,6 +68,7 @@ export const Tag = React.forwardRef<HTMLSpanElement, TagProps>(
     {
       color = 'grey',
       size = 'md',
+      selected,
       dot,
       icon,
       checked,
@@ -87,6 +91,7 @@ export const Tag = React.forwardRef<HTMLSpanElement, TagProps>(
         ref={ref}
         className={cn('fc-tag', `fc-tag-${size}`, `fc-tag-${color}`, className)}
         data-disabled={disabled || undefined}
+        data-selected={selected || undefined}
         {...props}
       >
         {/* _Tag checkbox — visually hidden input + styled indicator; the

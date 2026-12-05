@@ -17,6 +17,18 @@ import {
   DropdownMenuItem,
 } from "@/components/fincaree/dropdown-menu";
 import { Modal, ModalContent, ModalTitle } from "@/components/ui/modal";
+import { DecisionsPanel, TranscriptPanel } from "./CompletedPanels";
+import { MeetingRoom } from "./MeetingRoom";
+import {
+  ADVISOR_NAME,
+  MEETING_TRANSCRIPTS,
+  type PlanDecision,
+  clientSummary,
+  describeChanges,
+  setDecisionRecord,
+  stamp,
+  useDecisionRecord,
+} from "./decisions";
 import {
   MeetingRecord,
   ActionItem,
@@ -24,7 +36,13 @@ import {
   CommunicationEntry,
   STATUS_COLORS,
   STATUS_LABELS,
+  MEETINGS_TODAY,
+  allowedActions,
+  stageNote,
+  type MeetingAction,
+  type MeetingActionType,
 } from "./data";
+import { ScheduleDialog } from "./ScheduleDialog";
 import { MeetingNote } from "./MeetingNote";
 import { TranscriptViewer } from "./TranscriptViewer";
 import { hasTranscript, useMeetingNotes } from "./meeting-notes";
@@ -38,6 +56,7 @@ import {
   ExternalLink,
   CalendarPlus,
   Ban,
+  UserX,
   FileDown,
   Video,
   FileText,
@@ -68,6 +87,8 @@ import {
      4. What should I send/recommend after?         → Send
      5. What's the one most important next thing?   → header banner + Send
    ============================================================ */
+
+const isDone = (m: MeetingRecord) => m.status === "completed" || m.status === "follow-up-pending";
 
 function initials(name: string): string {
   return name.split(" ").slice(0, 2).map((w) => w[0]).join("").toUpperCase();
@@ -584,16 +605,40 @@ function HistoryTab({ meeting, onOpenTranscript }: { meeting: MeetingRecord; onO
 interface MeetingDeskDrawerProps {
   meeting: MeetingRecord | null;
   onClose: () => void;
+  /** Moves the meeting along: invite, confirm, reschedule or record an outcome. */
+  onAction: (meeting: MeetingRecord, action: MeetingAction) => void;
 }
 
-export function MeetingDeskDrawer({ meeting, onClose }: MeetingDeskDrawerProps) {
+export function MeetingDeskDrawer({ meeting, onClose, onAction }: MeetingDeskDrawerProps) {
   const [displayMeeting, setDisplayMeeting] = useState<MeetingRecord | null>(null);
   const [tab, setTab] = useState("brief");
   /* The transcript opens over the drawer; `highlight` is the passage a note point came from. */
   const [transcript, setTranscript] = useState<{ open: boolean; highlight: string[] }>({ open: false, highlight: [] });
-  if (meeting && meeting !== displayMeeting) {
+  /* Which date dialog is open, if any. */
+  const [dating, setDating] = useState<"send-invite" | "reschedule" | null>(null);
+  /* The meeting room replaces the popup while a meeting is running. */
+  const [live, setLive] = useState(false);
+  /* Completed meetings: decisions being edited, the transcript passage
+     a decision linked to, and what the copy button did. */
+  const [draft, setDraft] = useState<PlanDecision[] | null>(null);
+  const [focusId, setFocusId] = useState<string | null>(null);
+  const [copied, setCopied] = useState("");
+  const record = useDecisionRecord(displayMeeting?.id ?? "");
+  /* Set when the popup has been closed, so the next open starts fresh. */
+  const [wasClosed, setWasClosed] = useState(false);
+  if (!meeting && displayMeeting && !wasClosed) setWasClosed(true);
+  if (meeting && (meeting !== displayMeeting || wasClosed)) {
+    setWasClosed(false);
+    // A different meeting, or one that has just finished, starts on its first tab.
+    // Otherwise a moved meeting keeps the open tab.
+    const justDone = isDone(meeting) && !(displayMeeting && isDone(displayMeeting));
+    if (wasClosed || meeting.id !== displayMeeting?.id || justDone) {
+      setTab(isDone(meeting) ? "decisions" : "brief");
+      setDraft(null);
+      setFocusId(null);
+      setCopied("");
+    }
     setDisplayMeeting(meeting);
-    setTab("brief");
   }
   const openTranscript = (highlight: string[]) => setTranscript({ open: true, highlight });
 
@@ -602,22 +647,81 @@ export function MeetingDeskDrawer({ meeting, onClose }: MeetingDeskDrawerProps) 
 
   const openActions = shown.actionItems.filter((a) => a.status !== "completed").length;
 
-  function footerAction(): { label: string; variant: "primary" } {
-    if (shown!.status === "needs-prep") return { label: "Mark as Prepped", variant: "primary" };
-    if (shown!.status === "follow-up-pending") return { label: "Log Follow-up", variant: "primary" };
-    if (shown!.status === "completed") return { label: "View Summary", variant: "primary" };
-    return { label: "Start Meeting", variant: "primary" };
+  const done = isDone(shown);
+  const allowed = allowedActions(shown);
+  const can = (type: MeetingActionType) => allowed.includes(type);
+  const run = (type: MeetingActionType) => {
+    if (type === "send-invite" || type === "reschedule") setDating(type);
+    else onAction(shown!, { type });
+  };
+
+  /** The main next step for this status. `action` is omitted for steps that
+      open elsewhere and don't move the meeting. */
+  function footerAction(): { label: string; action?: MeetingActionType } {
+    if (shown!.status === "review-due") return { label: "Send invite", action: "send-invite" };
+    if (shown!.status === "cancelled") return { label: "Send new invite", action: "send-invite" };
+    if (shown!.status === "invite-sent") return { label: "Mark as confirmed", action: "confirm" };
+    if (shown!.status === "no-show") return { label: "Reschedule", action: "reschedule" };
+    if (shown!.status === "needs-prep") return { label: "Mark as Prepped", action: "prepped" };
+    if (shown!.status === "follow-up-pending") return { label: "Log Follow-up" };
+    if (shown!.status === "completed") return { label: "View decisions" };
+    return { label: "Start Meeting" };
   }
   const footer = footerAction();
+  const note = stageNote(shown, "pipeline");
+  /* A meeting can be started once its day has arrived. */
+  const canStart = can("complete");
+  const transcriptOfThis = MEETING_TRANSCRIPTS[shown.id];
+
+  function close() {
+    setDraft(null);
+    onClose();
+  }
+
+  function saveDraft() {
+    const changes = describeChanges(record.plans, draft!);
+    const at = stamp();
+    if (changes.length > 0) {
+      setDecisionRecord(shown!.id, {
+        ...record,
+        plans: draft!,
+        savedAt: at,
+        history: [...record.history, ...changes.map((c) => `${at} · ${ADVISOR_NAME} ${c} after the meeting`)],
+      });
+    }
+    setDraft(null);
+  }
+
+  async function copySummary() {
+    try {
+      await navigator.clipboard.writeText(clientSummary(`${shown!.meetingType} — what we discussed`, record.plans));
+      setCopied("Copied. Reasons are left out. Paste it into your message to the client.");
+    } catch {
+      setCopied("Couldn't copy. Check the browser's clipboard permission.");
+    }
+  }
+
+  if (live && meeting) {
+    return (
+      <MeetingRoom
+        meeting={shown}
+        onLeave={() => setLive(false)}
+        onEnd={() => {
+          setLive(false);
+          onAction(shown, { type: "complete" });
+        }}
+      />
+    );
+  }
 
   return (
     <>
-    <Modal open={!!meeting} onOpenChange={(open) => { if (!open) onClose(); }}>
+    <Modal open={!!meeting} onOpenChange={(open) => { if (!open) close(); }}>
       <ModalContent showClose={false} aria-label={`${shown.meetingType} — ${shown.client.name}`} className="max-w-[760px] h-[min(760px,calc(100vh-4rem))]">
         <ModalTitle className="sr-only">{shown.meetingType} — {shown.client.name}</ModalTitle>
 
         {/* Header: the meeting leads, the client sits on its own row beneath it. */}
-        <header className="shrink-0 border-b border-[var(--border-tertiary)] px-5 pt-6 pb-5">
+        <header className={cn("shrink-0 border-b border-[var(--border-tertiary)] px-5", done ? "pt-4 pb-3" : "pt-6 pb-5")}>
           <div className="flex items-start justify-between gap-4">
             <div className="min-w-0">
               <div className="flex items-center gap-3 flex-wrap">
@@ -655,17 +759,27 @@ export function MeetingDeskDrawer({ meeting, onClose }: MeetingDeskDrawerProps) 
                   render={<Button variant="tertiary" size="sm" iconOnly leadingIcon={<MoreHorizontal size={15} strokeWidth={1.75} />} aria-label="More options" />}
                 />
                 <DropdownMenuContent alignment="end">
-                  <DropdownMenuItem icon={<CalendarPlus size={14} strokeWidth={1.75} />}>Reschedule</DropdownMenuItem>
+                  {can("reschedule") && (
+                    <DropdownMenuItem icon={<CalendarPlus size={14} strokeWidth={1.75} />} onClick={() => run("reschedule")}>Reschedule</DropdownMenuItem>
+                  )}
+                  {can("complete") && (
+                    <DropdownMenuItem icon={<CheckCircle2 size={14} strokeWidth={1.75} />} onClick={() => run("complete")}>Mark as completed</DropdownMenuItem>
+                  )}
+                  {can("no-show") && (
+                    <DropdownMenuItem icon={<UserX size={14} strokeWidth={1.75} />} onClick={() => run("no-show")}>Mark as no-show</DropdownMenuItem>
+                  )}
                   <DropdownMenuItem icon={<FileDown size={14} strokeWidth={1.75} />}>Export summary</DropdownMenuItem>
-                  <DropdownMenuItem icon={<Ban size={14} strokeWidth={1.75} />}>Cancel meeting</DropdownMenuItem>
+                  {can("cancel") && (
+                    <DropdownMenuItem icon={<Ban size={14} strokeWidth={1.75} />} onClick={() => run("cancel")}>Cancel meeting</DropdownMenuItem>
+                  )}
                 </DropdownMenuContent>
               </DropdownMenu>
-              <Button variant="tertiary" size="sm" iconOnly leadingIcon={<X size={15} strokeWidth={2} />} onClick={onClose} aria-label="Close" />
+              <Button variant="tertiary" size="sm" iconOnly leadingIcon={<X size={15} strokeWidth={2} />} onClick={close} aria-label="Close" />
             </div>
           </div>
 
           {/* Client */}
-          <div className="mt-5 flex items-center justify-between gap-4 rounded-[var(--radius-lg)] bg-[var(--bg-secondary)] px-4 py-3">
+          <div className={cn("flex items-center justify-between gap-4 rounded-[var(--radius-lg)] bg-[var(--bg-secondary)] px-4", done ? "mt-3 py-2" : "mt-5 py-3")}>
             <div className="flex items-center gap-3 min-w-0">
               <Avatar size="md" initials={initials(shown.client.name)} />
               <div className="min-w-0">
@@ -681,7 +795,13 @@ export function MeetingDeskDrawer({ meeting, onClose }: MeetingDeskDrawerProps) 
             </Button>
           </div>
 
-          {shown.urgency === "urgent" && (
+          {note && !done && (
+            <p className="mt-4 rounded-[var(--radius-lg)] border border-[var(--border-secondary)] px-4 py-3 text-sm text-[var(--text-secondary)]">
+              <span className="font-semibold text-[var(--text-primary)]">{note}.</span> {shown.nextBestAction}
+            </p>
+          )}
+
+          {shown.urgency === "urgent" && !done && (
             <div className="mt-4 flex items-start gap-2.5 rounded-[var(--radius-lg)] bg-[var(--bg-status-error-subtle)] px-4 py-3">
               <Clock size={15} strokeWidth={2} className="text-[var(--text-status-error)] shrink-0 mt-0.5" />
               <div>
@@ -696,7 +816,14 @@ export function MeetingDeskDrawer({ meeting, onClose }: MeetingDeskDrawerProps) 
         <Tabs value={tab} onValueChange={(v) => setTab(v as string)} variant="line" className="flex flex-col flex-1 min-h-0">
           <div className="px-5 pt-5 shrink-0 border-b border-[var(--border-tertiary)]">
             <TabsList>
-              <TabsTrigger value="brief">Brief</TabsTrigger>
+              {done ? (
+                <>
+                  <TabsTrigger value="decisions">Decisions</TabsTrigger>
+                  <TabsTrigger value="transcript">Transcript</TabsTrigger>
+                </>
+              ) : (
+                <TabsTrigger value="brief">Brief</TabsTrigger>
+              )}
               <TabsTrigger value="actions">Actions{openActions > 0 ? ` (${openActions})` : ""}</TabsTrigger>
               <TabsTrigger value="send">Send</TabsTrigger>
               <TabsTrigger value="history">History</TabsTrigger>
@@ -704,6 +831,26 @@ export function MeetingDeskDrawer({ meeting, onClose }: MeetingDeskDrawerProps) 
             </TabsList>
           </div>
 
+          {done && (
+            <>
+              <TabsPanel value="decisions" className="flex-1 overflow-y-auto">
+                <DecisionsPanel
+                  meetingId={shown.id}
+                  record={record}
+                  draft={draft}
+                  onDraftChange={setDraft}
+                  onStartEditing={() => setDraft(record.plans)}
+                  onOpenAt={(id) => {
+                    setFocusId(id);
+                    setTab("transcript");
+                  }}
+                />
+              </TabsPanel>
+              <TabsPanel value="transcript" className="flex-1 overflow-y-auto">
+                <TranscriptPanel key={shown.id} meetingId={shown.id} plans={record.plans} focusId={transcriptOfThis ? focusId : null} onViewDecisions={() => setTab("decisions")} />
+              </TabsPanel>
+            </>
+          )}
           <TabsPanel value="brief" className="flex-1 overflow-y-auto px-5 py-5">
             <BriefTab meeting={shown} onViewNote={() => setTab("history")} onOpenTranscript={openTranscript} />
           </TabsPanel>
@@ -720,15 +867,73 @@ export function MeetingDeskDrawer({ meeting, onClose }: MeetingDeskDrawerProps) 
 
         {/* Sticky footer */}
         <div className="shrink-0 border-t border-[var(--border-tertiary)] px-5 py-4">
+          {done && (tab === "decisions" || tab === "transcript") ? (
+            <>
+              <p role="status" className={copied ? "mb-2 text-xs text-[var(--text-secondary)]" : "sr-only"}>{copied}</p>
+              <div className="flex items-center gap-2">
+                {draft ? (
+                  <>
+                    <Button variant="primary" size="md" className="flex-1" onClick={saveDraft}>Save changes</Button>
+                    <Button variant="secondary" size="md" onClick={() => setDraft(null)}>Discard</Button>
+                  </>
+                ) : tab === "transcript" ? (
+                  <Button variant="secondary" size="md" className="flex-1" onClick={() => setTab("decisions")}>Back to decisions</Button>
+                ) : (
+                  <>
+                    <Button variant="primary" size="md" className="flex-1" disabled={record.plans.length === 0} onClick={copySummary}>
+                      Copy summary for client
+                    </Button>
+                    <Button variant="secondary" size="md" onClick={() => setDraft(record.plans)}>
+                      {record.plans.length === 0 ? "Add decisions" : "Edit decisions"}
+                    </Button>
+                  </>
+                )}
+              </div>
+            </>
+          ) : (
           <div className="flex items-center gap-2">
-            <Button variant={footer.variant} size="md" className="flex-1" trailingIcon={<ChevronRight size={13} strokeWidth={2} />}>
+            <Button
+              variant="primary"
+              size="md"
+              className="flex-1"
+              trailingIcon={<ChevronRight size={13} strokeWidth={2} />}
+              // A meeting can't be started before its day.
+              disabled={footer.label === "Start Meeting" && !canStart}
+              onClick={footer.action ? () => run(footer.action!) : canStart ? () => setLive(true) : done ? () => setTab("decisions") : undefined}
+            >
               {footer.label}
             </Button>
-            <Button variant="secondary" size="md">Reschedule</Button>
+            {/* "Mark as Prepped" is the main step, but the meeting can still start. */}
+            {canStart && footer.action === "prepped" && (
+              <Button variant="secondary" size="md" onClick={() => setLive(true)}>Start meeting</Button>
+            )}
+            {/* On the day, the two likely outcomes sit beside the main action. */}
+            {can("complete") && (
+              <>
+                <Button variant="secondary" size="md" onClick={() => run("complete")}>Completed</Button>
+                <Button variant="secondary" size="md" onClick={() => run("no-show")}>No-show</Button>
+              </>
+            )}
+            {can("reschedule") && footer.action !== "reschedule" && (
+              <Button variant="secondary" size="md" onClick={() => run("reschedule")}>Reschedule</Button>
+            )}
           </div>
+          )}
         </div>
       </ModalContent>
     </Modal>
+
+      <ScheduleDialog
+        key={`${shown.id}-${dating ?? "closed"}`}
+        mode={dating}
+        clientName={shown.client.name}
+        minDate={MEETINGS_TODAY}
+        onCancel={() => setDating(null)}
+        onConfirm={(date) => {
+          onAction(shown, { type: dating!, date });
+          setDating(null);
+        }}
+      />
 
       {hasTranscript(shown.id) && (
         <TranscriptViewer

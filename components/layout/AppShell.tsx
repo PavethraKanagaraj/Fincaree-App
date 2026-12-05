@@ -19,7 +19,7 @@ export function AppShell({ children }: AppShellProps) {
       {/* Right: top + content */}
       <div className="flex flex-col flex-1 min-w-0 overflow-hidden">
         <TopNav />
-        <main className="flex-1 overflow-y-auto">
+        <main className="relative flex-1 overflow-y-auto">
           {children}
         </main>
       </div>

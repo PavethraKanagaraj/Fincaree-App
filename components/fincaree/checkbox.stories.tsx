@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { Checkbox } from "./checkbox";
 
 const meta = {
-  title: "Fincaree/Checkbox",
+  title: "Components/Checkbox",
   component: Checkbox,
   parameters: {
     docs: {

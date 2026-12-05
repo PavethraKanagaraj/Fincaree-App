@@ -1,5 +1,5 @@
 'use client'
-// Figma: E3iIKwdE2far5TdrPYla2z  node: 10390:14617
+// Figma: E5zafpV6OaItL3sqbbHjSP  node: 10390:14617
 // Page: Tabs
 // Style (prop `variant`): Pill | Line   ×   Orientation: Horizontal | Vertical
 // `variant`, not `style`: `style` stays React's inline-style prop (a custom
@@ -16,22 +16,29 @@ import { cn } from '@/lib/utils'
 // Passed from Tabs → TabsList → TabsTrigger so consumers don't repeat it.
 
 export type TabsVariant = 'pill' | 'line'
+/** Figma Size: sm (Small) | md (Medium) | lg (Large) */
+export type TabsSize = 'sm' | 'md' | 'lg'
 
 const TabsVariantContext = React.createContext<TabsVariant>('pill')
+const TabsSizeContext = React.createContext<TabsSize>('md')
 
 // ── Tabs (Root) ───────────────────────────────────────────────────────────────
 
 export interface TabsProps extends React.ComponentProps<typeof BaseTabs.Root> {
   /** Figma: Style — 'pill' (segmented) or 'line' (underline indicator) */
   variant?: TabsVariant
+  /** Figma: Size — applies to every trigger unless a trigger sets its own */
+  size?: TabsSize
 }
 
 export const Tabs = React.forwardRef<HTMLDivElement, TabsProps>(
-  ({ variant = 'pill', className, children, ...props }, ref) => (
+  ({ variant = 'pill', size = 'md', className, children, ...props }, ref) => (
     <TabsVariantContext.Provider value={variant}>
-      <BaseTabs.Root ref={ref} className={cn('fc-tabs-root', className)} {...props}>
-        {children}
-      </BaseTabs.Root>
+      <TabsSizeContext.Provider value={size}>
+        <BaseTabs.Root ref={ref} className={cn('fc-tabs-root', className)} {...props}>
+          {children}
+        </BaseTabs.Root>
+      </TabsSizeContext.Provider>
     </TabsVariantContext.Provider>
   )
 )
@@ -73,15 +80,22 @@ TabsList.displayName = 'TabsList'
 export interface TabsTriggerProps extends React.ComponentProps<typeof BaseTabs.Tab> {
   /** Leading icon node */
   icon?: React.ReactNode
+  /** Figma: Size — overrides the size from <Tabs> */
+  size?: TabsSize
+  /** Figma: count pill after the label (e.g. 12). Omit for none */
+  count?: number | string
 }
 
 export const TabsTrigger = React.forwardRef<HTMLButtonElement, TabsTriggerProps>(
-  ({ icon, className, children, ...props }, ref) => {
+  ({ icon, size: sizeProp, count, className, children, ...props }, ref) => {
     const variant = React.useContext(TabsVariantContext)
+    const ctxSize = React.useContext(TabsSizeContext)
+    const size = sizeProp ?? ctxSize
 
     return (
       <BaseTabs.Tab
         ref={ref}
+        data-size={size}
         className={cn(
           'fc-tabs-trigger',
           variant === 'pill' ? 'fc-tabs-trigger-pill' : 'fc-tabs-trigger-line',
@@ -95,6 +109,9 @@ export const TabsTrigger = React.forwardRef<HTMLButtonElement, TabsTriggerProps>
           </span>
         )}
         {children}
+        {count !== undefined && (
+          <span className="fc-tabs-count">{count}</span>
+        )}
       </BaseTabs.Tab>
     )
   }

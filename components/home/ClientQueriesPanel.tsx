@@ -14,7 +14,7 @@ import { Avatar } from "@/components/fincaree/avatar";
 import { Badge } from "@/components/fincaree/badge";
 import { Button } from "@/components/fincaree/button";
 import { Textarea } from "@/components/fincaree/textarea";
-import { Tabs, TabsList, TabsTrigger } from "@/components/fincaree/tabs";
+import { SegmentControl } from "@/components/fincaree/segment-control";
 import { Flag } from "lucide-react";
 import { CLIENT_QUERIES, planOfClient, queryDayNumber, queryLevel, type ClientQuery, type QueryLevel } from "./home-data";
 import type { PlanTier } from "@/components/report-queue/data";
@@ -177,18 +177,19 @@ export function ClientQueriesPanel() {
         <p className="text-sm text-[var(--text-tertiary)] mt-2">No queries right now.</p>
       ) : (
         <div className="mt-2">
-          {/* One tab per subscription, each with its waiting count. */}
-          <Tabs value={activePlan} onValueChange={(v) => setActivePlan(v as PlanTier)} variant="pill">
-            <TabsList aria-label="Subscription">
-              {groups.map(({ tier, pending }) => (
-                <TabsTrigger key={tier.plan} value={tier.plan}>
-                  <span aria-hidden="true" className="mr-1.5 inline-block h-2 w-2 rounded-full" style={{ backgroundColor: tier.dot }} />
-                  {tier.plan}
-                  <span className="ml-1.5 text-xs font-semibold tabular-nums text-[var(--text-tertiary)]">{pending.length}</span>
-                </TabsTrigger>
-              ))}
-            </TabsList>
-          </Tabs>
+          {/* One segment per subscription, each with its waiting count. */}
+          <SegmentControl
+            size="sm"
+            aria-label="Subscription"
+            value={activePlan}
+            onChange={(v) => setActivePlan(v as PlanTier)}
+            options={groups.map(({ tier, pending }) => ({
+              value: tier.plan,
+              label: tier.plan,
+              count: pending.length,
+              icon: <span className="inline-block h-2 w-2 rounded-full" style={{ backgroundColor: tier.dot }} />,
+            }))}
+          />
 
           {(() => {
             const group = groups.find((g) => g.tier.plan === activePlan) ?? groups[0];

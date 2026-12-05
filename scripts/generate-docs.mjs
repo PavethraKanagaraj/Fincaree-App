@@ -72,7 +72,7 @@ function leaves(node, path = []) {
     md += `\n## ${group}\n\n| Token | Light Mode | Dark Mode |\n|---|---|---|\n`
     for (const i of items) md += `| \`${i.name}\` | \`${i.light}\` | \`${i.dark}\` |\n`
   }
-  writeFileSync(join(root, 'design-system/docs/Semantics/semantic-colors.md'), md, 'utf8')
+  writeFileSync(join(root, 'design-system/collections/Semantics/semantic-colors.md'), md, 'utf8')
   console.log(`✅  semantic-colors.md — ${rows.length} tokens across ${groups.size} groups`)
 }
 
@@ -99,6 +99,6 @@ function leaves(node, path = []) {
     md += `\n## Colors/${group}\n\n| Step | Hex |\n|---|---|\n`
     for (const i of items.sort(numeric)) md += `| \`${i.step}\` | \`${i.hex}\` |\n`
   }
-  writeFileSync(join(root, 'design-system/docs/Foundations/Primitives.md'), md, 'utf8')
+  writeFileSync(join(root, 'design-system/collections/Foundations/Primitives.md'), md, 'utf8')
   console.log(`✅  Primitives.md — ${rows.length} primitives across ${groups.size} ramps`)
 }

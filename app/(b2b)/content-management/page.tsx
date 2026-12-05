@@ -49,11 +49,11 @@ import {
   CONTENT_TYPE_LABEL,
   assuredReturnLanguage,
   blockingOpenCount,
-  contentTypeKey,
+  LIBRARY_TYPE_ORDER,
+  libraryTypeOf,
   isSendableToClients,
   issueSeverity,
   needsCheckCount,
-  seedContentItems,
   typeDisabledReason,
   type ContentAudience,
   type ContentIntent,
@@ -61,9 +61,11 @@ import {
   type MeetingRef,
   type ReviewQueueItem,
 } from "@/components/client-suggestions/delivery-data";
+import { useContentItems } from "@/components/client-suggestions/content-store";
+import { CampaignPicker } from "@/components/growth/CampaignPicker";
+import { tagContent } from "@/components/growth/growth-store";
 import { getFormatVisual } from "@/components/client-suggestions/content-visual";
 import {
-  CONTENT_ITEMS,
   CLIENTS,
   FINNY_SUGGESTIONS,
   AUDIT_LOG,
@@ -110,16 +112,7 @@ type PageView = "send" | "library" | "marketing" | "log";
 /* ─── Type tabs (Library view) — "what kind of content am I looking for?" ─── */
 type TypeTab = ContentTypeKey;
 
-/* Same types, same order as the Add content panel in Assign content. No "All" tab:
-   the advisor always picks the kind of content first. */
-const TYPE_TAB_ORDER: ContentTypeKey[] = ["learning-path", "pdf", "video", "image-post", "message", "simulation", "workshop", "presentation"];
-
-/* Courses are listed under Workshop. */
-const tabOf = (i: ContentItem): TypeTab => {
-  const k = contentTypeKey(i);
-  return k === "course" ? "workshop" : k;
-};
-const TYPE_TABS: { id: TypeTab; label: string }[] = TYPE_TAB_ORDER.map((id) => ({ id, label: CONTENT_TYPE_LABEL[id] }));
+const TYPE_TABS: { id: TypeTab; label: string }[] = LIBRARY_TYPE_ORDER.map((id) => ({ id, label: CONTENT_TYPE_LABEL[id] }));
 
 /* ════════════════════════════════════════════════ */
 /* The Suspense boundary is for useSearchParams: other pages link here with ?open=<id> to land on one item. */
@@ -132,7 +125,8 @@ export default function ContentStudioPageRoute() {
 }
 
 function ContentStudioPage() {
-  const [items, setItems] = useState<ContentItem[]>(() => seedContentItems(CONTENT_ITEMS));
+  /* Shared with Growth and the meeting room, so approvals show there too. */
+  const [items, setItems] = useContentItems();
   const [auditLog, setAuditLog] = useState<AuditEntry[]>(AUDIT_LOG);
   /* Marketing changes (scheduling, per-lead pauses and sends) are logged by the shared store. */
   const { events: marketingEvents } = useMarketing();
@@ -149,6 +143,7 @@ function ContentStudioPage() {
   const [createOpen, setCreateOpen] = useState(false);
   /* Create flow: audience first, because it decides the rules; then type; then settings. */
   const [createAudience, setCreateAudience] = useState<ContentAudience>("clients");
+  const [createCampaign, setCreateCampaign] = useState("none");
   const [createType, setCreateType] = useState<ContentTypeKey | null>(null);
   const [createIntent, setCreateIntent] = useState<ContentIntent>("learn");
   const [createAi, setCreateAi] = useState(false);
@@ -181,10 +176,20 @@ function ContentStudioPage() {
     const target = items.find((i) => i.id === openId);
     if (target) {
       setView("library");
-      setTab(tabOf(target));
+      setTab(libraryTypeOf(target));
       setSelected(target);
       setDrawerOpen(true);
     }
+  }
+  /* Arriving from a campaign card with ?campaign=<id>: open Create for public content, already filed under that campaign. */
+  const campaignParam = useSearchParams().get("campaign");
+  const [handledCampaign, setHandledCampaign] = useState<string | null>(null);
+  if (campaignParam && handledCampaign !== campaignParam) {
+    setHandledCampaign(campaignParam);
+    setView("library");
+    openCreate();
+    setCreateAudience("public");
+    setCreateCampaign(campaignParam);
   }
   /* Sequence Builder seed — a new nonce re-applies the selection. */
   const [builderSeed, setBuilderSeed] = useState<{
@@ -221,8 +226,8 @@ function ContentStudioPage() {
   }, [auditLog, items]);
 
   const tabCounts = useMemo(() => {
-    const m = Object.fromEntries(TYPE_TAB_ORDER.map((t) => [t, 0])) as Record<TypeTab, number>;
-    for (const i of items) m[tabOf(i)] += 1;
+    const m = Object.fromEntries(LIBRARY_TYPE_ORDER.map((t) => [t, 0])) as Record<TypeTab, number>;
+    for (const i of items) m[libraryTypeOf(i)] += 1;
     return m;
   }, [items]);
 
@@ -241,7 +246,7 @@ function ContentStudioPage() {
     let list = items;
 
     /* Type tab; the board sorts what is left into status columns. */
-    list = list.filter((i) => tabOf(i) === tab);
+    list = list.filter((i) => libraryTypeOf(i) === tab);
     if (topicFilter !== "all") list = list.filter((i) => i.topic === topicFilter);
 
     /* Search */
@@ -480,6 +485,7 @@ function ContentStudioPage() {
     setCreateScoped(scoped && Boolean(type));
     setCreateType(type ?? null);
     setCreateAudience("clients");
+    setCreateCampaign("none");
     setCreateIntent(type === "simulation" ? "explore" : "learn");
     setCreateAi(false);
     setCreateMode(type && canUpload(type) ? mode : "create");
@@ -491,7 +497,7 @@ function ContentStudioPage() {
 
   /** Starts a Draft. The automatic check runs on save, so the new item arrives already checked
       — and still needs the advisor's approval before it can be sent. */
-  function createDraft(kind: ContentTypeKey, opts: { audience: ContentAudience; intent: ContentIntent; ai: boolean; file?: File | null; text?: string }) {
+  function createDraft(kind: ContentTypeKey, opts: { audience: ContentAudience; intent: ContentIntent; ai: boolean; file?: File | null; text?: string; campaignId?: string }) {
     const id = `ct-new-${Date.now()}`;
     const base = {
       id,
@@ -549,6 +555,7 @@ function ContentStudioPage() {
 
     draft = { ...draft, compliance: checkedReview(draft) };
     setItems((prev) => [draft, ...prev]);
+    if (opts.campaignId && opts.campaignId !== "none") tagContent(draft.id, opts.campaignId);
     logAudit({
       action: "created",
       itemName: draft.title,
@@ -556,7 +563,7 @@ function ContentStudioPage() {
       detail: `${CONTENT_AUDIENCE_LABEL[opts.audience]} · ${CONTENT_INTENT_LABEL[opts.intent]}${opts.ai ? " · AI-assisted" : ""}${opts.file ? ` · Uploaded ${opts.file.name}` : ""}`,
     });
     setCreateOpen(false);
-    setTab(tabOf(draft));
+    setTab(libraryTypeOf(draft));
     setSelected(draft);
     setDrawerTab("compliance");
     setDrawerOpen(true);
@@ -976,6 +983,7 @@ function ContentStudioPage() {
             {/* Step 3 — settings, once a type is picked */}
             {createType && (
               <div className="px-5 pt-4 space-y-4">
+                {createAudience === "public" && <CampaignPicker value={createCampaign} onChange={setCreateCampaign} />}
                 {canUpload(createType) && (
                   <fieldset>
                     {!createScoped && createType !== "message" && <legend className="text-xs font-semibold text-[var(--text-tertiary)] uppercase tracking-wider mb-2">How do you want to add it?</legend>}
@@ -1127,6 +1135,7 @@ function ContentStudioPage() {
                   ai: createAi,
                   file: (createMode === "upload" || createType === "message") && canUpload(createType) ? createFile : null,
                   text: createType === "message" ? createMessage.trim() : undefined,
+                  campaignId: createAudience === "public" ? createCampaign : undefined,
                 })
               }
             >

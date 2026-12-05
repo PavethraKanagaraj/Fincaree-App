@@ -49,7 +49,7 @@ export const columnOf = (item: ContentItem): ColumnId => {
 /** Whether a card may be dropped on a column; when not, why (shown to the advisor). */
 export type MoveCheck = { ok: true } | { ok: false; reason: string };
 
-const COLUMNS: { id: ColumnId; label: string; accent: string; action: string; empty: string }[] = [
+export const BOARD_COLUMNS: { id: ColumnId; label: string; accent: string; action: string; empty: string }[] = [
   { id: "active", label: "Active", accent: "var(--icon-brand-primary)", action: "Send", empty: "No client is part-way through any of these" },
   { id: "ready", label: "Ready to send", accent: "var(--icon-status-success)", action: "Send", empty: "Nothing approved yet" },
   { id: "needs-check", label: "Needs check", accent: "var(--icon-status-warning)", action: "Review", empty: "Nothing waiting on a check" },
@@ -92,7 +92,7 @@ export function ContentBoard({ items, selectedId, onSelect, checkedIds, onToggle
 
   return (
     <div className="fc-board-scroller">
-      {COLUMNS.map((col) => {
+      {BOARD_COLUMNS.map((col) => {
         let colItems = items.filter((i) => columnOf(i) === col.id);
         if (col.id === "active") {
           const rate = (i: ContentItem) => i.engagement.completionRate;

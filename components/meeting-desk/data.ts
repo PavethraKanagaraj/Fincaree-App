@@ -11,98 +11,83 @@ export type MeetingType =
   | "Proposal Walkthrough"
   | "Annual Plan Review"
   | "Family Wealth Review"
+  | "Quarterly Review"
   | "Follow-up Call";
 
 export type MeetingStatus =
-  // ① Needs prep
+  // Pipeline: scheduling
+  | "review-due"
+  | "invite-sent"
+  // Pipeline: confirmed by the client (Confirmed or Upcoming by date)
   | "needs-prep"
-  // ② Upcoming (includes rescheduled — new slot, same pipeline)
   | "scheduled"
   | "prepped"
-  | "rescheduled"
-  // ③ Cancelled by client
+  // Outcomes
   | "cancelled"
-  // ④ Completed
+  | "no-show"
   | "completed"
   | "follow-up-pending";
 
-export type MeetingStageId = "needs-prep" | "upcoming" | "cancelled" | "follow-up" | "completed";
+/* A meeting has one status. Where it shows is worked out from that status and
+   its date, so cards move by themselves:
+     Pipeline  Review Due → Invite Sent → Confirmed → Upcoming
+     Outcomes  Rescheduled · Cancelled · Completed · No-show
+   "Rescheduled" is an event, not a status: the meeting goes back to Invite Sent
+   with its new date (rescheduledFrom keeps the old one). A cancelled meeting
+   leaves the pipeline, but its review stays in Review Due until it happens. */
+
+export type BoardView = "pipeline" | "outcomes";
+export type PipelineStageId = "review-due" | "invite-sent" | "confirmed" | "upcoming";
+export type OutcomeId = "rescheduled" | "cancelled" | "completed" | "no-show";
+export type MeetingStageId = PipelineStageId | OutcomeId;
 
 export interface MeetingStage {
   id: MeetingStageId;
-  number: number;
   label: string;
-  statuses: MeetingStatus[];
+  /** What belongs here, and what happens next. */
+  hint: string;
   accent: string;
 }
 
-export const MEETING_STAGES: MeetingStage[] = [
-  {
-    id: "needs-prep",
-    number: 1,
-    label: "Needs Prep",
-    statuses: ["needs-prep"],
-    accent: "var(--color-error-500)",
-  },
-  {
-    id: "upcoming",
-    number: 2,
-    label: "Upcoming",
-    statuses: ["scheduled", "prepped", "rescheduled"],
-    accent: "var(--color-success-700)",
-  },
-  {
-    id: "cancelled",
-    number: 3,
-    label: "Cancelled",
-    statuses: ["cancelled"],
-    accent: "var(--color-warning-700)",
-  },
-  {
-    id: "follow-up",
-    number: 4,
-    label: "Follow-up",
-    statuses: ["follow-up-pending"],
-    accent: "var(--color-brand-600)",
-  },
-  {
-    id: "completed",
-    number: 5,
-    label: "Completed",
-    statuses: ["completed"],
-    accent: "var(--color-grey-500)",
-  },
+export const PIPELINE_STAGES: MeetingStage[] = [
+  { id: "review-due", label: "Review Due", hint: "Needs an invite", accent: "var(--color-warning-700)" },
+  { id: "invite-sent", label: "Invite Sent", hint: "Waiting for the client to confirm", accent: "var(--color-grey-500)" },
+  { id: "confirmed", label: "Confirmed", hint: "Accepted, more than 2 days away", accent: "var(--color-brand-600)" },
+  { id: "upcoming", label: "Upcoming", hint: "Within 2 days — get ready", accent: "var(--color-success-700)" },
+];
+
+export const OUTCOME_STAGES: MeetingStage[] = [
+  { id: "rescheduled", label: "Rescheduled", hint: "Back in scheduling with a new date", accent: "var(--color-grey-500)" },
+  { id: "cancelled", label: "Cancelled", hint: "Review stays due until it happens", accent: "var(--color-warning-700)" },
+  { id: "completed", label: "Completed", hint: "Finish the report and actions", accent: "var(--color-success-700)" },
+  { id: "no-show", label: "No-show", hint: "Reconnect and reschedule", accent: "var(--color-error-500)" },
 ];
 
 export type StatusBadgeColor = "gray" | "brand" | "error" | "warning" | "success" | "gray-blue";
 
 export const STATUS_LABELS: Record<MeetingStatus, string> = {
+  "review-due": "Review Due",
+  "invite-sent": "Invite Sent",
   "needs-prep": "Needs Prep",
   scheduled: "Scheduled",
   prepped: "Prepped & Ready",
-  rescheduled: "Rescheduled",
   cancelled: "Cancelled",
+  "no-show": "No-show",
   completed: "Completed",
   "follow-up-pending": "Follow-up Pending",
 };
 
 export const STATUS_COLORS: Record<MeetingStatus, StatusBadgeColor> = {
+  "review-due": "warning",
+  "invite-sent": "gray",
   "needs-prep": "error",
   scheduled: "gray",
   prepped: "success",
-  rescheduled: "gray-blue",
   cancelled: "warning",
+  "no-show": "error",
   completed: "gray",
   "follow-up-pending": "warning",
 };
-
-const STATUS_TO_STAGE = new Map<MeetingStatus, MeetingStageId>(
-  MEETING_STAGES.flatMap((stage) => stage.statuses.map((status) => [status, stage.id] as const))
-);
-
-export function stageForStatus(status: MeetingStatus): MeetingStageId {
-  return STATUS_TO_STAGE.get(status) ?? "needs-prep";
-}
 
 export type PlanTier = "Gold" | "Platinum" | "Silver";
 
@@ -169,7 +154,7 @@ export interface MeetingRecord {
   dateLabel: string; // "Tomorrow", "Today 3:00 PM"
   urgency: "urgent" | "soon" | "upcoming" | null;
   duration: string;
-  mode: "Video" | "In-person" | "Phone";
+  mode: "Video";
   status: MeetingStatus;
 
   /* Feature 2 — Pre-meeting brief */
@@ -195,6 +180,14 @@ export interface MeetingRecord {
   /* Feature 8 — next best action */
   nextBestAction: string;
 
+  /* Scheduling history, set as the meeting moves */
+  /** The date it was moved from. Set means "this was rescheduled". */
+  rescheduledFrom?: string;
+  cancelledOn?: string;
+  inviteSentOn?: string;
+  /** Created for a no-show. */
+  followUpTask?: { text: string; due: string };
+
   /* Feature 9 — audit */
   complianceLogged: boolean;
   adviceNoteLogged: boolean;
@@ -203,6 +196,41 @@ export interface MeetingRecord {
 /** The day the mock data's relative labels ("Today", "In 3 days") are written
     from. The calendar uses it to mark today. */
 export const MEETINGS_TODAY = "2025-05-19";
+
+/* A record with no brief, history or materials yet. */
+function bare(
+  r: Pick<MeetingRecord, "id" | "client" | "meetingType" | "date" | "dateLabel" | "status" | "nextBestAction"> & Partial<MeetingRecord>
+): MeetingRecord {
+  return {
+    urgency: null,
+    duration: "45 min",
+    mode: "Video",
+    briefPoints: [],
+    alerts: [],
+    lastMeetingSummary: null,
+    lastMeetingDate: null,
+    lastMeetingDetail: null,
+    communicationLog: [],
+    actionItems: [],
+    suggestedMaterials: [],
+    materialsComplianceChecked: false,
+    reportAttached: null,
+    finnySuggestion: null,
+    recentlySent: [],
+    complianceLogged: false,
+    adviceNoteLogged: false,
+    ...r,
+  };
+}
+
+const SCHEDULING_SAMPLES: MeetingRecord[] = [
+  bare({ id: "M015", client: { name: "Priya Sharma", id: "C12347", plan: "Gold" }, meetingType: "Annual Plan Review", date: "2025-05-28T00:00:00", dateLabel: "Due in 9 days", status: "review-due", nextBestAction: "Send an invite with two or three time options." }),
+  bare({ id: "M016", client: { name: "Suresh Kumar", id: "C12348", plan: "Platinum" }, meetingType: "Family Wealth Review", date: "2025-05-24T11:00:00", dateLabel: "In 5 days", status: "invite-sent", inviteSentOn: "17 May", nextBestAction: "Waiting for a reply. Send a reminder if there is none by tomorrow." }),
+  bare({ id: "M017", client: { name: "Neha Joshi", id: "C12349", plan: "Gold" }, meetingType: "Annual Plan Review", date: "2025-05-26T10:00:00", dateLabel: "In 7 days", status: "invite-sent", inviteSentOn: "18 May", rescheduledFrom: "18 May", nextBestAction: "Waiting for the client to confirm the new date." }),
+  bare({ id: "M018", client: { name: "Rahul Singh", id: "C12350", plan: "Silver" }, meetingType: "Annual Plan Review", date: "2025-05-18T12:00:00", dateLabel: "Yesterday", status: "cancelled", cancelledOn: "17 May", nextBestAction: "The review is still due. Send a new invite." }),
+  bare({ id: "M019", client: { name: "Meera Krishnan", id: "C12357", plan: "Silver" }, meetingType: "Financial Blueprint Review", date: "2025-05-17T09:30:00", dateLabel: "2 days ago", status: "no-show", followUpTask: { text: "Reconnect and reschedule", due: "Today" }, nextBestAction: "Call or message the client, then offer a new time." }),
+  bare({ id: "M020", client: { name: "Divya Pillai", id: "C12355", plan: "Platinum" }, meetingType: "Quarterly Review", date: "2025-05-22T11:30:00", dateLabel: "In 3 days", status: "scheduled", urgency: "upcoming", nextBestAction: "Prepare the quarter's portfolio summary." }),
+];
 
 export const MEETINGS: MeetingRecord[] = [
   {
@@ -268,7 +296,7 @@ export const MEETINGS: MeetingRecord[] = [
     dateLabel: "Today 3:00 PM",
     urgency: "urgent",
     duration: "20 min",
-    mode: "Phone",
+    mode: "Video",
     status: "needs-prep",
     briefPoints: [
       "Education fund projection was flagged short by ₹4L last review.",
@@ -409,7 +437,7 @@ export const MEETINGS: MeetingRecord[] = [
     dateLabel: "5 days ago",
     urgency: null,
     duration: "25 min",
-    mode: "Phone",
+    mode: "Video",
     status: "follow-up-pending",
     briefPoints: ["Insurance review report was well received — client wants to proceed with implementation."],
     alerts: [],
@@ -628,7 +656,7 @@ export const MEETINGS: MeetingRecord[] = [
     dateLabel: "11 days ago",
     urgency: null,
     duration: "45 min",
-    mode: "In-person",
+    mode: "Video",
     status: "completed",
     briefPoints: ["Annual portfolio summary approved and shared with client."],
     alerts: [],
@@ -750,7 +778,7 @@ export const MEETINGS: MeetingRecord[] = [
     dateLabel: "2 days ago",
     urgency: null,
     duration: "20 min",
-    mode: "Phone",
+    mode: "Video",
     status: "completed",
     briefPoints: ["Tax optimisation report acknowledged by client — no further questions."],
     alerts: [],
@@ -785,7 +813,7 @@ export const MEETINGS: MeetingRecord[] = [
     dateLabel: "In 2 days",
     urgency: "soon",
     duration: "20 min",
-    mode: "Phone",
+    mode: "Video",
     status: "needs-prep",
     briefPoints: ["Client requested changes to the equity split in the asset allocation review."],
     alerts: ["Revision requested — equity split needs rework"],
@@ -819,11 +847,180 @@ export const MEETINGS: MeetingRecord[] = [
     complianceLogged: false,
     adviceNoteLogged: false,
   },
+  ...SCHEDULING_SAMPLES,
 ];
 
-export const MEETING_ATTENTION_STATS = {
-  today: 3,
-  needsPrep: MEETINGS.filter((m) => m.status === "needs-prep").length,
-  followUpsPending: MEETINGS.filter((m) => m.status === "follow-up-pending").length,
-  aiAssistance: MEETINGS.filter((m) => m.suggestedMaterials.length > 0 || m.alerts.length > 0).length,
-};
+/* ---- Where a meeting shows ---- */
+
+const DAY = 86_400_000;
+
+/** Whole days from the mock "today" to an ISO date. */
+export function daysFromToday(iso: string): number {
+  return Math.round((Date.parse(iso.slice(0, 10)) - Date.parse(MEETINGS_TODAY)) / DAY);
+}
+
+/** The pipeline column for a meeting, or null once it has left the pipeline.
+    A cancelled meeting returns to Review Due: the review has not happened. */
+export function pipelineStageOf(m: MeetingRecord): PipelineStageId | null {
+  switch (m.status) {
+    case "review-due":
+    case "cancelled":
+      return "review-due";
+    case "invite-sent":
+      return "invite-sent";
+    case "needs-prep":
+    case "scheduled":
+    case "prepped":
+      return daysFromToday(m.date) <= 2 ? "upcoming" : "confirmed";
+    default:
+      return null;
+  }
+}
+
+/** The outcome column for a meeting, if it has one. */
+export function outcomeOf(m: MeetingRecord): OutcomeId | null {
+  if (m.status === "cancelled") return "cancelled";
+  if (m.status === "no-show") return "no-show";
+  if (m.status === "completed" || m.status === "follow-up-pending") return "completed";
+  return m.rescheduledFrom ? "rescheduled" : null;
+}
+
+export function stageOf(m: MeetingRecord, view: BoardView): MeetingStageId | null {
+  return view === "pipeline" ? pipelineStageOf(m) : outcomeOf(m);
+}
+
+export function stagesFor(view: BoardView): MeetingStage[] {
+  return view === "pipeline" ? PIPELINE_STAGES : OUTCOME_STAGES;
+}
+
+export function pipelineStageLabel(m: MeetingRecord): string | null {
+  const id = pipelineStageOf(m);
+  return PIPELINE_STAGES.find((s) => s.id === id)?.label ?? null;
+}
+
+/** One line on a card that explains why it is in this column. */
+export function stageNote(m: MeetingRecord, view: BoardView): string | null {
+  if (m.status === "cancelled") {
+    return view === "pipeline"
+      ? `Cancelled ${m.cancelledOn ?? ""} · review still due`
+      : `Cancelled ${m.cancelledOn ?? ""} · review is back in Review Due`;
+  }
+  if (m.status === "no-show") return m.followUpTask ? `Task: ${m.followUpTask.text} · due ${m.followUpTask.due}` : null;
+  if (m.status === "completed" || m.status === "follow-up-pending") {
+    const open = m.actionItems.filter((a) => a.status !== "completed").length;
+    const report = m.reportAttached ? "Report attached" : "No report yet";
+    return `${report} · ${open ? `${open} open action${open > 1 ? "s" : ""}` : "no open actions"}`;
+  }
+  if (m.rescheduledFrom) {
+    return view === "outcomes"
+      ? `Moved from ${m.rescheduledFrom} · now in ${pipelineStageLabel(m)}`
+      : `Rescheduled from ${m.rescheduledFrom}`;
+  }
+  if (m.status === "invite-sent" && m.inviteSentOn) return `Invite sent ${m.inviteSentOn} · awaiting reply`;
+  return null;
+}
+
+/* ---- Moving a meeting ---- */
+
+export type MeetingAction =
+  | { type: "send-invite"; date: string }
+  | { type: "reschedule"; date: string }
+  | { type: "confirm" }
+  | { type: "prepped" }
+  | { type: "cancel" }
+  | { type: "complete" }
+  | { type: "no-show" };
+
+export type MeetingActionType = MeetingAction["type"];
+
+/** What can be done next from a meeting's current status. */
+export function allowedActions(m: MeetingRecord): MeetingActionType[] {
+  switch (m.status) {
+    case "review-due":
+      return ["send-invite"];
+    case "cancelled":
+      return ["send-invite"];
+    case "no-show":
+      return ["reschedule"];
+    case "invite-sent":
+      return ["confirm", "reschedule", "cancel"];
+    case "needs-prep":
+    case "scheduled":
+    case "prepped": {
+      const due = daysFromToday(m.date) <= 0;
+      return [
+        ...(m.status === "needs-prep" ? (["prepped"] as const) : []),
+        // An outcome can only be recorded once the meeting day has arrived.
+        ...(due ? (["complete", "no-show"] as const) : []),
+        "reschedule",
+        "cancel",
+      ];
+    }
+    default:
+      return [];
+  }
+}
+
+const shortDate = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+
+export function relativeLabel(iso: string): string {
+  const d = daysFromToday(iso);
+  if (d === 0) return "Today";
+  if (d === 1) return "Tomorrow";
+  if (d === -1) return "Yesterday";
+  return d > 0 ? `In ${d} days` : `${-d} days ago`;
+}
+
+/** The meeting after an action. `date` values are YYYY-MM-DD. */
+export function applyMeetingAction(m: MeetingRecord, action: MeetingAction): MeetingRecord {
+  const today = shortDate(MEETINGS_TODAY);
+  switch (action.type) {
+    case "send-invite":
+    case "reschedule": {
+      const date = `${action.date}T00:00:00`;
+      return {
+        ...m,
+        status: "invite-sent",
+        date,
+        dateLabel: relativeLabel(date),
+        urgency: null,
+        inviteSentOn: today,
+        // A first invite is not a reschedule; moving or re-booking one is.
+        rescheduledFrom: action.type === "reschedule" || m.status === "cancelled" ? shortDate(m.date) : undefined,
+        cancelledOn: undefined,
+        followUpTask: undefined,
+        nextBestAction: "Waiting for the client to confirm the new date.",
+      };
+    }
+    case "confirm": {
+      const soon = daysFromToday(m.date) <= 2;
+      return { ...m, status: "needs-prep", urgency: soon ? "urgent" : "upcoming", nextBestAction: "Prepare the pre-meeting brief." };
+    }
+    case "prepped":
+      return { ...m, status: "prepped", nextBestAction: "Brief is ready for the meeting." };
+    case "cancel":
+      return { ...m, status: "cancelled", urgency: null, cancelledOn: today, nextBestAction: "The review is still due. Send a new invite." };
+    case "complete":
+      return { ...m, status: "follow-up-pending", urgency: null, rescheduledFrom: undefined, nextBestAction: "Share the report and track the agreed actions." };
+    case "no-show":
+      return {
+        ...m,
+        status: "no-show",
+        urgency: null,
+        rescheduledFrom: undefined,
+        followUpTask: { text: "Reconnect and reschedule", due: "Today" },
+        nextBestAction: "Call or message the client, then offer a new time.",
+      };
+  }
+}
+
+export function attentionStats(meetings: MeetingRecord[]) {
+  return {
+    today: 3,
+    needsPrep: meetings.filter((m) => m.status === "needs-prep").length,
+    followUpsPending: meetings.filter((m) => m.status === "follow-up-pending").length,
+    aiAssistance: meetings.filter((m) => m.suggestedMaterials.length > 0 || m.alerts.length > 0).length,
+  };
+}
+
+export const MEETING_ATTENTION_STATS = attentionStats(MEETINGS);

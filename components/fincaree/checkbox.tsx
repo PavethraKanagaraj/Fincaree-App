@@ -3,7 +3,7 @@
 /**
  * Fincaree Checkbox Component
  *
- * Figma source: E3iIKwdE2far5TdrPYla2z  node: 10066:970 ("Checkbox base")
+ * Figma source: E5zafpV6OaItL3sqbbHjSP  node: 10066:970 ("Checkbox base")
  * Variants: size (sm 16px / md 20px), checked, indeterminate, disabled
  *
  * The native input stays in the DOM (visually hidden) and drives every

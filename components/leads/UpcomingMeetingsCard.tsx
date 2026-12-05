@@ -51,10 +51,12 @@ function agendaTitle(d: Date): { lead: string | null; date: string } {
 }
 
 interface UpcomingMeetingsCardProps {
+  /** No border, background, padding or visible title, for sitting inside a shared card. */
+  bare?: boolean;
   onOpenLead: (lead: PipelineLead) => void;
 }
 
-export function UpcomingMeetingsCard({ onOpenLead }: UpcomingMeetingsCardProps) {
+export function UpcomingMeetingsCard({ onOpenLead, bare }: UpcomingMeetingsCardProps) {
   const router = useRouter();
   const [selected, setSelected] = useState<Date>(PIPELINE_TODAY);
 
@@ -65,10 +67,11 @@ export function UpcomingMeetingsCard({ onOpenLead }: UpcomingMeetingsCardProps) 
   const atToday = isSameDay(selected, PIPELINE_TODAY);
 
   return (
-    <section className="rounded-[var(--radius-xl)] border border-[var(--border-tertiary)] bg-[var(--bg-primary)] p-4 h-full flex flex-col">
+    <section className={bare ? "flex flex-col" : "rounded-[var(--radius-xl)] border border-[var(--border-tertiary)] bg-[var(--bg-primary)] p-4 h-full flex flex-col"}>
       {/* Header */}
-      <div className="flex items-center justify-between gap-3">
-        <h2 className="text-base font-semibold text-[var(--text-primary)]">Upcoming Meetings</h2>
+      <div className={bare ? "flex items-center justify-end gap-3" : "flex items-center justify-between gap-3"}>
+        {/* Inside the shared Today widget, that widget's heading and tab name this panel. */}
+        {bare ? <h3 className="sr-only">Upcoming meetings</h3> : <h2 className="text-base font-semibold text-[var(--text-primary)]">Upcoming Meetings</h2>}
         <button
           type="button"
           onClick={() => router.push("/meetings")}

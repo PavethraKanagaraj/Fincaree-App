@@ -87,9 +87,9 @@ For all React, TypeScript, component implementation, or UI-code tasks:
 
 | Item | Value |
 |---|---|
-| Figma file key | `E3iIKwdE2far5TdrPYla2z` |
+| Figma file key | `E5zafpV6OaItL3sqbbHjSP` (`optimized-DS-Master-File`) |
 | JSON tokens | `design-system/figma/` |
-| Documentation | `design-system/docs/` |
+| Documentation | `design-system/collections/` |
 | Rules | `design-system/rules/` |
 
 ### Rules files

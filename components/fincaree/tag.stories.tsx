@@ -1,7 +1,7 @@
 import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { fn } from "storybook/test";
-import { Calendar, Star, Users } from "lucide-react";
+import { Calendar, ShieldCheck, Star, Users } from "lucide-react";
 import { Tag, type TagColor, type TagProps, type TagSize } from "./tag";
 
 /* onRemove / onCheckedChange switch their sub-elements on just by being
@@ -14,7 +14,7 @@ const ICONS = {
   Star: <Star />,
   Users: <Users />,
 };
-const COLORS: TagColor[] = ["grey", "brand", "success", "warning", "error"];
+const COLORS: TagColor[] = ["grey", "brand", "success", "warning", "error", "info"];
 const SIZES: TagSize[] = ["sm", "md", "lg"];
 
 const onRemove = fn().mockName("onRemove");
@@ -40,7 +40,7 @@ function Render({ removable, selectable, checked, ...args }: Args) {
 }
 
 const meta = {
-  title: "Fincaree/Tag",
+  title: "Components/Tag",
   component: Tag,
   parameters: {
     docs: {
@@ -164,6 +164,7 @@ const ACTIONS: { label: string; props: Partial<TagProps> }[] = [
   { label: "Disabled", props: { onRemove: () => {}, disabled: true } },
   { label: "Checkbox", props: { checked: true, onCheckedChange: () => {} } },
   { label: "Count", props: { count: 5 } },
+  { label: "Selected", props: { selected: true } },
 ];
 
 function Matrix({ size }: { size: TagSize }) {
@@ -215,4 +216,93 @@ export const MatrixLg: Story = {
   name: "Matrix · lg",
   parameters: { layout: "padded" },
   render: () => <Matrix size="lg" />,
+};
+
+/* ── All variants — the Figma "Tag Component — All Variants" layout (13676:214):
+   three size sections, colours as rows, the eight type patterns as columns. ── */
+
+const SHOWCASE_COLORS: { label: string; color: TagColor }[] = [
+  { label: "Neutral", color: "grey" },
+  { label: "Brand", color: "brand" },
+  { label: "Success", color: "success" },
+  { label: "Warning", color: "warning" },
+  { label: "Danger", color: "error" },
+  { label: "Info", color: "info" },
+];
+const SHOWCASE_SIZES: { label: string; size: TagSize }[] = [
+  { label: "Small (sm)", size: "sm" },
+  { label: "Medium (md)", size: "md" },
+  { label: "Large (lg)", size: "lg" },
+];
+const SHOWCASE_TYPES = [
+  "Basic", "Dot", "Icon", "Closeable", "Icon + Close", "Avatar", "Count", "Selected",
+];
+const AvatarIcon = () => (
+  <svg viewBox="0 0 16 16" aria-hidden="true">
+    <circle cx="8" cy="8" r="8" fill="var(--color-brand-100)" />
+    <circle cx="8" cy="6.2" r="2.8" fill="var(--color-brand-500)" />
+    <path d="M2.6 14.2a5.6 5.6 0 0 1 10.8 0A8 8 0 0 1 2.6 14.2Z" fill="var(--color-brand-500)" />
+  </svg>
+);
+
+function tagFor(type: string, color: TagColor, size: TagSize, label: string) {
+  const noop = () => {};
+  const shield = <ShieldCheck strokeWidth={1.5} aria-hidden="true" />;
+  switch (type) {
+    case "Basic": return <Tag size={size} color={color}>{label}</Tag>;
+    case "Dot": return <Tag size={size} color={color} dot>{label}</Tag>;
+    case "Icon": return <Tag size={size} color={color} icon={shield}>{label}</Tag>;
+    case "Closeable": return <Tag size={size} color={color} onRemove={noop}>{label}</Tag>;
+    case "Icon + Close": return <Tag size={size} color={color} icon={shield} onRemove={noop}>{label}</Tag>;
+    case "Avatar": return <Tag size={size} color={color} icon={<AvatarIcon />}>{label}</Tag>;
+    case "Count": return <Tag size={size} color={color} count={24}>Clients</Tag>;
+    case "Selected": return <Tag size={size} color={color} selected>{label}</Tag>;
+    default: return null;
+  }
+}
+
+function AllVariants() {
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: 32 }}>
+      {SHOWCASE_SIZES.map((sz) => (
+        <section key={sz.size}>
+          <h3 style={{ fontSize: 16, fontWeight: 600, margin: "0 0 16px", color: "var(--text-primary)" }}>
+            {sz.label}
+          </h3>
+          <table style={{ borderCollapse: "separate", borderSpacing: "0 12px" }}>
+            <thead>
+              <tr>
+                <th style={{ width: 96 }} />
+                {SHOWCASE_TYPES.map((t) => (
+                  <th key={t} scope="col" style={{ fontSize: 11, fontWeight: 600, padding: "0 12px", color: "var(--text-primary)", textAlign: "center" }}>
+                    {t}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {SHOWCASE_COLORS.map((c) => (
+                <tr key={c.label}>
+                  <th scope="row" style={{ fontSize: 12, fontWeight: 600, textAlign: "left", color: "var(--text-primary)", paddingRight: 12 }}>
+                    {c.label}
+                  </th>
+                  {SHOWCASE_TYPES.map((t) => (
+                    <td key={t} style={{ padding: "0 12px", textAlign: "center" }}>
+                      {tagFor(t, c.color, sz.size, t === "Selected" ? "Selected" : t === "Basic" ? "Basic" : "Label")}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+      ))}
+    </div>
+  );
+}
+
+export const AllVariantsShowcase: Story = {
+  name: "All variants (Figma showcase)",
+  parameters: { layout: "padded" },
+  render: () => <AllVariants />,
 };

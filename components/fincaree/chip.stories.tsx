@@ -83,7 +83,7 @@ function Render({ selectable, removable, clickable, selected, ...args }: Args) {
 }
 
 const meta = {
-  title: "Fincaree/Chip",
+  title: "Components/Chip",
   component: Chip,
   parameters: {
     docs: {

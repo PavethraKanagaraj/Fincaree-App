@@ -1,0 +1,225 @@
+button/brand/link brand/default/background|#ffffff|#202227
+button/brand/link brand/default/border|#ffffff00|#ffffff00
+button/brand/link brand/default/icon|#2f7d6b|#3d9480
+button/brand/link brand/default/text|#164f44|#8ecbba
+button/brand/link brand/disabled/background|#ffffff|#202227
+button/brand/link brand/disabled/border|#ffffff00|#ffffff00
+button/brand/link brand/disabled/icon|#6b7280|#606773
+button/brand/link brand/disabled/text|#6b7280|#606773
+button/brand/link brand/hover/background|#ffffff|#202227
+button/brand/link brand/hover/border|#ffffff00|#ffffff00
+button/brand/link brand/hover/icon|#226657|#5aaf99
+button/brand/link brand/hover/text|#226657|#5aaf99
+button/brand/link brand/pressed/background|#e9eaec|#30333a
+button/brand/link brand/pressed/border|#ffffff00|#ffffff00
+button/brand/link brand/pressed/icon|#3d9480|#8ecbba
+button/brand/link brand/pressed/text|#0c3830|#c4e5dc
+button/brand/link grey/default/background|#ffffff00|#ffffff00
+button/brand/link grey/default/border|#ffffff00|#ffffff00
+button/brand/link grey/default/icon|#40444d|#d1d3d8
+button/brand/link grey/default/text|#40444d|#d1d3d8
+button/brand/link grey/disabled/background|#ffffff00|#ffffff00
+button/brand/link grey/disabled/border|#ffffff00|#ffffff00
+button/brand/link grey/disabled/icon|#6b7280|#606773
+button/brand/link grey/disabled/text|#6b7280|#606773
+button/brand/link grey/hover/background|#ffffff00|#ffffff00
+button/brand/link grey/hover/border|#ffffff00|#ffffff00
+button/brand/link grey/hover/icon|#25282d|#fbfbfb
+button/brand/link grey/hover/text|#25282d|#fbfbfb
+button/brand/link grey/pressed/background|#ffffff00|#ffffff00
+button/brand/link grey/pressed/border|#ffffff00|#ffffff00
+button/brand/link grey/pressed/icon|#25282d|#fbfbfb
+button/brand/link grey/pressed/text|#25282d|#fbfbfb
+button/brand/primary/default/background|#2f7d6b|#2f7d6b
+button/brand/primary/default/border|#2f7d6b|#3d9480
+button/brand/primary/default/icon|#ffffff|#ffffff
+button/brand/primary/default/text|#ffffff|#ffffff
+button/brand/primary/disabled/background|#f0f1f2|#25282d
+button/brand/primary/disabled/border|#d1d3d8|#30333a
+button/brand/primary/disabled/icon|#6b7280|#606773
+button/brand/primary/disabled/text|#6b7280|#606773
+button/brand/primary/hover/background|#226657|#226657
+button/brand/primary/hover/border|#226657|#5aaf99
+button/brand/primary/hover/icon|#ffffff|#ffffff
+button/brand/primary/hover/text|#ffffff|#ffffff
+button/brand/primary/pressed/background|#164f44|#164f44
+button/brand/primary/pressed/border|#164f44|#8ecbba
+button/brand/primary/pressed/icon|#ffffff|#ffffff
+button/brand/primary/pressed/text|#ffffff|#ffffff
+button/brand/secondary/default/background|#ffffff|#202227
+button/brand/secondary/default/border|#d1d3d8|#40444d
+button/brand/secondary/default/icon|#565b66|#a7acb4
+button/brand/secondary/default/text|#565b66|#a7acb4
+button/brand/secondary/disabled/background|#fbfbfb|#1b1d21
+button/brand/secondary/disabled/border|#e9eaec|#30333a
+button/brand/secondary/disabled/icon|#6b7280|#606773
+button/brand/secondary/disabled/text|#6b7280|#606773
+button/brand/secondary/height/height lg|48|48
+button/brand/secondary/height/height md|40|40
+button/brand/secondary/height/height sm|36|36
+button/brand/secondary/height/height xl|44|44
+button/brand/secondary/hover/background|#f0f1f2|#25282d
+button/brand/secondary/hover/border|#606773|#7e8490
+button/brand/secondary/hover/icon|#40444d|#d1d3d8
+button/brand/secondary/hover/text|#25282d|#fbfbfb
+button/brand/secondary/pressed/background|#e9eaec|#30333a
+button/brand/secondary/pressed/border|#2f7d6b|#3d9480
+button/brand/secondary/pressed/icon|#25282d|#fbfbfb
+button/brand/secondary/pressed/text|#25282d|#fbfbfb
+button/brand/tertiary/default/background|#ffffff|#202227
+button/brand/tertiary/default/border|#e9eaec|#30333a
+button/brand/tertiary/default/icon|#565b66|#a7acb4
+button/brand/tertiary/default/text|#565b66|#a7acb4
+button/brand/tertiary/disabled/background|#ffffff|#202227
+button/brand/tertiary/disabled/border|#ffffff00|#ffffff00
+button/brand/tertiary/disabled/icon|#6b7280|#606773
+button/brand/tertiary/disabled/text|#6b7280|#606773
+button/brand/tertiary/hover/background|#fbfbfb|#1b1d21
+button/brand/tertiary/hover/border|#d1d3d8|#40444d
+button/brand/tertiary/hover/icon|#25282d|#fbfbfb
+button/brand/tertiary/hover/text|#30333a|#f0f1f2
+button/brand/tertiary/pressed/background|#e9eaec|#30333a
+button/brand/tertiary/pressed/border|#2f7d6b|#3d9480
+button/brand/tertiary/pressed/icon|#25282d|#fbfbfb
+button/brand/tertiary/pressed/text|#25282d|#fbfbfb
+button/destructive/height/height lg|48|48
+button/destructive/height/height md|40|40
+button/destructive/height/height sm|36|36
+button/destructive/height/height xl|44|44
+button/destructive/link brand/default/background|#ffffff00|#ffffff00
+button/destructive/link brand/default/border|#ffffff00|#ffffff00
+button/destructive/link brand/default/icon|#dc2626|#e35151
+button/destructive/link brand/default/text|#c82323|#e86e6e
+button/destructive/link brand/disabled/background|#ffffff00|#ffffff00
+button/destructive/link brand/disabled/border|#ffffff00|#ffffff00
+button/destructive/link brand/disabled/icon|#6b7280|#606773
+button/destructive/link brand/disabled/text|#6b7280|#606773
+button/destructive/link brand/hover/background|#ffffff00|#ffffff00
+button/destructive/link brand/hover/border|#ffffff00|#ffffff00
+button/destructive/link brand/hover/icon|#c82323|#e86e6e
+button/destructive/link brand/hover/text|#9c1b1b|#ef9b9b
+button/destructive/link brand/pressed/background|#ffffff00|#ffffff00
+button/destructive/link brand/pressed/border|#ffffff00|#ffffff00
+button/destructive/link brand/pressed/icon|#9c1b1b|#ef9b9b
+button/destructive/link brand/pressed/text|#9c1b1b|#ef9b9b
+button/destructive/link grey/default/background|#ffffff00|#ffffff00
+button/destructive/link grey/default/border|#ffffff00|#ffffff00
+button/destructive/link grey/default/icon|#40444d|#d1d3d8
+button/destructive/link grey/default/text|#40444d|#d1d3d8
+button/destructive/link grey/disabled/background|#ffffff00|#ffffff00
+button/destructive/link grey/disabled/border|#ffffff00|#ffffff00
+button/destructive/link grey/disabled/icon|#6b7280|#606773
+button/destructive/link grey/disabled/text|#6b7280|#606773
+button/destructive/link grey/hover/background|#ffffff00|#ffffff00
+button/destructive/link grey/hover/border|#ffffff00|#ffffff00
+button/destructive/link grey/hover/icon|#25282d|#fbfbfb
+button/destructive/link grey/hover/text|#25282d|#fbfbfb
+button/destructive/link grey/pressed/background|#ffffff00|#ffffff00
+button/destructive/link grey/pressed/border|#ffffff00|#ffffff00
+button/destructive/link grey/pressed/icon|#25282d|#fbfbfb
+button/destructive/link grey/pressed/text|#25282d|#fbfbfb
+button/destructive/primary/default/background|#dc2626|#dc2626
+button/destructive/primary/default/border|#dc2626|#e35151
+button/destructive/primary/default/icon|#ffffff|#ffffff
+button/destructive/primary/default/text|#ffffff|#ffffff
+button/destructive/primary/disabled/background|#f0f1f2|#25282d
+button/destructive/primary/disabled/border|#d1d3d8|#30333a
+button/destructive/primary/disabled/icon|#6b7280|#606773
+button/destructive/primary/disabled/text|#6b7280|#606773
+button/destructive/primary/hover/background|#c82323|#c82323
+button/destructive/primary/hover/border|#c82323|#e86e6e
+button/destructive/primary/hover/icon|#ffffff|#ffffff
+button/destructive/primary/hover/text|#ffffff|#ffffff
+button/destructive/primary/pressed/background|#9c1b1b|#9c1b1b
+button/destructive/primary/pressed/border|#c82323|#e86e6e
+button/destructive/primary/pressed/icon|#ffffff|#ffffff
+button/destructive/primary/pressed/text|#ffffff|#ffffff
+button/destructive/secondary/default/background|#ffffff|#202227
+button/destructive/secondary/default/border|#dc2626|#e35151
+button/destructive/secondary/default/icon|#dc2626|#e35151
+button/destructive/secondary/default/text|#c82323|#e86e6e
+button/destructive/secondary/disabled/background|#ffffff|#202227
+button/destructive/secondary/disabled/border|#d1d3d8|#30333a
+button/destructive/secondary/disabled/icon|#6b7280|#606773
+button/destructive/secondary/disabled/text|#6b7280|#606773
+button/destructive/secondary/hover/background|#fef3f2|#5c1010
+button/destructive/secondary/hover/border|#c82323|#e86e6e
+button/destructive/secondary/hover/icon|#c82323|#e86e6e
+button/destructive/secondary/hover/text|#c82323|#e86e6e
+button/destructive/secondary/pressed/background|#f4bcbc|#791515
+button/destructive/secondary/pressed/border|#c82323|#e86e6e
+button/destructive/secondary/pressed/icon|#9c1b1b|#ef9b9b
+button/destructive/secondary/pressed/text|#9c1b1b|#ef9b9b
+button/destructive/tertiary/default/background|#ffffff|#202227
+button/destructive/tertiary/default/border|#f4bcbc|#791515
+button/destructive/tertiary/default/icon|#dc2626|#e35151
+button/destructive/tertiary/default/text|#c82323|#e86e6e
+button/destructive/tertiary/disabled/background|#ffffff|#202227
+button/destructive/tertiary/disabled/border|#ffffff00|#ffffff00
+button/destructive/tertiary/disabled/icon|#6b7280|#606773
+button/destructive/tertiary/disabled/text|#6b7280|#606773
+button/destructive/tertiary/hover/background|#fef3f2|#5c1010
+button/destructive/tertiary/hover/border|#f4bcbc|#791515
+button/destructive/tertiary/hover/icon|#c82323|#e86e6e
+button/destructive/tertiary/hover/text|#c82323|#e86e6e
+button/destructive/tertiary/pressed/background|#f4bcbc|#791515
+button/destructive/tertiary/pressed/border|#dc2626|#e35151
+button/destructive/tertiary/pressed/icon|#9c1b1b|#ef9b9b
+button/destructive/tertiary/pressed/text|#9c1b1b|#ef9b9b
+icon/size/2xl|40|40
+icon/size/lg|24|24
+icon/size/md|20|20
+icon/size/sm|16|16
+icon/size/xl|32|32
+icon/size/xs|12|12
+icon/weight/bold|2|2
+icon/weight/regular|1.5|1.5
+icon/weight/strong|2.5|2.5
+list item/background/default|#ffffff|#202227
+list item/background/hover|#f0f1f2|#25282d
+list item/background/selected|#eaf4f1|#06231d
+list item/border/divider|#e9eaec|#30333a
+list item/icon/check|#2f7d6b|#3d9480
+list item/text/default|#25282d|#fbfbfb
+list item/text/disabled|#6b7280|#606773
+list item/tile/background disabled|#f0f1f2|#25282d
+list item/tile/background|#eaf4f1|#06231d
+list item/tile/icon disabled|#6b7280|#606773
+list item/tile/icon|#2f7d6b|#3d9480
+list item/tile/ring|#ffffff|#202227
+segmentcontrol/active/background|#ffffff|#202227
+segmentcontrol/active/icon|#2f7d6b|#3d9480
+segmentcontrol/active/shadow|#0000000a|#00000033
+segmentcontrol/active/text|#25282d|#fbfbfb
+segmentcontrol/default/background|#ffffff|#202227
+segmentcontrol/default/icon|#40444d|#d1d3d8
+segmentcontrol/default/text|#6b7280|#7e8490
+segmentcontrol/disabled/background|#ffffff|#202227
+segmentcontrol/disabled/icon|#6b7280|#606773
+segmentcontrol/disabled/text|#6b7280|#606773
+segmentcontrol/track/background|#f0f1f2|#25282d
+switch/default/background|#e9eaec|#30333a
+switch/default/border|#d1d3d8|#40444d
+switch/default/knob background|#ffffff|#ffffff
+switch/default/knob shadow|#00000014|#0000004d
+switch/dimension/lg/height|28|28
+switch/dimension/lg/thumb size|24|24
+switch/dimension/lg/width|52|52
+switch/dimension/md/height|24|24
+switch/dimension/md/thumb size|20|20
+switch/dimension/md/width|44|44
+switch/dimension/sm/height|20|20
+switch/dimension/sm/thumb size|16|16
+switch/dimension/sm/width|36|36
+switch/disabled/background|#f0f1f2|#25282d
+switch/disabled/border|#d1d3d8|#30333a
+switch/disabled/knob background|#ffffff|#202227
+switch/disabled/knob shadow|#00000014|#0000004d
+switch/focus/background|#e9eaec|#30333a
+switch/focus/border|#2f7d6b|#3d9480
+switch/focus/knob background|#ffffff|#ffffff
+switch/focus/knob shadow|#00000014|#0000004d
+switch/hover/background|#e9eaec|#30333a
+switch/hover/border|#d1d3d8|#40444d
+switch/hover/knob background|#ffffff|#ffffff
+switch/hover/knob shadow|#00000014|#0000004d

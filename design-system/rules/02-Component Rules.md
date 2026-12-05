@@ -2,13 +2,18 @@
 
 Rules for sourcing, building, and completing components in the Fincaree design system.
 
+> Updated 24 Nov 2026 for the Optimized DS file. The previous version is kept in `old_version/02-Component Rules.md`.
+
 ---
 
 ## Components in the Design System
 
-**In Figma:** Button · Input · Checkbox · Radio · Switch · Tabs · Avatar · Tooltip
+**In the Optimized DS `Components` collection (1,052 tokens):** Avatar · Badge · Button · Button Group · Checkbox · Dropdown · Icon · Input · List Item · Radio · Segment Control · Switch · Tabs · Tag
 
-**In `7.Components` (399 tokens):** Button · Switch · Tabs · Avatar · Tooltip · Checkbox · Input · Radio sub-tokens
+**Renamed or removed in the new file:**
+- `Select` is now `Dropdown`.
+- `Chip` and `Card` have no group in the new file. Confirm whether they were removed on purpose before building or changing them.
+- `Tooltip` is not in the new export. Confirm its status before using it.
 
 ---
 
@@ -37,16 +42,16 @@ Never silently pull from Mantine, Headless UI, Radix, or any other source withou
 
 ## 2. A Component Is "Done" When Every Property Is Variable-Bound
 
-Every visible property on every variant × state must be bound to a `7.Components` token.
+Every visible property on every variant × state must be bound to a `Components` token.
 
 | Property | Required |
 |---|---|
 | Background fill | If present |
 | Border / stroke color | If present |
 | Text / label color | If present |
-| Icon color | If present — must use `Icon/*` token from `1.Semantic color modes`, never a primitive or hardcoded value |
-| Icon size | If icon is present — apply `Icon/Size/*` token from `8.Icons` |
-| Icon stroke weight | If icon is present — apply `Icon/Weight/*` token from `8.Icons` |
+| Icon color | If present — must use `color/icon/*` token from `Semantic`, never a primitive or hardcoded value |
+| Icon size | If icon is present — apply `icon/size/*` token from `Components` |
+| Icon stroke weight | If icon is present — apply `icon/weight/*` token from `Components` |
 | Placeholder color | Inputs |
 | Helper text / status text | Validated fields |
 | Focus Ring — Border AND Halo | All focusable elements |
@@ -56,7 +61,7 @@ Every visible property on every variant × state must be bound to a `7.Component
 
 - Zero hardcoded fills, strokes, or effect colors on any shipped component.
 - Effect geometry (X, Y offset, blur, spread) may be hardcoded — Figma does not support variable binding for these values.
-- Apply the shared effect style (`Shadow/Light/*`, `Shadow/Focus Ring/*`) rather than inline effects where possible.
+- Apply the shared effect style (`shadow/light/*`, `shadow/focus ring/*`) rather than inline effects where possible.
 
 ---
 
@@ -66,31 +71,34 @@ Every visible property on every variant × state must be bound to a `7.Component
 2. **Read the real states** from `data-[state=*]` attributes and component props only.
 3. **No Focus Figma variant** — focus is handled via CSS `focus-visible:*` at runtime. Do not add a Focus state in Figma unless the component explicitly exposes `data-[state=focus]`.
 4. **Map every visual property** to the correct Fincaree Semantic token.
-5. **Create component tokens** in `7.Components` aliasing to `1.Semantic color modes`. Never alias directly to primitives.
+5. **Create component tokens** in `Components` aliasing to `Semantic`. Never alias directly to primitives.
 6. **Build the Figma component set** with valid `Property=Value` variant names.
 7. **Run a zero-hardcoded audit** — confirm every fill, stroke, and effect color is bound before marking done.
-8. **Update** `figma/components.json` and `docs/Components/[Name].md`.
+8. **Update** the component's page in `collections/Components/[Name].md`.
 
 ---
 
 ## 4. Component Token Naming
 
+The Optimized DS file puts the state before the property. The format is:
+
 ```
-ComponentName/Element/Property/State
+ComponentName/Variant/State/Property
 ```
 
-Examples:
+Examples, as they appear in the new export:
 ```
-Button/Brand/Primary/Background/Default
-Switch/Track/Background/Checked/Hover
-Tabs/Trigger/Text/Active
-Avatar/Interactive/Overlay/Hover
-Tooltip/Background
-Input/Border/Error
+Button/brand/primary/Default/background
+Input/Default/label text
+Switch/Dimension/sm/height
+Tag/Brand/icon close/background
+Checkbox/Checked/Default/background
+Avatar/Info/initials/background
 ```
 
-- Tokens in `7.Components` alias to `1.Semantic color modes` — never directly to `x_Primitives`.
+- Tokens in `Components` alias to `Semantic` — never directly to `x_Primitives`.
 - Never hardcode any value in a component token.
+- Names in the export have mixed casing and some typos (see `01-Design Rules.md` → Known Issues). Check the live name in Figma before using it.
 
 ---
 
@@ -100,8 +108,8 @@ Every focusable component must have a two-layer focus ring:
 
 | Layer | Spread | Color |
 |---|---|---|
-| Inner (Border) | 2px | `Background/Default/Primary` (white) |
-| Outer (Halo) | 4px | `Focus Ring/Halo/Brand` or `/Error` or `/Success` or `/Warning` |
+| Inner (Border) | 2px | `color/background/surface/primary` (white) |
+| Outer (Halo) | 4px | `focus_ring/halo/primary` or `/Error` or `/Success` or `/Warning` |
 
 - Bind by geometry — inner spread = Border, outer spread = Halo. Never by array index.
 - Do not add Focus as a Figma variant unless the spec explicitly requires it.
@@ -121,11 +129,11 @@ Every focusable component must have a two-layer focus ring:
 
 - [ ] Zero external library variable bindings
 - [ ] Zero hardcoded color values (fills, strokes, effect colors)
-- [ ] All tokens in `7.Components` aliasing to `1.Semantic color modes`
-- [ ] Icons use `Icon/*` semantic color token — not a primitive, not hardcoded
-- [ ] Icon size bound to `Icon/Size/*` from `8.Icons`
-- [ ] Icon stroke weight bound to `Icon/Weight/*` from `8.Icons`
+- [ ] All tokens in `Components` aliasing to `Semantic`
+- [ ] Icons use `color/icon/*` semantic color token — not a primitive, not hardcoded
+- [ ] Icon size bound to `icon/size/*` from `Components`
+- [ ] Icon stroke weight bound to `icon/weight/*` from `Components`
 - [ ] All Figma variant names valid
 - [ ] Component description set in Figma
 - [ ] `figma/components.json` updated
-- [ ] `docs/Components/[Name].md` written or updated
+- [ ] `collections/Components/[Name].md` written or updated

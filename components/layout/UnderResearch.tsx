@@ -42,7 +42,7 @@ function Illustration() {
   );
 }
 
-export function UnderResearch({ area }: { area: string }) {
+export function UnderResearch({ area, children }: { area: string; children?: React.ReactNode }) {
   return (
     <div className="flex min-h-[calc(100vh-16rem)] flex-col items-center justify-center px-4 py-10 text-center">
       <Illustration />
@@ -50,6 +50,7 @@ export function UnderResearch({ area }: { area: string }) {
       <p className="mt-2 max-w-[44ch] text-sm leading-relaxed text-[var(--text-tertiary)]">
         {area} is still being shaped. It will appear here once it is ready.
       </p>
+      {children}
     </div>
   );
 }

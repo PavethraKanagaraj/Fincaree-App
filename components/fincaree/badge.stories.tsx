@@ -1,24 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import { ShieldCheck } from "lucide-react";
 import { Badge, type BadgeColor, type BadgeSize } from "./badge";
 
-/* Figma Icon=Country / Icon=Avatar fill a 16px round slot. Both are drawn
-   inline so stories never depend on an external image. */
-const Flag = () => (
-  <svg viewBox="0 0 16 16">
-    <rect width="16" height="5.34" fill="#FF9933" />
-    <rect y="5.33" width="16" height="5.34" fill="#FFFFFF" />
-    <rect y="10.66" width="16" height="5.34" fill="#138808" />
-    <circle
-      cx="8"
-      cy="8"
-      r="1.6"
-      fill="none"
-      stroke="#000080"
-      strokeWidth="0.6"
-    />
-  </svg>
-);
-/* A photo-style silhouette, like Figma's avatar image. Deliberately no
+/* Figma Icon=Avatar: a photo-style silhouette, like Figma's avatar image. Deliberately no
    text: SVG <text> over an SVG shape can't be contrast-checked by axe
    (it reports "incomplete"), and initials at 16px fall under the 12px
    text floor anyway. */
@@ -33,7 +17,7 @@ const Avatar = () => (
 const LEADING = {
   None: undefined,
   Dot: "dot",
-  Country: <Flag />,
+  Icon: <ShieldCheck size={12} strokeWidth={1.5} />,
   Avatar: <Avatar />,
 };
 const COLORS: BadgeColor[] = [
@@ -42,18 +26,18 @@ const COLORS: BadgeColor[] = [
   "error",
   "warning",
   "success",
-  "gray-blue",
+  "blue",
 ];
 const SIZES: BadgeSize[] = ["sm", "md", "lg"];
 
 const meta = {
-  title: "Fincaree/Badge",
+  title: "Components/Badge",
   component: Badge,
   parameters: {
     docs: {
       description: {
         component:
-          'Figma: Badge (9971:2598) — Size × Color × Icon. `leadingIcon="dot"` is Icon=Dot; a flag or avatar node is Icon=Country / Icon=Avatar (a 16px round slot). Figma\'s colour names map as Neutral → `gray`, Purple → `brand`, Info → `gray-blue`. Colours come from the `--badge-*` tokens. Badges are static labels — use Tag or Chip for anything removable or selectable.',
+          'Figma: Badge (9971:2598) — Size × Color × Icon. `leadingIcon="dot"` is Icon=Dot; Icon=Icon takes a shield icon, and Icon=Avatar takes a 16px round avatar. Figma\'s colour names map as Neutral → `gray`, Purple → `brand`, Info → `blue`. Colours come from the `--badge-*` tokens. Badges are static labels — use Tag or Chip for anything removable or selectable.',
       },
     },
   },
@@ -84,8 +68,8 @@ export const Default: Story = {};
 export const Dot: Story = {
   args: { leadingIcon: "Dot" as never, children: "Active" },
 };
-export const Country: Story = {
-  args: { leadingIcon: "Country" as never, children: "India" },
+export const Icon: Story = {
+  args: { leadingIcon: "Icon" as never, children: "Verified" },
 };
 export const WithAvatar: Story = {
   name: "Avatar",
@@ -110,9 +94,8 @@ export const Success: Story = {
     children: "Completed",
   },
 };
-export const GrayBlue: Story = {
-  name: "Gray blue",
-  args: { color: "gray-blue", children: "Scheduled" },
+export const Blue: Story = {
+  args: { color: "blue", children: "Scheduled" },
 };
 
 /* ── Matrices (visual regression coverage for Chromatic) ── */
@@ -126,7 +109,7 @@ const cell = {
 const ICONS = [
   { label: "None", icon: undefined },
   { label: "Dot", icon: "dot" as const },
-  { label: "Country", icon: <Flag /> },
+  { label: "Icon", icon: <ShieldCheck size={12} strokeWidth={1.5} /> },
   { label: "Avatar", icon: <Avatar /> },
 ];
 

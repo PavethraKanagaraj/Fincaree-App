@@ -1,14 +1,17 @@
 import { useEffect, useState } from "react";
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import primitives from "../../design-system/figma/primitives.json";
+import type { ReactNode } from "react";
+import { FontPreview, NumbersPreview, PrimitiveOverlayPreview } from "./_previews";
+import source from "../../design-system/figma_jsons/tokens/primitives.json";
 
-/* Figma's x_Primitives collection is the source; each swatch is checked
-   against the CSS variable the app actually resolves, so a primitive that
-   is missing from code, or differs from Figma, is visible here. */
+/* The Figma x_Primitives collection (optimized-DS-Master-File) is the source.
+   Each swatch is checked against the CSS variable the app resolves, so a
+   primitive that is missing from code, or differs from Figma, is visible here. */
 
-type Leaf = { $value: string; $type: string };
-type Node = { [k: string]: Node | Leaf };
-const isLeaf = (n: unknown): n is Leaf => typeof n === "object" && n !== null && "$value" in n;
+interface Token {
+  name: string;
+  value: string;
+}
 
 interface Swatch {
   label: string;
@@ -21,44 +24,45 @@ interface Family {
   swatches: Swatch[];
 }
 
-const PRIMARY_VAR: Record<string, string> = {
-  Brand: "brand",
-  Grey: "grey",
-  Warning: "warning",
-  Error: "error",
-  Success: "success",
-  Info: "info",
-};
+const TOKENS = source.tokens as Token[];
 
-const byStep = (a: string, b: string) => (parseFloat(a.replace(/\D+/g, "")) || 0) - (parseFloat(b.replace(/\D+/g, "")) || 0);
+const byStep = (a: Swatch, b: Swatch) =>
+  (parseFloat(a.label.replace(/[^0-9.]+/g, "")) || 0) - (parseFloat(b.label.replace(/[^0-9.]+/g, "")) || 0);
 
-function familiesOf(group: Node, varFor: (family: string, step: string) => string | null): Family[] {
-  const loose: Swatch[] = [];
-  const families: Family[] = [];
-  for (const [name, node] of Object.entries(group)) {
-    if (isLeaf(node)) {
-      loose.push({ label: name, hex: node.$value, cssVar: varFor("", name) });
-      continue;
-    }
-    const steps = Object.keys(node).sort(byStep);
-    families.push({
-      name,
-      swatches: steps.map((s) => ({ label: s, hex: (node[s] as Leaf).$value, cssVar: varFor(name, s) })),
-    });
+const title = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
+function cssVarFor(path: string[]): string | null {
+  const [, section, family, step] = path;
+  if (section === "primary" || section === "secondary") return `--color-${family}-${step}`;
+  if (section === "overlay") {
+    const pct = step.replace(/\D+/g, "");
+    return family === "white" ? `--color-overlay-white-${pct}` : `--color-overlay-${pct}`;
   }
-  if (loose.length) families.push({ name: "Ungrouped", swatches: loose.sort((a, b) => byStep(a.label, b.label)) });
-  return families;
+  if (section === "base") return `--color-${family}`;
+  return null;
 }
 
-const colors = (primitives as unknown as { Colors: Record<string, Node> }).Colors;
+/* colors/<section>/<family>/<step> (base has no family level) */
+function familiesOf(section: string): Family[] {
+  const map = new Map<string, Swatch[]>();
+  for (const t of TOKENS) {
+    const path = t.name.split("/");
+    if (path[0] !== "colors" || path[1] !== section) continue;
+    const group = path.length === 4 ? title(path[2]) : title(section);
+    const list = map.get(group) ?? [];
+    list.push({ label: path[path.length - 1], hex: t.value, cssVar: cssVarFor(path) });
+    map.set(group, list);
+  }
+  return [...map].map(([name, swatches]) => ({ name, swatches: swatches.sort(byStep) }));
+}
 
-const PRIMARY = familiesOf(colors.Primary, (f, s) => (PRIMARY_VAR[f] ? `--color-${PRIMARY_VAR[f]}-${s}` : null));
-/* Same naming as scripts/generate-tokens.mjs → primitiveCssName(). */
-const SECONDARY = familiesOf(colors.Secondary, (f, s) => (f ? `--color-${f.toLowerCase()}-${s}` : `--color-secondary-${s}`));
-const OVERLAY = familiesOf(colors.Overlay, (f, s) =>
-  f === "White" ? `--color-overlay-white-${s.replace(/\D+/g, "")}` : f === "Black" ? `--color-overlay-${s.replace(/\D+/g, "")}` : null
-);
-const BASE = familiesOf(colors.Base, (_f, s) => (/white/i.test(s) ? "--color-white" : /black/i.test(s) ? "--color-black" : /transparent/i.test(s) ? "--color-transparent" : null));
+const PRIMARY = familiesOf("primary");
+const SECONDARY = familiesOf("secondary");
+const OVERLAY = familiesOf("overlay");
+const BASE = familiesOf("base");
+
+const NUMBERS = TOKENS.filter((t) => t.name.startsWith("numbers/")).sort((a, b) => Number(a.value) - Number(b.value));
+const FONT = TOKENS.filter((t) => t.name.startsWith("font/"));
 
 /* ---- helpers ---- */
 
@@ -169,7 +173,7 @@ function FamilyRow({ family }: { family: Family }) {
   );
 }
 
-function Palette({ title, description, families }: { title: string; description: string; families: Family[] }) {
+function Palette({ title, description, families, preview }: { title: string; description: string; families: Family[]; preview?: ReactNode }) {
   const total = families.reduce((n, f) => n + f.swatches.length, 0);
   const [inCode, setInCode] = useState<number | null>(null);
   useEffect(() => {
@@ -188,6 +192,7 @@ function Palette({ title, description, families }: { title: string; description:
       <p style={{ margin: "8px 0 16px", fontSize: 12, color: "var(--text-tertiary)" }}>
         {total} tokens in Figma · {inCode ?? "…"} available as CSS variables
       </p>
+      {preview}
       {families.map((f) => (
         <FamilyRow key={f.name} family={f} />
       ))}
@@ -195,14 +200,50 @@ function Palette({ title, description, families }: { title: string; description:
   );
 }
 
+const CELL = {
+  padding: "8px 24px 8px 0",
+  borderTop: "1px solid var(--border-tertiary)",
+  fontSize: 12,
+  textAlign: "left",
+  fontFamily: "var(--font-geist-mono, monospace)",
+  color: "var(--text-primary)",
+} as const;
+
+function TokenTable({ heading, description, rows, preview }: { heading: string; description: string; rows: Token[]; preview?: ReactNode }) {
+  return (
+    <div style={{ maxWidth: 720, color: "var(--text-primary)" }}>
+      <h2 style={{ margin: 0, fontSize: 20, fontWeight: 700 }}>{heading}</h2>
+      <p style={{ margin: "4px 0 0", fontSize: 14, color: "var(--text-secondary)", maxWidth: "70ch" }}>{description}</p>
+      <p style={{ margin: "8px 0 16px", fontSize: 12, color: "var(--text-tertiary)" }}>{rows.length} tokens in Figma</p>
+      {preview}
+      <table style={{ width: "100%", borderCollapse: "collapse" }}>
+        <thead>
+          <tr>
+            <th style={{ ...CELL, fontWeight: 600 }}>Figma variable</th>
+            <th style={{ ...CELL, fontWeight: 600 }}>Value</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((t) => (
+            <tr key={t.name}>
+              <td style={CELL}>{t.name}</td>
+              <td style={CELL}>{t.value}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 const meta = {
-  title: "Foundations/Primitives",
+  title: "Tokens/Primitives",
   parameters: {
     layout: "padded",
     docs: {
       description: {
         component:
-          "Raw color values from the Figma **x_Primitives** collection. Components never use these directly — they use the semantic tokens that alias them. Primitives are fixed values and do not change between light and dark.",
+          "The Figma **x_Primitives** collection (232 variables): colors, numbers and font. Components never use these directly — they use the semantic tokens that alias them. The collection has one mode, so primitives do not change between light and dark.",
       },
     },
   },
@@ -237,10 +278,26 @@ export const Overlay: Story = {
       title="Overlay"
       description="Translucent black and white for scrims, hover washes and shadows. Shown over a checkerboard so the alpha is visible."
       families={OVERLAY}
+      preview={<PrimitiveOverlayPreview />}
     />
   ),
 };
 
 export const Base: Story = {
   render: () => <Palette title="Base" description="Pure white, black and transparent." families={BASE} />,
+};
+
+export const Numbers: Story = {
+  render: () => (
+    <TokenTable
+      heading="Numbers"
+      description="Unitless number scale — the source for spacing, radius, size, line-height and letter-spacing tokens."
+      rows={NUMBERS}
+      preview={<NumbersPreview />}
+    />
+  ),
+};
+
+export const Font: Story = {
+  render: () => <TokenTable heading="Font" description="Font family and weight primitives, exactly as named in Figma." rows={FONT} preview={<FontPreview />} />,
 };

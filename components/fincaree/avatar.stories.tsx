@@ -1,6 +1,9 @@
+import * as React from "react";
 import type { ComponentProps } from "react";
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { fn } from "storybook/test";
+
+const onAddClick = fn().mockName("onAddClick");
 import {
   Avatar,
   AvatarAddButton,
@@ -53,7 +56,7 @@ type Args = {
 };
 
 const meta = {
-  title: "Fincaree/Avatar",
+  title: "Components/Avatar",
   component: Avatar,
   parameters: {
     docs: {
@@ -285,4 +288,83 @@ export const Matrix: Story = {
       </div>
     </div>
   ),
+};
+
+/* ── Initials colours (Figma Color) ── */
+const COLORS = ["neutral", "primary", "positive", "negative", "notice", "info"] as const;
+
+export const InitialsColors: Story = {
+  name: "Initials colours",
+  parameters: { controls: { disable: true } },
+  render: () => (
+    <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+      {COLORS.map((c) => (
+        <div key={c} style={{ display: "flex", alignItems: "center", gap: 16 }}>
+          <span style={{ width: 80, fontSize: 12, color: "var(--text-tertiary)" }}>{c}</span>
+          {(["xs", "sm", "md", "lg", "xl", "2xl"] as const).map((size) => (
+            <Avatar key={size} size={size} initials="OR" color={c} alt="Olivia Rhye" />
+          ))}
+        </div>
+      ))}
+    </div>
+  ),
+};
+
+/* ── Add button: Size × State (Figma Avatars/add button, 9971:37161) ── */
+export const AddButtonStates: Story = {
+  name: "Add button states",
+  parameters: { controls: { disable: true } },
+  render: () => (
+    <div style={{ display: "grid", gridTemplateColumns: "96px repeat(3, 56px)", gap: "16px 24px", alignItems: "center" }}>
+      <span />
+      {(["xs", "sm", "md"] as const).map((s) => (
+        <span key={s} style={{ fontSize: 12, color: "var(--text-tertiary)" }}>{s}</span>
+      ))}
+      {(
+        [
+          { label: "Default", props: {} },
+          { label: "Hover", props: { "data-hover-preview": "", tooltip: "Add user", tooltipOpen: true } },
+          { label: "Focus", props: { "data-focus-preview": "" } },
+          { label: "Disabled", props: { disabled: true } },
+        ] as const
+      ).map((row) => (
+        <React.Fragment key={row.label}>
+          <span style={{ fontSize: 12, color: "var(--text-tertiary)" }}>{row.label}</span>
+          {(["xs", "sm", "md"] as const).map((s) => (
+            <AvatarAddButton key={s} size={s} aria-label={`Add ${row.label} ${s}`} {...(row.props as Record<string, unknown>)} />
+          ))}
+        </React.Fragment>
+      ))}
+    </div>
+  ),
+};
+
+/* ── Add button: interactive (click adds a person to the group) ── */
+const PEOPLE_INITIALS = ["OR", "LB", "NK", "OP", "ZW"];
+
+export const AddButtonInteractive: Story = {
+  name: "Add button (interactive)",
+  parameters: { controls: { disable: true } },
+  render: () => {
+    const [count, setCount] = React.useState(3);
+    const onAdd = () => {
+      onAddClick(count);
+      setCount((n) => Math.min(n + 1, PEOPLE_INITIALS.length));
+    };
+    return (
+      <div style={{ display: "flex", flexDirection: "column", gap: 12, alignItems: "flex-start" }}>
+        <AvatarGroup
+          size="md"
+          action={<AvatarAddButton size="md" tooltip="Add user" onClick={onAdd} disabled={count >= PEOPLE_INITIALS.length} />}
+        >
+          {PEOPLE_INITIALS.slice(0, count).map((initials) => (
+            <Avatar key={initials} size="md" initials={initials} alt={initials} />
+          ))}
+        </AvatarGroup>
+        <span style={{ fontSize: 12, color: "var(--text-tertiary)" }}>
+          {count} of {PEOPLE_INITIALS.length} added. Click + to add.
+        </span>
+      </div>
+    );
+  },
 };

@@ -7,7 +7,7 @@
  * design actually uses: text on its surfaces (4.5:1), icons, control borders, focus rings and
  * chart colours (3:1). Exits 1 on any failure that is not in KNOWN_EXCEPTIONS, so a regression
  * fails the check while the documented usage rules do not. See
- * design-system/docs/Semantics/semantic-changes.md for why each exception exists.
+ * design-system/collections/Semantics/semantic-changes.md for why each exception exists.
  */
 import fs from "node:fs";
 import postcss from "postcss";

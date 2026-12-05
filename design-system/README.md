@@ -81,10 +81,10 @@ Design at **Screen/XL (1280px)** — primary Fincaree dashboard target.
 
 | Grid | Breakpoint | Columns | Gutter | Margin |
 |---|---|---|---|---|
-| `Grid/MD` | 768px | 8 | 24px | 24px |
-| `Grid/LG` | 1024px | 12 | 24px | 32px |
-| `Grid/XL` | 1280px | 12 | 32px | 64px |
-| `Grid/2XL` | 1440px | 12 | 32px | 80px |
+| `Grid/XS` | 320px | 4 | 16px | 16px |
+| `Grid/LG` | 1024px | 12 | 24px | 24px |
+| `Grid/XL` | 1280px | 12 | 32px | 32px |
+| `Grid/2XL` | 1440px | 12 | 32px | 32px |
 
 ---
 

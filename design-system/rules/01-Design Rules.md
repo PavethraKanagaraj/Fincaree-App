@@ -2,78 +2,75 @@
 
 Rules for how the Fincaree design system is structured and maintained in Figma.
 
+> Updated 24 Nov 2026 for the Optimized DS file. The previous structure is kept in `old_version/01-Design Rules.md`.
+
 ---
 
 ## Design System State
 
 | Item | Detail |
 |---|---|
-| Figma file | `E3iIKwdE2far5TdrPYla2z` — Design System Master File |
-| Collections | 8 |
-| Variables | 834+ |
-| Text styles | 28 (all 5 properties variable-bound) |
-| Effect styles | 21 (all color properties variable-bound) |
-| Grid styles | 4 — Grid/MD, Grid/LG, Grid/XL, Grid/2XL |
-| Font | Geist |
+| Figma file | `E5zafpV6OaItL3sqbbHjSP` — `optimized-DS-Master-File` |
+| Collections | 3 — `x_Primitives`, `Semantic`, `Components` |
+| Variables | 1,779 — 224 primitives · 503 semantic · 1,052 component |
+| Text styles | 28 (all 5 properties variable-bound) — carried over, confirm in the new file |
+| Effect styles | 21 (all color properties variable-bound) — carried over, confirm in the new file |
+| Grid styles | 4 — Grid/XS, Grid/LG, Grid/XL, Grid/2XL — carried over, confirm in the new file |
+| Font | Geist (see Known issues: the primitive is currently spelled `Giest`) |
 
 ---
 
 ## Collections
 
-| # | Name | Tokens | Modes | Purpose |
+| # | Name | Variables | Modes | Purpose |
 |---|---|---|---|---|
-| 1 | `x_Primitives` | 202 | Single | Raw hex — brand, grey, status, overlays |
-| 2 | `1.Semantic color modes` | 141 | Light Mode, Dark Mode | Semantic aliases for all UI colors |
-| 3 | `2.Radius` | 11 | Single | `None` (0) → `Full` (9999px) |
-| 4 | `3.Spacing` | 17 | Single | `Spacing/0` (0) → `Spacing/1200` (96px) |
-| 5 | `4.Screen widths` | 7 | Single | `Screen/XS` (320px) → `Screen/3XL` (1600px) |
-| 6 | `5.Typography` | 45 | Single | Font size, line height, letter spacing, weight, family, style |
-| 7 | `6.Z Index` | 7 | Single | `Base` (0) → `Tooltip` (600) |
-| 8 | `7.Components` | 399 | Light Mode, Dark Mode | Component-specific color aliases |
-| 9 | `8.Icons` | 9 | Light, Dark | Icon size (px) and stroke weight — no color, color lives in `1.Semantic color modes` |
+| 1 | `x_Primitives` | 224 | `Light/Dark Mode` (single) | Raw values: colour ramps and overlays (167), number scale (51), font family and weight (6) |
+| 2 | `Semantic` | 503 | `Light Mode`, `Dark Mode` | Colour (179) plus font (139), shadow (130), spacing (12), corner radius (11), size (25) and z-index (7) |
+| 3 | `Components` | 1,052 | `Light Mode` (single) | Component tokens (1,023 colour) and icon size and stroke weight (`icon/size/*`, `icon/weight/*`, 29 number tokens) |
+
+Dark values for components come from `Semantic`, not from the `Components` collection.
 
 ---
 
 ## Color Architecture
 
 ```
-x_Primitives  →  1.Semantic color modes  →  7.Components
-                        ↑
-                   Icon/* color tokens (sourced from here directly — no component alias needed)
+x_Primitives  →  Semantic  →  Components
+                    ↑
+               color/Icon/* tokens (sourced from here directly — no component alias needed)
 ```
 
 - Raw hex lives only in `x_Primitives`. Anything raw elsewhere is a bug.
-- `1.Semantic color modes` owns all Light/Dark switching — primitives are always mode-agnostic.
-- `7.Components` aliases to Semantic — never directly to Primitives.
-- `8.Icons` owns only size (px) and stroke weight. **Icon color is never in `8.Icons`** — always source from `Icon/*` tokens in `1.Semantic color modes`.
+- `Semantic` owns all Light/Dark switching — primitives are always mode-agnostic.
+- `Components` aliases to `Semantic` — never directly to primitives.
+- `Components` owns only `icon/size/*` and `icon/weight/*` for icons. **Icon colour is never in `Components`** — always source from `color/icon/*` in `Semantic`.
 
 ---
 
 ## Spacing Scale
 
+Source: `Semantic` → `spacing/*` (12 tokens). The use notes are carried over by value, so confirm them against the design.
+
 | Token | Value | Use |
 |---|---|---|
-| `Spacing/0` | 0px | No spacing |
-| `Spacing/25` | 2px | Hairline / tight adjustment |
-| `Spacing/50` | 4px | Icon / text micro gap |
-| `Spacing/75` | 6px | Small internal adjustment |
-| `Spacing/100` | 8px | Compact gaps |
-| `Spacing/150` | 12px | Small component gaps |
-| `Spacing/200` | 16px | Standard padding / gap |
-| `Spacing/250` | 20px | Comfortable component spacing |
-| `Spacing/300` | 24px | Card padding / section gap |
-| `Spacing/400` | 32px | Component-to-component |
-| `Spacing/500` | 40px | Larger section spacing |
-| `Spacing/600` | 48px | Page-level spacing |
-| `Spacing/700` | 56px | Large separation |
-| `Spacing/800` | 64px | Major section spacing |
-| `Spacing/900` | 72px | Large layout spacing |
-| `Spacing/1000` | 80px | Very large separation |
-| `Spacing/1200` | 96px | Page / hero-level spacing |
+| `spacing/none` | 0px | No spacing |
+| `spacing/2xs` | 2px | Hairline / tight adjustment |
+| `spacing/xs` | 4px | Icon / text micro gap |
+| `spacing/sm` | 8px | Compact gaps |
+| `spacing/md` | 12px | Small component gaps |
+| `spacing/lg` | 16px | Standard padding / gap |
+| `spacing/xl` | 24px | Card padding / section gap |
+| `spacing/2xl` | 32px | Component-to-component |
+| `spacing/3xl` | 48px | Page-level spacing |
+| `spacing/4xl` | 64px | Major section spacing |
+| `spacing/5xl` | 96px | Page / hero-level spacing |
+| `spacing/6xl` | 128px | Largest spacing step |
 
 ---
 
 ## Breakpoints
+
+> Not in the new Optimized DS export. The `Screen/*` values below are from the previous file. Confirm where breakpoints now live before using them.
 
 | Token | px | Purpose |
 |---|---|---|
@@ -89,42 +86,46 @@ x_Primitives  →  1.Semantic color modes  →  7.Components
 
 ## Grids (4 styles)
 
+> Carried over from the previous file. Confirm in the new file.
+
 | Style | Breakpoint | Columns | Gutter | Margin |
 |---|---|---|---|---|
-| `Grid/MD` | 768px | 8 | 24px | 24px |
-| `Grid/LG` | 1024px | 12 | 24px | 32px |
-| `Grid/XL` | 1280px | 12 | 32px | 64px |
-| `Grid/2XL` | 1440px | 12 | 32px | 80px |
+| `Grid/XS` | 320px | 4 | 16px | 16px |
+| `Grid/LG` | 1024px | 12 | 24px | 24px |
+| `Grid/XL` | 1280px | 12 | 32px | 32px |
+| `Grid/2XL` | 1440px | 12 | 32px | 32px |
 
 > Grid styles cannot be set programmatically via the MCP plugin API. Create them manually through the Figma Styles panel.
 
 ---
 
-## Text Styles (28 styles)
+## Text Styles
 
-All 5 properties are bound to `5.Typography` variables on every style.
+All 5 properties are bound to `Semantic` `font/*` variables on every style. The `font/*` tokens are named `font/<style>/<size>/<property>`, for example `font/display/xl/size`.
 
-| Bound property | Variable group |
+| Bound property | Variable path |
 |---|---|
-| `fontSize` | `Font Size/100` → `Font Size/1700` |
-| `lineHeight` | `Line Height/100` → `Line Height/1500` |
-| `letterSpacing` | `Letter Spacing/100` (−2px) → `Letter Spacing/700` (+1px) |
-| `fontFamily` | `Font Family/Base` = Geist |
-| `fontStyle` | `Font Style/Bold` · `Font Style/Semi Bold` · `Font Style/Medium` · `Font Style/Regular` |
+| `fontSize` | `font/<style>/<size>/size` |
+| `lineHeight` | `font/<style>/<size>/line_height` |
+| `letterSpacing` | `font/<style>/<size>/letter_spacing` |
+| `fontFamily` | `x_Primitives` → `font/family/primary` (`Geist`) |
+| `fontStyle` | `font/<style>/<size>/weight` (values `bold`, `semibold`, `medium`, `regular`) |
 
-Style groups: **Display** (XL, LG) · **Heading** (H1–H6, Bold/SemiBold) · **Body** (LG–XS, Medium/Regular) · **Caption** (MD, SM) · **Label** (LG–SM, SemiBold/Medium)
+Style groups: **Display** (XL, LG, and compact variants) · **Heading** (H1–H6, Bold/SemiBold) · **Body** (LG–XS, Medium/Regular) · **Caption** (MD, SM) · **Label** (LG–SM, SemiBold/Medium). Confirm the group names against the new `font` group.
 
 ---
 
-## Effect Styles (21 styles)
+## Effect Styles
+
+> Carried over from the previous file. The shadow variables are in `Semantic` → `shadow/*` (130 tokens).
 
 | Group | Styles | Color bound to |
 |---|---|---|
-| Shadow/Light | XS · SM · MD · LG · XL · 2XL | `Black 8%` → `Black 24%` |
-| Shadow/Dark | XS · SM · MD · LG · XL · 2XL | `Black 20%` → `Black 75%` |
-| Shadow/Glass | Light · Dark | `Black 6%` · `Black 16%` |
-| Shadow/Blur | XS · SM | `Black 5%` · `Black 8%` |
-| Shadow/Focus Ring | Brand · Success · Error · Error High · Warning | `Focus Ring/Halo/*` + `Colors/Base/white` |
+| Shadow/Light | XS · SM · MD · LG · XL · 2XL | `shadow/light/*` |
+| Shadow/Dark | XS · SM · MD · LG · XL · 2XL | `shadow/dark/*` |
+| Shadow/Glass | Light · Dark | `shadow/glass/*` |
+| Shadow/Blur | XS · SM | `shadow/blur/*` |
+| Shadow/Focus Ring | Brand · Success · Error · Error High · Warning | `shadow/focus ring/*` |
 
 Effect color must always be bound to a variable. X/Y/blur/spread are hardcoded — Figma does not support variable binding for geometry values.
 
@@ -132,10 +133,11 @@ Effect color must always be bound to a variable. X/Y/blur/spread are hardcoded �
 
 ## Naming Rules
 
-- Format: `Group/Subgroup/Token` — Title Case
+- Format: `Group/Subgroup/Token`. Use the names as they are in Figma.
+- Token and group names are all lower case, as in the Optimized DS file (checked live in Figma). Keep new names lower case. Mode names keep their case: `Light Mode`, `Dark Mode`, `Light/Dark Mode`.
 - States: `Default` · `Hover` · `Active` · `Disabled` · `Focus` · `Error` · `Success` · `Warning` · `Loading`
 - Never use placeholder names (`Color`, `Frame 42`, `Style 1`)
-- Never duplicate a token or style name
+- Never duplicate a token or style name, including names that differ only by case.
 
 ---
 
@@ -151,9 +153,22 @@ Add `Loading` for async actions.
 ## Accessibility
 
 - Text on background: **4.5:1** contrast (WCAG AA)
-- Icons and control borders: **3:1** — always verify `Icon/*` semantic token meets contrast against its background
+- Icons and control borders: **3:1** — always verify `color/icon/*` semantic token meets contrast against its background
 - Focus rings: always two-layer — white inner (2px) + colored halo (4px)
-- Use `Text/Status/*` tokens for status text. `Foreground/Status/*` is for icons only.
+- Use `color/text/status/*` tokens for status text. `color/foreground/status/*` is for icons only.
+
+---
+
+## Known Issues In The Figma File
+
+These are issues to fix in Figma. The rules describe the file as it is today.
+
+- **Mode name typo:** the `Components` collection has a mode called `Drak Mode`. It should be `Dark Mode`.
+- **Typo:** `border/Interactive/Hover suble` should be `Hover subtle`.
+- **Typo:** `font/family/primary` is `Giest`, not `Geist`.
+- **Components has two modes:** `Light Mode` and `Drak Mode`. Both alias `Semantic` (1,052 of 1,052 in each mode, checked live). The JSON exports in the repo keep only one mode and flatten the aliases.
+- **Aliases are flattened in exports:** the JSON exports resolve colours to hex, so the component → semantic links must be checked in Figma, not in the exports.
+- **Tag duplicates:** the Tag group had case-only duplicates (`selected` and `Selected`). They are gone in the latest export. Check again after each re-export.
 
 ---
 
@@ -161,8 +176,7 @@ Add `Loading` for async actions.
 
 ```
 design-system/
-├── figma/            ← JSON exports — re-export from Figma when anything changes
-│   ├── index.json
+├── figma/            ← JSON exports (folder renamed to figma_jsons in Figma workflow; path pending confirmation)
 │   ├── primitives.json
 │   ├── semantic-colors.json
 │   ├── components.json
@@ -175,10 +189,9 @@ design-system/
 │   ├── screen-widths.json
 │   ├── z-index.json
 │   └── icons.json       ← Icon/Size/* and Icon/Weight/* tokens
-├── docs/
-│   ├── Foundations/  ← Primitives · Radius · Spacing · Typography · Text Styles
-│   │                     Shadows · Grid · Screen Widths · Z Index · Icons
-│   ├── Semantics/    ← semantic-colors.md
-│   └── Components/   ← Button · Input · Checkbox · Radio · Switch · Tabs · Avatar · Tooltip
-└── rules/            ← This file and siblings
+├── collections/      ← Documentation (formerly docs/)
+│   ├── Primitives/   ← Primary · Secondary · Overlay · Base · Numbers · Font
+│   ├── Semantics/    ← Color · Corner Radius · Font · Shadow · Size · Spacing · Z Index
+│   └── Components/   ← One page per component
+└── rules/            ← This file and siblings (previous versions in old_version/)
 ```
